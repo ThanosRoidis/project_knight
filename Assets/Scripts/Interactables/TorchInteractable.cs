@@ -30,7 +30,6 @@ public class TorchInteractable : Interactable
                 flameGO.transform.position.y, // Keeps the torch locked upright
                 cameraPos.z
             );
-
             flameGO.transform.LookAt(targetPosition);
         }
     }
