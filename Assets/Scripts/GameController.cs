@@ -60,8 +60,8 @@ public class GameController : Shared.BaseGameController
     {
         switch (flowState) {
             case FlowState.Diary:
-                // 3. Press continue  4. FadeImage will clear
-                DiaryUI.Instance.Hide();
+                // 3. Press continue (first reveals the full text, then closes)  4. FadeImage will clear
+                if (!DiaryUI.Instance.Advance()) break;
                 flowState = FlowState.FadingIn;
                 FadeImage.Instance.FadeClear();
                 break;

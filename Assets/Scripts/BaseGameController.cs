@@ -6,6 +6,10 @@ namespace Shared
     public abstract class BaseGameController : Singleton<BaseGameController>
     {
         [SerializeField] protected GameObject initialSaveDataGO;
+#if UNITY_EDITOR
+        [Tooltip("Editor only: skip loading the save data (saveData.LoadData()) and creating the initial save file, using the initial save data defaults instead. Game options are always loaded.")]
+        [SerializeField] protected bool skipLoadDataInEditor;
+#endif
         protected BaseConsistentData saveData;
         protected BaseGameOptions gameOptions;
 
@@ -55,12 +59,25 @@ namespace Shared
                 saveDataGO = Instantiate(initialSaveDataGO);
             }
             saveData = saveDataGO.GetComponent<BaseConsistentData>();
-            bool loadRes = saveData.LoadData();
-            if (!loadRes) {
-                print("Creating new initial save data...");
-                saveData.SaveData(); // save initial save data
-            }
             gameOptions = saveDataGO.GetComponent<BaseGameOptions>();
+
+#if UNITY_EDITOR
+            bool skipSaveDataLoad = skipLoadDataInEditor;
+#else
+            bool skipSaveDataLoad = false;
+#endif
+
+            bool loadRes;
+            if (skipSaveDataLoad) {
+                print("Skipping save data loading (skipLoadDataInEditor), using initial save data...");
+            } else {
+                loadRes = saveData.LoadData();
+                if (!loadRes) {
+                    print("Creating new initial save data...");
+                    saveData.SaveData(); // save initial save data
+                }
+            }
+
             loadRes = gameOptions.LoadFromFile();
             if (!loadRes) {
                 print("Creating new game options file data...");

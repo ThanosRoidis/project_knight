@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: Shift 1
   m_EditorClassIdentifier: Assembly-CSharp::ShiftData
   day: 1
-  diaryEntry: Today is my first day at the job
+  diaryEntry: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus
+    nec luctus mi. Proin dignissim diam a diam bibendum luctus. Cras scelerisque
+    velit vel ex cursus, vitae posuere metus eleifend. Mauris eu egestas justo. Morbi
+    vel euismod urna. Maecenas ut laoreet lacus. Nunc porttitor sem vitae vehicula
+    vulp
   captainComment: You, cadet, do this
   tasks:
   - {fileID: 11400000, guid: 28bbae1fe4bb6984698e3adc392b8d72, type: 2}
