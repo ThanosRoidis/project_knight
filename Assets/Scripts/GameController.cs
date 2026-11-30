@@ -1,5 +1,9 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using Boxerino;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using Shared;
 
 public class GameController : Shared.BaseGameController
@@ -9,6 +13,24 @@ public class GameController : Shared.BaseGameController
     [SerializeField] private float hitstopSlowdown = 0.01f;
     private float hitstopStartTime;
     private float hitstopDuration;
+
+    private enum FlowState
+    {
+        None,
+        Diary,
+        FadingIn,
+        Briefing,
+        Playing,
+        Grade,
+        Ending
+    }
+
+    private ShiftData shift;
+    private List<TaskInstance> tasks = new List<TaskInstance>();
+    private FlowState flowState = FlowState.None;
+
+    /// <summary>When a shift flow is active, the intro fade is triggered by the flow (after the diary), not by SceneController.</summary>
+    public override bool HandlesFadeIntro => GetCurrentShift() != null && DiaryUI.Instance != null && TaskListUI.Instance != null;
 
     protected override void Awake()
     {
@@ -20,19 +42,121 @@ public class GameController : Shared.BaseGameController
     protected void Start()
     {
         LockPlayerControl();
+        SetupShift();
 
-        FadeImage.Instance.ExecuteOnClear += () => {
-            StartGameplay();
-        };
+        FadeImage.Instance.ExecuteOnClear += OnFadeCleared;
+
+        if (shift != null) {
+            // 1. Scene loads  2. Show the diary entry (screen is still faded out)
+            flowState = FlowState.Diary;
+            DiaryUI.Instance.Show(shift.day, shift.diaryEntry);
+        }
     }
 
     /// <summary>
-    /// Called by countdown timer after it is completed
+    /// Advances the shift flow (diary -> fade in -> task list -> gameplay, and the grade screen). Input is forwarded by PlayerController.
     /// </summary>
+    public void Progress()
+    {
+        switch (flowState) {
+            case FlowState.Diary:
+                // 3. Press continue  4. FadeImage will clear
+                DiaryUI.Instance.Hide();
+                flowState = FlowState.FadingIn;
+                FadeImage.Instance.FadeClear();
+                break;
+            case FlowState.Briefing:
+                // 6. Press continue  7. Assume control
+                TaskListUI.Instance.Hide();
+                flowState = FlowState.Playing;
+                StartGameplay();
+                break;
+            case FlowState.Grade:
+                flowState = FlowState.Ending;
+                AdvanceShift();
+                break;
+        }
+    }
+
+    private void OnFadeCleared()
+    {
+        if (shift == null) {
+            StartGameplay();
+            return;
+        }
+
+        if (flowState == FlowState.FadingIn) {
+            // 5. Shift tasks are shown
+            flowState = FlowState.Briefing;
+            IEnumerable<string> visible = tasks.Where(t => !t.Data.hidden).Select(t => t.Data.displayName);
+            TaskListUI.Instance.ShowBriefing(shift.captainComment, visible);        }
+    }
+
     public override void StartGameplay()
     {
         base.StartGameplay();
         UnlockPlayerControl();
+    }
+
+    private ShiftData GetCurrentShift()
+    {
+        ConsistentData data = ConsistentData.Instance;
+        CampaignScenario campaign = data != null ? data.campaign : null;
+        if (campaign == null) return null;
+        int index = data.currentShiftIndex;
+        return index >= 0 && index < campaign.shifts.Count ? campaign.shifts[index] : null;
+    }
+
+    private void SetupShift()
+    {
+        ShiftData current = GetCurrentShift();
+
+        if (current == null || DiaryUI.Instance == null || TaskListUI.Instance == null) {
+            Debug.LogWarning("GameController: no valid shift/campaign/UI, running without shift flow.");
+            return;
+        }
+
+        shift = current;
+        SceneContext context = SceneContext.Gather();
+        tasks = shift.tasks.Where(t => t != null).Select(t => t.CreateInstance(context)).ToList();
+    }
+
+    /// <summary>Called by the end-of-shift interactable.</summary>
+    public void FinishShift()
+    {
+        if (shift == null || flowState != FlowState.Playing) return;
+        flowState = FlowState.Grade;
+
+        LockPlayerControl();
+
+        float totalWeight = tasks.Sum(t => t.Data.weight);
+        float score = totalWeight <= 0f ? 1f : tasks.Sum(t => t.Data.weight * t.Progress) / totalWeight;
+        string grade = $"{Mathf.RoundToInt(score * 100f)}%";
+
+        IEnumerable<string> results = tasks
+            .Where(t => !t.Data.hidden)
+            .Select(t => $"{t.Data.displayName}: {(t.IsComplete ? "Done" : $"{Mathf.RoundToInt(t.Progress * 100f)}%")}");
+
+        TaskListUI.Instance.ShowGrade(grade, results);    }
+
+    private void AdvanceShift()
+    {
+        ConsistentData data = ConsistentData.Instance;
+        CampaignScenario campaign = data != null ? data.campaign : null;
+        int next = (data != null ? data.currentShiftIndex : 0) + 1;
+
+        if (campaign != null && next < campaign.shifts.Count) {
+            data.currentShiftIndex = next;
+            data.SaveData();
+            SceneController.Instance.LoadPlayScene();
+            return;
+        }
+
+        if (data != null) {
+            data.currentShiftIndex = 0;
+            data.SaveData();
+        }
+        SceneController.Instance.LoadMainMenuScene();
     }
 
     private void Update()

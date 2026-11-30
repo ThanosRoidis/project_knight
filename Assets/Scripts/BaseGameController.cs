@@ -17,6 +17,9 @@ namespace Shared
 
         public bool GameIsOn{ get => GameStarted && !GameEnded; }
 
+        /// <summary>If true, SceneController will not trigger the intro fade; the game controller does it.</summary>
+        public virtual bool HandlesFadeIntro => false;
+
 
         protected float _gameStartTime;
 

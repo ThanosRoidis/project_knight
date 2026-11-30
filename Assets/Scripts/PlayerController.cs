@@ -115,15 +115,18 @@ public class PlayerController : Shared.Singleton<PlayerController>
     void OnEnable()
     {
         input.Enable();
+        playerInput.UI.Enable();
     }
 
     void OnDisable()
     {
         input.Disable();
+        playerInput.UI.Disable();
     }
 
     void AssignInputs()
     {
+        playerInput.UI.Progress.performed += ctx => GameController.Instance?.Progress();
         input.Attack.performed += ctx => RegisterInputEventToBuffer(EventType.ATTACK, EventPressType.PRESSED);
         input.Jump.performed += ctx => RegisterInputEventToBuffer(EventType.JUMP, EventPressType.PRESSED);
         input.Defend.performed += ctx => RegisterInputEventToBuffer(EventType.DEFEND, EventPressType.PRESSED);

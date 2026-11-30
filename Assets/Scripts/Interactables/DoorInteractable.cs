@@ -32,6 +32,16 @@ public class DoorInteractable : Interactable
     private Quaternion closedRotation;
     private Coroutine rotateCoroutine;
 
+    public bool IsLocked => state == DoorState.Locked;
+    public bool IsBroken => state == DoorState.Broken;
+    public event System.Action<DoorInteractable> StateChanged;
+
+    public void SetBroken(bool broken)
+    {
+        if (IsLocked) return;
+        SetState(broken ? DoorState.Broken : DoorState.Normal);
+    }
+
     protected override void Awake()
     {
         base.Awake();
@@ -110,6 +120,7 @@ public class DoorInteractable : Interactable
     {
         state = newState;
         ApplyState();
+        StateChanged?.Invoke(this);
     }
 
     private void ApplyState()

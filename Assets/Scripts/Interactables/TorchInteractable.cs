@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class TorchInteractable : Interactable
@@ -12,6 +13,9 @@ public class TorchInteractable : Interactable
     private const string OffState = "OFF";
 
     private bool isOn;
+
+    public bool IsOn => isOn;
+    public event Action<TorchInteractable> StateChanged;
 
     protected override void Awake()
     {
@@ -36,14 +40,13 @@ public class TorchInteractable : Interactable
 
     public override void OnInteract()
     {
-        if (isOn) return;
+        SetState(!isOn, false);
+    }
 
-        SetTorchState(true, false);
-        SetTargeted(false);
-
-        if (interactionCollider != null) {
-            interactionCollider.enabled = false;
-        }
+    public void SetState(bool on, bool instant)
+    {
+        SetTorchState(on, instant);
+        StateChanged?.Invoke(this);
     }
 
     private void SetTorchState(bool enabled, bool instant)

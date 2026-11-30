@@ -9,6 +9,7 @@ using Boxerino;
 public class SaveDataContainer : BaseSaveDataContainer
 {
     public float timePlayedRealtime = 0f;
+    public int currentShiftIndex = 0;
     // Necessary for Newton.json
     public SaveDataContainer() : base()
     {
@@ -19,6 +20,7 @@ public class SaveDataContainer : BaseSaveDataContainer
     {
         ConsistentData boxerinoData = (ConsistentData)data;
         this.timePlayedRealtime = boxerinoData.timePlayedRealtime;
+        this.currentShiftIndex = boxerinoData.currentShiftIndex;
     }
 }
 
@@ -32,8 +34,11 @@ namespace Boxerino
         // This is the username that will be used for Unity Authentication. It is set to the SteamID if available, otherwise it will be set to the last saved username.
         public float timePlayedRealtime = 0f;
 
+        [Header("Campaign")]
+        public CampaignScenario campaign;
+        public int currentShiftIndex = 0;
 
-        // Start is called before the first frame update
+        // Start
         protected override void Awake()
         {
             base.Awake();
@@ -45,6 +50,7 @@ namespace Boxerino
         {
             SaveDataContainer boxerinoContainer = (SaveDataContainer)container;
             timePlayedRealtime = boxerinoContainer.timePlayedRealtime;
+            currentShiftIndex = boxerinoContainer.currentShiftIndex;
 
         }
 

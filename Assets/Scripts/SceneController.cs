@@ -19,7 +19,7 @@ namespace Shared
         void Start()
         {
             Time.timeScale = 1.0f;
-            if (_fadeIntro) {
+            if (_fadeIntro && !(BaseGameController.Instance != null && BaseGameController.Instance.HandlesFadeIntro)) {
                 FadeImage.Instance.FadeClear();
             }
         }
