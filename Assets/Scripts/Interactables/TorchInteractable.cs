@@ -4,6 +4,8 @@ using UnityEngine;
 public class TorchInteractable : Interactable
 {
     [Header("Torch")]
+    [SerializeField] private string lightText;
+    [SerializeField] private string extinguishText;
     [SerializeField] private Light lightSource;
     [SerializeField] private GameObject flameGO;
     [SerializeField] private Collider interactionCollider;
@@ -52,6 +54,15 @@ public class TorchInteractable : Interactable
     private void SetTorchState(bool enabled, bool instant)
     {
         isOn = enabled;
+
+        string nextInteractText = enabled ? extinguishText : lightText;
+        if (!string.IsNullOrWhiteSpace(nextInteractText)) {
+            interactText = nextInteractText;
+        }
+
+        if (IsTargeted) {
+            InteractableUI.Instance?.Show(this);
+        }
 
         if (lightSource != null) {
             lightSource.enabled = enabled;

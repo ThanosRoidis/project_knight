@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9124777410280308505}
+  - component: {fileID: 7270282959481546247}
   m_Layer: 0
   m_Name: Firetorch (Wall)
   m_TagString: Untagged
@@ -31,7 +32,54 @@ Transform:
   m_Children:
   - {fileID: 1404359290222970980}
   - {fileID: 1038872894510830246}
+  - {fileID: 4454842121195784173}
   m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7270282959481546247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 440534093280401794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f856ac2a1a0cdd645b4e2a6833962520, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Snapper
+  snapDistance: 0.5
+  snapDirection: {x: 0, y: 0, z: 1}
+  snapOrigin: {fileID: 2225528862121681164}
+--- !u!1 &2225528862121681164
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4454842121195784173}
+  m_Layer: 0
+  m_Name: Snap Origin
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4454842121195784173
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2225528862121681164}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0.0925}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9124777410280308505}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &711135533283178464
 PrefabInstance:
@@ -80,6 +128,14 @@ PrefabInstance:
     - target: {fileID: 555249640851236166, guid: 539b9900e5a0ef84597ec88c7fdd49b9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1154775904333696056, guid: 539b9900e5a0ef84597ec88c7fdd49b9, type: 3}
+      propertyPath: lightText
+      value: Light Torch
+      objectReference: {fileID: 0}
+    - target: {fileID: 1154775904333696056, guid: 539b9900e5a0ef84597ec88c7fdd49b9, type: 3}
+      propertyPath: extinguishText
+      value: Extinguish Torch
       objectReference: {fileID: 0}
     - target: {fileID: 1209375330125580254, guid: 539b9900e5a0ef84597ec88c7fdd49b9, type: 3}
       propertyPath: m_Name

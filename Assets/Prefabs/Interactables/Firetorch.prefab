@@ -45,7 +45,7 @@ Light:
   m_Type: 2
   m_Color: {r: 1, g: 0.7088902, b: 0.3443396, a: 1}
   m_Intensity: 0.75
-  m_Range: 3.5
+  m_Range: 3
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -180,6 +180,8 @@ MonoBehaviour:
   interactText: Light Torch
   interactDuration: 0
   resetProgressOnStop: 1
+  lightText: 
+  extinguishText: 
   lightSource: {fileID: 3241748960533371843}
   flameGO: {fileID: 4207866178995399687}
   interactionCollider: {fileID: 6569271059017981962}
@@ -283,7 +285,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: dc58fd85b75bc8647bc20680646544ff, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
