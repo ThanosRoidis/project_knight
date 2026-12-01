@@ -194,6 +194,31 @@ public class GameController : Shared.BaseGameController
         PlayerController.Instance.InputLocked = false;
     }
 
+    public void OnPlayerDied(Actor player)
+    {
+        LockPlayerControl();
+
+        Camera cam = Camera.main;
+        if (cam != null) {
+            Transform camTransform = cam.transform;
+            camTransform.SetParent(null, true);
+
+            if (!camTransform.TryGetComponent(out BoxCollider col)) {
+                col = camTransform.gameObject.AddComponent<BoxCollider>();
+            }
+            col.size = new Vector3(0.3f, 0.3f, 0.3f);
+
+            Rigidbody rb = camTransform.gameObject.AddComponent<Rigidbody>();
+            rb.mass = 1f;
+            rb.AddTorque(UnityEngine.Random.onUnitSphere * 2f, ForceMode.VelocityChange);
+        }
+
+        Destroy(player.gameObject);
+        StartCoroutine(Shared.GenericUtils.ExecuteDelayed(() => {
+            SceneController.Instance.LoadPlayScene();
+        }, 2f));
+    }
+
     public void ApplyHitstop(float duration)
     {
         if (duration == 0) {

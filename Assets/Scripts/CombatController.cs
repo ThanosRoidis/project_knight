@@ -23,6 +23,7 @@ public class CombatController : MonoBehaviour
     [SerializeField] private float attackDamageDelay = 0.2f;
     [SerializeField] private float attackResetDelay = 0.1f;
     [SerializeField] private float impactScale = 1f;
+    [SerializeField] private float attackRadius = 0.1f;
     [SerializeField] private LayerMask attackLayer;
 
     [Header("References")]
@@ -138,14 +139,15 @@ public class CombatController : MonoBehaviour
 
     void AttackRaycast()
     {
-        RaycastHit[] hits = Physics.RaycastAll(currentAttackContext.Origin, currentAttackContext.Direction, attackDistance, attackLayer);
+        RaycastHit[] hits = Physics.SphereCastAll(currentAttackContext.Origin, attackRadius, currentAttackContext.Direction, attackDistance, attackLayer);
         System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
 
         foreach (RaycastHit hit in hits) {
             Actor target = hit.transform.GetComponentInParent<Actor>();
             if (target == null || target == actor) continue;
 
-            target.GetHit(new HitInfo(hit.point, currentAttackContext.Direction, hit.normal, attackDamage, actor, impactScale));
+            Vector3 point = hit.distance > 0f ? hit.point : hit.collider.ClosestPoint(currentAttackContext.Origin);
+            target.GetHit(new HitInfo(point, currentAttackContext.Direction, hit.normal, attackDamage, actor, impactScale));
             return;
         }
     }

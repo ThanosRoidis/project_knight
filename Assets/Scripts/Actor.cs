@@ -174,6 +174,11 @@ public class Actor : MonoBehaviour
         dead = true;
 
         bool hasFeedback = hitFeedback != null && hitFeedback.Profile != null;
+        if (GetComponent<PlayerController>() != null && GameController.Instance != null) {
+            GameController.Instance.OnPlayerDied(this);
+            return;
+        }
+
         if (!hasFeedback || GetComponent<PlayerController>() != null) {
             Destroy(gameObject);
             return;
@@ -185,5 +190,11 @@ public class Actor : MonoBehaviour
         if (TryGetComponent(out MovementController movement)) movement.SetMovementInput(Vector2.zero);
 
         Destroy(gameObject, Mathf.Max(0.05f, hitFeedback.Profile.flashDuration));
+    }
+
+    public void Heal(int healAmount)
+    {
+        currentHealth = Mathf.Min(currentHealth + healAmount, MaxHealth);
+        HealthChanged?.Invoke(this);
     }
 }

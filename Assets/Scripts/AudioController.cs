@@ -20,11 +20,6 @@ namespace Shared
         [SerializeField] private AudioClip gameOverClip;
         [SerializeField] private AudioClip scoreClip;
         [SerializeField] private AudioClip scoreDecreaseClip;
-        [SerializeField] private AudioClip countdownClip;
-        [SerializeField] private AudioClip bellRingStart;
-        [SerializeField] private AudioClip bellRingEnd;
-        [SerializeField] private AudioClip fallingClip;
-        [SerializeField] private AudioClip landingClip;
         [SerializeField] private float SFXVolume = 0.05f;
         [SerializeField] private bool muteEditorMusic;
 
@@ -157,32 +152,6 @@ namespace Shared
         {
             PlaySFX(gameOverClip);
         }
-
-        public void PlayRoundStartSFX()
-        {
-            PlaySFX(bellRingStart);
-        }
-
-        public void PlayRoundEndSFX()
-        {
-            PlaySFX(bellRingEnd);
-        }
-
-        public void PlayCountdownSFX()
-        {
-            PlaySFX(countdownClip);
-        }
-
-        public void PlayLandingSFX()
-        {
-            PlaySFX(landingClip);
-        }
-
-        public void PlayFallingSFX()
-        {
-            PlaySFX(fallingClip);
-        }
-
 
         private string GetVolumePrefString(VolumeType volType)
         {

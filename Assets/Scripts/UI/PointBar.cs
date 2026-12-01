@@ -18,7 +18,7 @@ public class PointBar : MonoBehaviour
     }
     protected virtual void Start()
     {
-        _slider.value = 0;
+        _slider.value = _maxPoints > 0 ? (float)_points / _maxPoints : 0;
     }
 
     public virtual void SetMaxPoints(int maxPoints)

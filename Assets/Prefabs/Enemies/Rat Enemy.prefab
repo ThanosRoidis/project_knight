@@ -57,7 +57,7 @@ MonoBehaviour:
   maxHealth: 2
   hitSound: {fileID: 0}
   hitEffect: {fileID: 0}
-  height: 0.5
+  height: 1.5
   updateCenter: 1
   lookDirection: {fileID: 0}
   minLookPitch: -80
@@ -110,9 +110,10 @@ MonoBehaviour:
   attackDamageDelay: 0.41666666
   attackResetDelay: 0.1
   impactScale: 1
+  attackRadius: 0.1
   attackLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   attackOrigin: {fileID: 0}
   attackDirection: {fileID: 0}
   swordSwing: {fileID: 0}
@@ -164,13 +165,13 @@ CharacterController:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Height: 0.5
+  m_Height: 1.5
   m_Radius: 0.5
   m_SlopeLimit: 45
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0.25, z: 0}
+  m_Center: {x: 0, y: 0.75, z: 0}
 --- !u!195 &6446105521617792470
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -189,7 +190,7 @@ NavMeshAgent:
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 0.5
+  m_Height: 1.5
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -430,6 +431,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: aa41b1bbdfcfe594d84749166b61eea2, type: 3}
       propertyPath: m_Name
       value: Rat Mesh
+      objectReference: {fileID: 0}
+    - target: {fileID: 8879528566716807029, guid: aa41b1bbdfcfe594d84749166b61eea2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

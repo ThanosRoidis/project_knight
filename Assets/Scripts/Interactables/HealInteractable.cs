@@ -7,7 +7,7 @@ public class HealInteractable : Interactable
     public override void OnInteract()
     {
         //TODO: Heal the player
-
+        PlayerController.Instance.GetComponent<Actor>().Heal(healAmount);
         Destroy(gameObject);
     }
 }
