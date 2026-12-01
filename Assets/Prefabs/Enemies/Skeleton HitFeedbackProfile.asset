@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 85d31fd0d17b27746ad93166cda8e2f5, type: 3}
   m_Name: Skeleton HitFeedbackProfile
   m_EditorClassIdentifier: Assembly-CSharp::HitFeedbackProfile
-  hitSounds: []
+  hitSounds:
+  - {fileID: 8300000, guid: 286fba48039ecb94783563cc993e840a, type: 3}
   deathSounds: []
   pitchRange: {x: 0.9, y: 1.1}
   volume: 1

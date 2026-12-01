@@ -139483,6 +139483,7 @@ MonoBehaviour:
   interactText: End Shift
   interactDuration: 2
   resetProgressOnStop: 1
+  interactClip: {fileID: 0}
 --- !u!43 &1554664339
 Mesh:
   m_ObjectHideFlags: 0
@@ -141890,6 +141891,8 @@ MonoBehaviour:
   gameOverClip: {fileID: 0}
   scoreClip: {fileID: 0}
   scoreDecreaseClip: {fileID: 0}
+  sfxMinDistance: 2
+  sfxMaxDistance: 25
   SFXVolume: 0.05
   muteEditorMusic: 0
 --- !u!4 &1598269056
@@ -185333,17 +185336,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 944289690199339864, guid: 5d0c52b569976204585b086605010ca1, type: 3}
-      propertyPath: maxHealth
-      value: 5
-      objectReference: {fileID: 0}
+    - target: {fileID: 231101523049639723, guid: 5d0c52b569976204585b086605010ca1, type: 3}
+      propertyPath: 'stepClips.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: d419ebc0408e0044b9f570511f59d244, type: 3}
     - target: {fileID: 2354308844128308377, guid: 5d0c52b569976204585b086605010ca1, type: 3}
       propertyPath: m_Name
       value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 2354308844128308377, guid: 5d0c52b569976204585b086605010ca1, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4216433827903093559, guid: 5d0c52b569976204585b086605010ca1, type: 3}
       propertyPath: crosshair
@@ -185388,6 +185387,22 @@ PrefabInstance:
     - target: {fileID: 4410261269170714452, guid: 5d0c52b569976204585b086605010ca1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8756091512502496722, guid: 5d0c52b569976204585b086605010ca1, type: 3}
+      propertyPath: strafeMovementParams.speed
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8756091512502496722, guid: 5d0c52b569976204585b086605010ca1, type: 3}
+      propertyPath: forwardMovementParams.speed
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8756091512502496722, guid: 5d0c52b569976204585b086605010ca1, type: 3}
+      propertyPath: backwardMovementParams.speed
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8756091512502496722, guid: 5d0c52b569976204585b086605010ca1, type: 3}
+      propertyPath: attackingMovementParams.speed
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -84,6 +84,7 @@ MonoBehaviour:
   obstacleMask:
     serializedVersion: 2
     m_Bits: 4294967295
+  noticeClip: {fileID: 0}
   attackRange: 1.5
   attackDelay: 2
   leashDistance: 15

@@ -391,6 +391,7 @@ GameObject:
   - component: {fileID: 5130831950045237076}
   - component: {fileID: 1393360870470998768}
   - component: {fileID: 9006954343180371137}
+  - component: {fileID: 231101523049639723}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -453,7 +454,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Actor
   actorName: Player
-  maxHealth: 4
+  maxHealth: 5
   hitSound: {fileID: 0}
   hitEffect: {fileID: 0}
   height: 1.8
@@ -516,7 +517,7 @@ MonoBehaviour:
     m_Bits: 64
   attackOrigin: {fileID: 4999666845462305431}
   attackDirection: {fileID: 0}
-  swordSwing: {fileID: 0}
+  swordSwing: {fileID: 8300000, guid: b39af0d50828e8f4796cd5c192a0984a, type: 3}
 --- !u!143 &8533403128509949772
 CharacterController:
   m_ObjectHideFlags: 0
@@ -687,8 +688,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ddc2136a992c7c4a8da877d7a8c3364, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitFeedback
-  profile: {fileID: 0}
-  flashMaterial: {fileID: 0}
+  profile: {fileID: 11400000, guid: dd400c433575e0f48b73118dfb8090b8, type: 2}
+  flashMaterial: {fileID: 2100000, guid: 90534918073fdf54a89a01f8a3fd0cc5, type: 2}
+--- !u!114 &231101523049639723
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2354308844128308377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c32f443a30c8be8409d8f53586350282, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FootstepEvents
+  stepClips:
+  - {fileID: 8300000, guid: c71cb8f1cb055c34885a7c6b587c2240, type: 3}
 --- !u!1 &4498555185841807861
 GameObject:
   m_ObjectHideFlags: 0

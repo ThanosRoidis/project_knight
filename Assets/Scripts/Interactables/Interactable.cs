@@ -7,6 +7,9 @@ public abstract class Interactable : MonoBehaviour
     [SerializeField] protected float interactDuration;
     [SerializeField] protected bool resetProgressOnStop = true;
 
+    [Header("Audio")]
+    [SerializeField] protected AudioClip interactClip;
+
     private bool isTargeted;
     private bool isInteracting;
     private float interactionElapsed;
@@ -98,11 +101,17 @@ public abstract class Interactable : MonoBehaviour
 
     public abstract void OnInteract();
 
+    protected virtual AudioClip GetInteractClip()
+    {
+        return interactClip;
+    }
+
     private void CompleteInteraction()
     {
         isInteracting = false;
         interactionElapsed = 0f;
         UpdateProgressUI(1f);
+        Shared.AudioController.Instance?.PlaySFXAt(GetInteractClip(), transform.position);
         OnInteract();
 
         if (isTargeted) {

@@ -20,6 +20,8 @@ namespace Shared
         [SerializeField] private AudioClip gameOverClip;
         [SerializeField] private AudioClip scoreClip;
         [SerializeField] private AudioClip scoreDecreaseClip;
+        [SerializeField] private float sfxMinDistance = 2f;
+        [SerializeField] private float sfxMaxDistance = 25f;
         [SerializeField] private float SFXVolume = 0.05f;
         [SerializeField] private bool muteEditorMusic;
 
@@ -38,6 +40,8 @@ namespace Shared
                 AudioSource source = sourceGO.AddComponent<AudioSource>();
                 source.volume = SFXVolume;
                 source.playOnAwake = false;
+                source.outputAudioMixerGroup = sfxMixerGroup;
+                source.spatialBlend = 0f;
                 sources.Add(source);
             }
 
@@ -74,10 +78,33 @@ namespace Shared
             }
 
             if (!isPlaying) {
+                availableSource.spatialBlend = 0f;
+                availableSource.volume = SFXVolume;
                 availableSource.clip = clip;
                 availableSource.Play();
             }
         }
+
+        public void PlaySFXAt(AudioClip clip, Vector3 position, float volumeScale = 1f)
+        {
+            if (clip == null) return;
+            AudioSource availableSource = sources[0];
+            foreach (AudioSource source in sources) {
+                if (!source.isPlaying) {
+                    availableSource = source;
+                    break;
+                }
+            }
+
+            availableSource.transform.position = position;
+            availableSource.spatialBlend = 1f;
+            availableSource.minDistance = sfxMinDistance;
+            availableSource.maxDistance = sfxMaxDistance;
+            availableSource.volume = SFXVolume * volumeScale;
+            availableSource.clip = clip;
+            availableSource.Play();
+        }
+
 
         public void StopSFX(AudioClip clip)
         {

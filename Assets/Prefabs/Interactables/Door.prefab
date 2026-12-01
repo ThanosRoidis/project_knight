@@ -49,6 +49,7 @@ MonoBehaviour:
   interactText: 
   interactDuration: 0
   resetProgressOnStop: 1
+  interactClip: {fileID: 0}
   state: 0
   startsOpen: 0
   openAngle: -90
@@ -57,6 +58,9 @@ MonoBehaviour:
   closeDoorText: Close Door
   lockedDoorText: Locked Door
   repairDoorText: Repair Door
+  brokenDoorText: Broken Door
+  openClip: {fileID: 8300000, guid: c71cb8f1cb055c34885a7c6b587c2240, type: 3}
+  closeClip: {fileID: 8300000, guid: c71cb8f1cb055c34885a7c6b587c2240, type: 3}
   repairDuration: 2
 --- !u!114 &8367789595642358254
 MonoBehaviour:

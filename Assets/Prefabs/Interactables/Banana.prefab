@@ -112,6 +112,7 @@ MonoBehaviour:
   interactText: Heal
   interactDuration: 0
   resetProgressOnStop: 1
+  interactClip: {fileID: 8300000, guid: 4311897908d052143b5c012434c3a4cd, type: 3}
   healAmount: 1
 --- !u!114 &7442043165508480383
 MonoBehaviour:

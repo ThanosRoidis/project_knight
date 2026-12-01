@@ -753,6 +753,7 @@ MonoBehaviour:
   obstacleMask:
     serializedVersion: 2
     m_Bits: 4294967295
+  noticeClip: {fileID: 0}
   attackRange: 1.25
   attackDelay: 2
   leashDistance: 15
@@ -785,7 +786,7 @@ MonoBehaviour:
     m_Bits: 64
   attackOrigin: {fileID: 0}
   attackDirection: {fileID: 0}
-  swordSwing: {fileID: 0}
+  swordSwing: {fileID: 8300000, guid: b39af0d50828e8f4796cd5c192a0984a, type: 3}
 --- !u!114 &8540135757993965762
 MonoBehaviour:
   m_ObjectHideFlags: 0

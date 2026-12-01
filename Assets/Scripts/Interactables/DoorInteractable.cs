@@ -25,6 +25,10 @@ public class DoorInteractable : Interactable
     [SerializeField] private string repairDoorText = "Repair Door";
     [SerializeField] private string brokenDoorText = "Broken Door";
 
+    [Header("Door Audio (interactClip is used for repair)")]
+    [SerializeField] private AudioClip openClip;
+    [SerializeField] private AudioClip closeClip;
+
     [Header("Door Repair")]
     [SerializeField] private float repairDuration = 1.5f;
 
@@ -74,6 +78,20 @@ public class DoorInteractable : Interactable
         }
 
         ApplyState();
+    }
+
+    protected override AudioClip GetInteractClip()
+    {
+        if (isRotating) return null;
+
+        switch (state) {
+            case DoorState.Normal:
+                return isOpen ? closeClip : openClip;
+            case DoorState.Locked:
+                return CanOpenLocked ? (isOpen ? closeClip : openClip) : null;
+            default:
+                return base.GetInteractClip();
+        }
     }
 
     public override void OnInteract()

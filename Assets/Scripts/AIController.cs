@@ -23,6 +23,9 @@ public class AIController : MonoBehaviour
     [SerializeField] private float targetHeight = 1.0f;
     [SerializeField] private LayerMask obstacleMask = ~0;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip noticeClip;
+
     [Header("Combat")]
     [SerializeField] private float attackRange = 2f;
     [SerializeField] private float attackDelay = 1f;
@@ -114,6 +117,9 @@ public class AIController : MonoBehaviour
 
     private void EnterAlert()
     {
+        if (state != AIState.Alert) {
+            Shared.AudioController.Instance?.PlaySFXAt(noticeClip, transform.position);
+        }
         state = AIState.Alert;
         repathTimer = 0f;
     }
