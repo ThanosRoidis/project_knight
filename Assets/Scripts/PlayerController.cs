@@ -231,7 +231,10 @@ public class PlayerController : Shared.Singleton<PlayerController>
             return new Ray(actor.LookDirection.position, actor.LookDirection.forward);
         }
 
-        return cameraToUse.ScreenPointToRay(GetCrosshairScreenPosition());
+        Vector2 screenPos = GetCrosshairScreenPosition();
+        Vector3 viewportPos = new Vector3(screenPos.x / Screen.width, screenPos.y / Screen.height, 0f);
+
+        return cameraToUse.ViewportPointToRay(viewportPos);
     }
 
     private Vector2 GetCrosshairScreenPosition()
