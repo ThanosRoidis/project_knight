@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 489b7b34b14f054479f192e27182a3a5, type: 3}
+  m_Name: Shift 4
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftData
+  day: 35
+  diaryEntry: I KNEW IT! Skeletons. Actual, walking skeletons in the basement! I
+    reported it immediately, but the Commander laughed and asked whether I'd been
+    drinking the cleaning solution. Now they're roaming the corridors every night,
+    and somehow it's MY responsibility to deal with them. The others still refuse
+    to believe me. They call me paranoid, a coward, even a lunatic. Fine. Let them
+    laugh. I'll be the one laughing when they get eaten by a pile of bones.
+  captainComment: We've received another report of skeletons. Very funny. If you
+    have time to dress up bones and scare the staff, you have time to finish your
+    patrol. Deal with it. And stop filing complaints.
+  canRepairDoors: 1
+  canOpenLockedDoors: 1
+  tasks:
+  - {fileID: 0}

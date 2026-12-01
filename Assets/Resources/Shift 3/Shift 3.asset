@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 489b7b34b14f054479f192e27182a3a5, type: 3}
+  m_Name: Shift 3
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftData
+  day: 31
+  diaryEntry: Another month of this nonsense. Sir Reginald has been promoted to Senior
+    Guard. He can barely hold a sword, but apparently his uncle knows the Commander
+    rather well. Meanwhile, I have mastered the ancient art of door repair. I even
+    received a commendation for extinguishing a torch without setting the curtains
+    on fire. A proud moment indeed. I used to dream of glory. Now I dream of a chair
+    that doesn't wobble. Perhaps I should have studied accounting.
+  captainComment: There's been some noise coming from the basement. Probably those
+    rats again. Go down and investigate. Here, take the keys to the basement. And
+    please, don't make a fuss unless something is actually wrong. We can't keep sending
+    people down there every time you hear a squeak.
+  canRepairDoors: 1
+  canOpenLockedDoors: 1
+  tasks:
+  - {fileID: 0}

@@ -10,20 +10,52 @@ public class SceneContext
     public List<TorchInteractable> RoomTorches { get; } = new List<TorchInteractable>();
     public List<DoorInteractable> Doors { get; } = new List<DoorInteractable>();
 
-    public static SceneContext Gather()
+    public static SceneContext Gather(ShiftData shift)
     {
         SceneContext context = new SceneContext();
+        bool canRepair = shift == null || shift.canRepairDoors;
+        bool canOpenLocked = shift == null || shift.canOpenLockedDoors;
 
-        foreach (TorchInteractable torch in Object.FindObjectsOfType<TorchInteractable>(true)) {
-            if (IsInRoom(torch.transform)) context.RoomTorches.Add(torch);
-            else context.HallTorches.Add(torch);
-        }
-
-        foreach (DoorInteractable door in Object.FindObjectsOfType<DoorInteractable>(true)) {
+        DoorInteractable[] allDoors = Object.FindObjectsOfType<DoorInteractable>(true);
+        foreach (DoorInteractable door in allDoors) {
+            if (canOpenLocked) door.SetNormal();
+            door.RefreshState();
             if (!door.IsLocked) context.Doors.Add(door);
         }
 
+        foreach (TorchInteractable torch in Object.FindObjectsOfType<TorchInteractable>(true)) {
+            if (!IsInRoom(torch.transform)) {
+                context.HallTorches.Add(torch);
+            }
+            else {
+                torch.SetState(false, true);
+                if (IsRoomAccessible(torch.transform, allDoors, canRepair, canOpenLocked)) {
+                    context.RoomTorches.Add(torch);
+                }
+            }
+        }
+
         return context;
+    }
+
+    /// <summary>
+    /// A room is inaccessible when any door that is a descendant of the Room object is locked or broken
+    /// without the shift allowing to open/repair it.
+    /// </summary>
+    private static bool IsRoomAccessible(Transform transform, DoorInteractable[] allDoors, bool canRepair, bool canOpenLocked)
+    {
+        Transform room = null;
+        for (Transform t = transform.parent; t != null; t = t.parent) {
+            if (t.name.Contains(RoomKeyword)) room = t;
+            if (room != null) break;
+        }
+        if (room == null) return true;
+
+        foreach (DoorInteractable door in allDoors) {
+            if (!door.transform.IsChildOf(room)) continue;
+            if (door.IsBlocked(canRepair, canOpenLocked)) return false;
+        }
+        return true;
     }
 
     /// <summary>True if any ancestor GameObject has "Room" in its name.</summary>

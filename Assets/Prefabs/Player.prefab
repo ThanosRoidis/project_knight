@@ -475,11 +475,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovementController
   forwardMovementParams:
-    speed: 3.5
+    speed: 3
     acceleration: 18
     deceleration: 22
   backwardMovementParams:
-    speed: 1.5
+    speed: 2
     acceleration: 16
     deceleration: 20
   strafeMovementParams:
@@ -487,7 +487,7 @@ MonoBehaviour:
     acceleration: 17
     deceleration: 21
   attackingMovementParams:
-    speed: 1
+    speed: 1.5
     acceleration: 12
     deceleration: 16
   gravity: -9.8
@@ -510,6 +510,7 @@ MonoBehaviour:
   attackDamageDelay: 0.33333334
   attackResetDelay: 0.1
   impactScale: 1
+  attackRadius: 0.1
   attackLayer:
     serializedVersion: 2
     m_Bits: 64

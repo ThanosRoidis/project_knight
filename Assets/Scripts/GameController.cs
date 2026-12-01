@@ -29,6 +29,11 @@ public class GameController : Shared.BaseGameController
     private List<TaskInstance> tasks = new List<TaskInstance>();
     private FlowState flowState = FlowState.None;
 
+    /// <summary>Whether broken doors can be repaired in the current shift (always true without a shift flow).</summary>
+    public bool CanRepairDoors => shift == null || shift.canRepairDoors;
+    /// <summary>Whether locked doors can be opened in the current shift (always true without a shift flow).</summary>
+    public bool CanOpenLockedDoors => shift == null || shift.canOpenLockedDoors;
+
     /// <summary>When a shift flow is active, the intro fade is triggered by the flow (after the diary), not by SceneController.</summary>
     public override bool HandlesFadeIntro => GetCurrentShift() != null && DiaryUI.Instance != null && TaskListUI.Instance != null;
 
@@ -117,7 +122,7 @@ public class GameController : Shared.BaseGameController
         }
 
         shift = current;
-        SceneContext context = SceneContext.Gather();
+        SceneContext context = SceneContext.Gather(shift);
         tasks = shift.tasks.Where(t => t != null).Select(t => t.CreateInstance(context)).ToList();
     }
 

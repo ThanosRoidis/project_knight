@@ -34113,7 +34113,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8987085559028285184, guid: 589891bdfab4f52429176f911b310ca6, type: 3}
       propertyPath: state
-      value: 0
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8987085559028285184, guid: 589891bdfab4f52429176f911b310ca6, type: 3}
       propertyPath: openAngle
@@ -69289,7 +69289,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8987085559028285184, guid: 589891bdfab4f52429176f911b310ca6, type: 3}
       propertyPath: state
-      value: 0
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -71278,6 +71278,10 @@ PrefabInstance:
     - target: {fileID: 8447399176776348992, guid: 589891bdfab4f52429176f911b310ca6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8987085559028285184, guid: 589891bdfab4f52429176f911b310ca6, type: 3}
+      propertyPath: state
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -103556,7 +103560,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8987085559028285184, guid: 589891bdfab4f52429176f911b310ca6, type: 3}
       propertyPath: state
-      value: 0
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -104674,7 +104678,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Description\t"
+  m_text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec
+    luctus mi. Proin dignissim diam a diam bibendum luctus. Cras scelerisque velit
+    vel ex cursus, vitae posuere metus eleifend. Mauris eu egestas justo. Morbi vel
+    euismod urna. '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -162027,7 +162034,11 @@ MonoBehaviour:
   m_text: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec
     luctus mi. Proin dignissim diam a diam bibendum luctus. Cras scelerisque velit
     vel ex cursus, vitae posuere metus eleifend. Mauris eu egestas justo. Morbi vel
-    euismod urna. Maecenas ut laoreet lacus. Nunc porttitor sem vitae vehicula vulp
+    euismod urna. Maecenas ut laoreet lacus. Nunc porttitor sem vitae vehicula vulpLorem
+    ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec luctus mi. Proin
+    dignissim diam a diam bibendum luctus. Cras scelerisque velit vel ex cursus,
+    vitae posuere metus eleifend. Mauris eu egestas justo. Morbi vel euismod urna.
+    Maecenas ut laoreet lacus. Nunc porttitor sem vitae vehicula vulp
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -182842,6 +182853,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8447399176776348992, guid: 589891bdfab4f52429176f911b310ca6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8987085559028285184, guid: 589891bdfab4f52429176f911b310ca6, type: 3}
+      propertyPath: state
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

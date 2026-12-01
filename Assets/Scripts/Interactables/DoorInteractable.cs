@@ -23,6 +23,7 @@ public class DoorInteractable : Interactable
     [SerializeField] private string closeDoorText = "Close Door";
     [SerializeField] private string lockedDoorText = "Locked Door";
     [SerializeField] private string repairDoorText = "Repair Door";
+    [SerializeField] private string brokenDoorText = "Broken Door";
 
     [Header("Door Repair")]
     [SerializeField] private float repairDuration = 1.5f;
@@ -35,6 +36,25 @@ public class DoorInteractable : Interactable
     public bool IsLocked => state == DoorState.Locked;
     public bool IsBroken => state == DoorState.Broken;
     public event System.Action<DoorInteractable> StateChanged;
+
+    private static bool CanRepair => GameController.Instance == null || GameController.Instance.CanRepairDoors;
+    private static bool CanOpenLocked => GameController.Instance == null || GameController.Instance.CanOpenLockedDoors;
+
+    /// <summary>True if the door state blocks passage under the given shift abilities.</summary>
+    public bool IsBlocked(bool canRepair, bool canOpenLocked)
+    {
+        return (IsLocked && !canOpenLocked) || (IsBroken && !canRepair);
+    }
+
+    public void RefreshState()
+    {
+        ApplyState();
+    }
+
+    public void SetNormal()
+    {
+        if (state != DoorState.Normal) SetState(DoorState.Normal);
+    }
 
     public void SetBroken(bool broken)
     {
@@ -62,9 +82,10 @@ public class DoorInteractable : Interactable
 
         switch (state) {
             case DoorState.Locked:
+                if (CanOpenLocked) ToggleDoor();
                 return;
             case DoorState.Broken:
-                SetState(DoorState.Normal);
+                if (CanRepair) SetState(DoorState.Normal);
                 return;
             case DoorState.Normal:
                 ToggleDoor();
@@ -133,7 +154,7 @@ public class DoorInteractable : Interactable
                 interactDuration = 0f;
                 break;
             case DoorState.Broken:
-                interactDuration = Mathf.Max(0f, repairDuration);
+                interactDuration = CanRepair ? Mathf.Max(0f, repairDuration) : 0f;
                 break;
         }
 
@@ -147,10 +168,10 @@ public class DoorInteractable : Interactable
                 interactText = isOpen ? closeDoorText : openDoorText;
                 break;
             case DoorState.Locked:
-                interactText = lockedDoorText;
+                interactText = CanOpenLocked ? (isOpen ? closeDoorText : openDoorText) : lockedDoorText;
                 break;
             case DoorState.Broken:
-                interactText = repairDoorText;
+                interactText = CanRepair ? repairDoorText : brokenDoorText;
                 break;
         }
 

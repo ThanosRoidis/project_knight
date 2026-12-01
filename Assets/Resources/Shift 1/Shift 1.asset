@@ -13,12 +13,16 @@ MonoBehaviour:
   m_Name: Shift 1
   m_EditorClassIdentifier: Assembly-CSharp::ShiftData
   day: 1
-  diaryEntry: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus
-    nec luctus mi. Proin dignissim diam a diam bibendum luctus. Cras scelerisque
-    velit vel ex cursus, vitae posuere metus eleifend. Mauris eu egestas justo. Morbi
-    vel euismod urna. Maecenas ut laoreet lacus. Nunc porttitor sem vitae vehicula
-    vulp
-  captainComment: You, cadet, do this
+  diaryEntry: Today, I officially joined the Royal Knight's Guard! After finishing
+    top of my class at the academy, I can finally put my training to good use. A
+    prestigious position, a noble duty, and the honour of protecting the King's summer
+    residence! I can hardly contain my excitement. I shall serve with courage, discipline,
+    and unwavering dedication. Mother will be so proud. I will quickly rise through
+    the ranks and be a Commander in no time!
+  captainComment: What do we have here, a new cadet? Take it easy son, things are
+    chill here. Just make sure to light all torches in the hallways and extinguish
+    those inside private rooms. No need to burn through the budget. Familiarise yourself
+    with the castle. Try not to get lost!
   tasks:
   - {fileID: 11400000, guid: 28bbae1fe4bb6984698e3adc392b8d72, type: 2}
   - {fileID: 11400000, guid: c478a89a47c666448af5fada1f9a58ff, type: 2}

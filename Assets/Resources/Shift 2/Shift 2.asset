@@ -12,8 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 489b7b34b14f054479f192e27182a3a5, type: 3}
   m_Name: Shift 2
   m_EditorClassIdentifier: Assembly-CSharp::ShiftData
-  day: 78
-  diaryEntry: Day 1 sucked
-  captainComment: 'New day, new tasks '
+  day: 7
+  diaryEntry: A week has passed, and I have yet to cross swords with a single enemy.
+    My days are spent lighting torches, putting them out, and occasionally chasing
+    mice. I trained for years to become a knight, not a glorified candle boy! Still,
+    I must remain positive. Every great warrior starts somewhere. Perhaps tomorrow
+    will bring something worthy of my talents. In the meantime, I shall continue
+    to give it my all. Surely, someone important will notice.
+  captainComment: We've had complaints about rats in the castle. Get rid of them
+    before they start chewing through the supplies. Also, several doors are broken.
+    Fix them. And do try to keep the noise down. Some of us are trying to sleep.
+  canRepairDoors: 1
+  canOpenLockedDoors: 0
   tasks:
   - {fileID: 11400000, guid: bf027fcb85db6194396d82b5cf9073fd, type: 2}
