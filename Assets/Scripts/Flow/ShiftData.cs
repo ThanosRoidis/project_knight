@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "Shift", menuName = "Knight/Shift")]
+[CreateAssetMenu(fileName = "Shift", menuName = "Scriptable Objects/Shift")]
 public class ShiftData : ScriptableObject
 {
     public int day = 1;

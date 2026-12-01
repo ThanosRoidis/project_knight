@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 6446105521617792470}
   - component: {fileID: 7799450114904898648}
   - component: {fileID: 7207903789228989570}
+  - component: {fileID: -7018424963007576094}
   m_Layer: 0
   m_Name: Rat Enemy
   m_TagString: Untagged
@@ -106,8 +107,9 @@ MonoBehaviour:
   attackDistance: 2
   attackDuration: 0.5833333
   attackDamage: 1
-  attackDamageDelay: 0.2
+  attackDamageDelay: 0.41666666
   attackResetDelay: 0.1
+  impactScale: 1
   attackLayer:
     serializedVersion: 2
     m_Bits: 0
@@ -310,6 +312,20 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &-7018424963007576094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 801701446056755078}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ddc2136a992c7c4a8da877d7a8c3364, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitFeedback
+  profile: {fileID: 11400000, guid: 038bda58b7463984abfd31bd6f7a636f, type: 2}
+  flashMaterial: {fileID: 2100000, guid: 90534918073fdf54a89a01f8a3fd0cc5, type: 2}
 --- !u!1 &8196148345059530823
 GameObject:
   m_ObjectHideFlags: 0

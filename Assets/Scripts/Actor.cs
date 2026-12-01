@@ -30,7 +30,9 @@ public class Actor : MonoBehaviour
 
     private AudioSource audioSource;
     private Animator animator;
+    private HitFeedback hitFeedback;
     private int currentHealth;
+    private bool dead;
 
     private string currentAnimationState;
     private float xRotation;
@@ -80,6 +82,7 @@ public class Actor : MonoBehaviour
         currentHealth = maxHealth;
         audioSource = GetComponent<AudioSource>();
         animator = GetComponent<Animator>();
+        hitFeedback = GetComponent<HitFeedback>();
         ApplyHeight();
 
         if (lookDirection == null) {
@@ -143,9 +146,17 @@ public class Actor : MonoBehaviour
         if (currentHealth <= 0) { Die(); }
     }
 
-    public void GetHit(Vector3 pos, int damage)
+    public void GetHit(HitInfo info)
     {
-        TakeDamage(damage);
+        if (dead) return;
+
+        TakeDamage(info.Damage);
+        bool killed = currentHealth <= 0;
+
+        if (hitFeedback != null && hitFeedback.Profile != null) {
+            hitFeedback.Play(info, killed);
+            return;
+        }
 
         if (audioSource != null && hitSound != null) {
             audioSource.pitch = 1;
@@ -153,13 +164,26 @@ public class Actor : MonoBehaviour
         }
 
         if (hitEffect != null) {
-            GameObject GO = Instantiate(hitEffect, pos, Quaternion.identity);
+            GameObject GO = Instantiate(hitEffect, info.Point, Quaternion.identity);
             Destroy(GO, 20);
         }
     }
 
     void Die()
     {
-        Destroy(gameObject);
+        dead = true;
+
+        bool hasFeedback = hitFeedback != null && hitFeedback.Profile != null;
+        if (!hasFeedback || GetComponent<PlayerController>() != null) {
+            Destroy(gameObject);
+            return;
+        }
+
+        // Stop the dying actor from acting while the death feedback plays out.
+        if (TryGetComponent(out AIController ai)) ai.enabled = false;
+        if (TryGetComponent(out CombatController combat)) combat.enabled = false;
+        if (TryGetComponent(out MovementController movement)) movement.SetMovementInput(Vector2.zero);
+
+        Destroy(gameObject, Mathf.Max(0.05f, hitFeedback.Profile.flashDuration));
     }
 }

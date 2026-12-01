@@ -28,6 +28,8 @@ public class MovementController : MonoBehaviour
     private Vector3 playerVelocity;
     private Vector3 movementInput;
     private Vector3 currentLocalVelocity;
+    private Vector3 impulseVelocity;
+    private float impulseDecay;
 
     public bool IsMoving => currentLocalVelocity.sqrMagnitude > 0.001f;
 
@@ -36,6 +38,15 @@ public class MovementController : MonoBehaviour
         characterController = GetComponent<CharacterController>();
         actor = GetComponent<Actor>();
         combatController = GetComponent<CombatController>();
+    }
+
+    public void AddImpulse(Vector3 direction, float force, float duration)
+    {
+        direction.y = 0f;
+        if (direction.sqrMagnitude <= 0.0001f || force <= 0f) return;
+
+        impulseVelocity = direction.normalized * force;
+        impulseDecay = force / Mathf.Max(0.01f, duration);
     }
 
     public void SetMovementInput(Vector2 input)
@@ -72,7 +83,8 @@ public class MovementController : MonoBehaviour
             : activeMovementParams.deceleration;
 
         currentLocalVelocity = Vector3.MoveTowards(currentLocalVelocity, targetLocalVelocity, movementDelta * deltaTime);
-        characterController.Move(transform.TransformDirection(currentLocalVelocity) * deltaTime);
+        impulseVelocity = Vector3.MoveTowards(impulseVelocity, Vector3.zero, impulseDecay * deltaTime);
+        characterController.Move((transform.TransformDirection(currentLocalVelocity) + impulseVelocity) * deltaTime);
 
         playerVelocity.y += gravity * deltaTime;
         characterController.Move(playerVelocity * deltaTime);

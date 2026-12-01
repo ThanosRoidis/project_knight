@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "FixBrokenDoorsTask", menuName = "Knight/Tasks/Fix Broken Doors")]
+[CreateAssetMenu(fileName = "FixBrokenDoorsTask", menuName = "Scriptable Objects/Tasks/Fix Broken Doors")]
 public class FixBrokenDoorsTask : TaskData
 {
     [Header("Doors (non-locked only)")]

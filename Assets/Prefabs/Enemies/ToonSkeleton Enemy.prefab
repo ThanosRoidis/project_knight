@@ -678,12 +678,13 @@ GameObject:
   - component: {fileID: 403496}
   - component: {fileID: 5953765004345109264}
   - component: {fileID: 8904631389456216691}
-  - component: {fileID: 4218737152943749052}
-  - component: {fileID: 9542308}
-  - component: {fileID: 6834274559413374466}
-  - component: {fileID: 8540135757993965762}
-  - component: {fileID: 8346386033934574406}
   - component: {fileID: 2694569581143619015}
+  - component: {fileID: 8540135757993965762}
+  - component: {fileID: 6834274559413374466}
+  - component: {fileID: 4520824090373513310}
+  - component: {fileID: 9542308}
+  - component: {fileID: 8346386033934574406}
+  - component: {fileID: 4218737152943749052}
   m_Layer: 0
   m_Name: ToonSkeleton Enemy
   m_TagString: Untagged
@@ -760,75 +761,30 @@ MonoBehaviour:
   turnSpeed: 540
   repathInterval: 0.2
   waypointReachedDistance: 0.3
---- !u!195 &4218737152943749052
-NavMeshAgent:
+--- !u!114 &2694569581143619015
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 165424}
   m_Enabled: 1
-  m_AgentTypeID: 0
-  m_Radius: 0.5
-  m_Speed: 3.5
-  m_Acceleration: 8
-  avoidancePriority: 50
-  m_AngularSpeed: 120
-  m_StoppingDistance: 0
-  m_AutoTraverseOffMeshLink: 1
-  m_AutoBraking: 1
-  m_AutoRepath: 1
-  m_Height: 1.8
-  m_BaseOffset: 0
-  m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 4
---- !u!95 &9542308
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 165424}
-  m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: f3392e95529ae7540ad53657e3d0ce7d, type: 3}
-  m_Controller: {fileID: 22100000, guid: e329599a90fcbfe4599d13b5f5c8632a, type: 2}
-  m_CullingMode: 1
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 1
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!143 &6834274559413374466
-CharacterController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 165424}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6278dbdf20b0fc44b9ba1b66bd5c41e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CombatController
+  attackDistance: 2
+  attackDuration: 1
+  attackDamage: 1
+  attackDamageDelay: 0.33333334
+  attackResetDelay: 0.1
+  impactScale: 1
+  attackLayer:
     serializedVersion: 2
     m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Height: 1.8
-  m_Radius: 0.5
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0.9, z: 0}
+  attackOrigin: {fileID: 0}
+  attackDirection: {fileID: 0}
+  swordSwing: {fileID: 0}
 --- !u!114 &8540135757993965762
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -859,6 +815,67 @@ MonoBehaviour:
     deceleration: 16
   gravity: -9.8
   jumpHeight: 1.2
+--- !u!143 &6834274559413374466
+CharacterController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 165424}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Height: 1.8
+  m_Radius: 0.5
+  m_SlopeLimit: 45
+  m_StepOffset: 0.3
+  m_SkinWidth: 0.08
+  m_MinMoveDistance: 0.001
+  m_Center: {x: 0, y: 0.9, z: 0}
+--- !u!114 &4520824090373513310
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 165424}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ddc2136a992c7c4a8da877d7a8c3364, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitFeedback
+  profile: {fileID: 11400000, guid: f75a7aae0960e5a49a4c2640e7099488, type: 2}
+  flashMaterial: {fileID: 2100000, guid: 90534918073fdf54a89a01f8a3fd0cc5, type: 2}
+--- !u!95 &9542308
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 165424}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: f3392e95529ae7540ad53657e3d0ce7d, type: 3}
+  m_Controller: {fileID: 22100000, guid: e329599a90fcbfe4599d13b5f5c8632a, type: 2}
+  m_CullingMode: 1
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 1
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!82 &8346386033934574406
 AudioSource:
   m_ObjectHideFlags: 0
@@ -956,29 +973,28 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &2694569581143619015
-MonoBehaviour:
+--- !u!195 &4218737152943749052
+NavMeshAgent:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 165424}
   m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a6278dbdf20b0fc44b9ba1b66bd5c41e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CombatController
-  attackDistance: 2
-  attackDuration: 0.5833333
-  attackDamage: 1
-  attackDamageDelay: 0.2
-  attackResetDelay: 0.1
-  attackLayer:
-    serializedVersion: 2
-    m_Bits: 0
-  attackOrigin: {fileID: 0}
-  attackDirection: {fileID: 0}
-  swordSwing: {fileID: 0}
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 1.8
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
 --- !u!1 &165938
 GameObject:
   m_ObjectHideFlags: 0

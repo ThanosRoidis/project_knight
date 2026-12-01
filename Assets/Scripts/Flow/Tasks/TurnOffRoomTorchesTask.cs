@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "TurnOffRoomTorchesTask", menuName = "Knight/Tasks/Turn Off Room Torches")]
+[CreateAssetMenu(fileName = "TurnOffRoomTorchesTask", menuName = "Scriptable Objects/Tasks/Turn Off Room Torches")]
 public class TurnOffRoomTorchesTask : TorchTaskData
 {
     [Header("Room Torches (under a 'Room' object)")]
