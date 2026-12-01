@@ -15,5 +15,4 @@ MonoBehaviour:
   displayName: Light all hall torches
   hidden: 0
   weight: 1
-  torchesToLight: 3
-  torchesToTurnOff: 0
+  torchesToLight: 10

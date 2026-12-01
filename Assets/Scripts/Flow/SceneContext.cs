@@ -26,6 +26,7 @@ public class SceneContext
 
         foreach (TorchInteractable torch in Object.FindObjectsOfType<TorchInteractable>(true)) {
             if (!IsInRoom(torch.transform)) {
+                torch.SetState(true, true);
                 context.HallTorches.Add(torch);
             }
             else {
