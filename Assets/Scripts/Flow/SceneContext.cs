@@ -9,6 +9,7 @@ public class SceneContext
     public List<TorchInteractable> HallTorches { get; } = new List<TorchInteractable>();
     public List<TorchInteractable> RoomTorches { get; } = new List<TorchInteractable>();
     public List<DoorInteractable> Doors { get; } = new List<DoorInteractable>();
+    public List<Actor> Enemies { get; } = new List<Actor>();
 
     public static SceneContext Gather(ShiftData shift)
     {
@@ -35,11 +36,17 @@ public class SceneContext
             }
         }
 
+        foreach (Actor actor in Object.FindObjectsOfType<Actor>(true)) {
+            if (actor.GetComponent<PlayerController>() != null) continue;
+            actor.gameObject.SetActive(false);
+            context.Enemies.Add(actor);
+        }
+
         return context;
     }
 
     /// <summary>
-    /// A room is inaccessible when any door that is a descendant of the Room object is locked or broken
+    /// A room is
     /// without the shift allowing to open/repair it.
     /// </summary>
     private static bool IsRoomAccessible(Transform transform, DoorInteractable[] allDoors, bool canRepair, bool canOpenLocked)

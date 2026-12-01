@@ -66,4 +66,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Boxerino.ConsistentData
   timePlayedRealtime: 0
   campaign: {fileID: 11400000, guid: 66fe3a2df36a1e34cb4d75e30c242f73, type: 2}
-  currentShiftIndex: 0
+  currentShiftIndex: 2

@@ -26,3 +26,4 @@ MonoBehaviour:
   canOpenLockedDoors: 0
   tasks:
   - {fileID: 11400000, guid: bf027fcb85db6194396d82b5cf9073fd, type: 2}
+  - {fileID: 11400000, guid: bc1ad85a352cb044eaedd11d11cbc482, type: 2}

@@ -5,6 +5,10 @@ TagManager:
   serializedVersion: 3
   tags:
   - SAVE_DATA
+  - ENEMY_SHIFT_2
+  - ENEMY_SHIFT_3
+  - ENEMY_SHIFT_4
+  - ENEMY_SHIFT_5
   layers:
   - Default
   - TransparentFX

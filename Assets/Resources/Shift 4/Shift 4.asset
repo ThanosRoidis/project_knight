@@ -25,4 +25,4 @@ MonoBehaviour:
   canRepairDoors: 1
   canOpenLockedDoors: 1
   tasks:
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 405a37010569cc541b25af03aa9ffaa1, type: 2}

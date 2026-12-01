@@ -11,6 +11,8 @@ public class GameController : Shared.BaseGameController
     public static new GameController Instance { get => (GameController)BaseGameController.Instance; }
 
     [SerializeField] private float hitstopSlowdown = 0.01f;
+    [SerializeField] private List<GameObject> enemyGroups;
+    private Dictionary<string, GameObject> tag2enemyGroup;
     private float hitstopStartTime;
     private float hitstopDuration;
 
@@ -115,6 +117,12 @@ public class GameController : Shared.BaseGameController
     private void SetupShift()
     {
         ShiftData current = GetCurrentShift();
+        tag2enemyGroup = new Dictionary<string, GameObject>();
+        foreach(GameObject group in enemyGroups) {
+            tag2enemyGroup[group.tag] = group;
+            group.SetActive(false);
+        }
+        
 
         if (current == null || DiaryUI.Instance == null || TaskListUI.Instance == null) {
             Debug.LogWarning("GameController: no valid shift/campaign/UI, running without shift flow.");
@@ -124,6 +132,12 @@ public class GameController : Shared.BaseGameController
         shift = current;
         SceneContext context = SceneContext.Gather(shift);
         tasks = shift.tasks.Where(t => t != null).Select(t => t.CreateInstance(context)).ToList();
+    }
+
+    public GameObject GetEnemyGroup(string tag)
+    {
+        if (tag2enemyGroup.TryGetValue(tag, out GameObject group)) return group;
+        return null;
     }
 
     /// <summary>Called by the end-of-shift interactable.</summary>
