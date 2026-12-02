@@ -10,6 +10,7 @@ public class GameController : Shared.BaseGameController
 {
     public static new GameController Instance { get => (GameController)BaseGameController.Instance; }
 
+    [SerializeField] private int targetFPS = 30;
     [SerializeField] private float hitstopSlowdown = 0.01f;
     [SerializeField] private List<GameObject> enemyGroups;
     private Dictionary<string, GameObject> tag2enemyGroup;
@@ -42,6 +43,7 @@ public class GameController : Shared.BaseGameController
     protected override void Awake()
     {
         base.Awake();
+        Application.targetFrameRate = targetFPS;
         hitstopStartTime = -1f;
         hitstopDuration = -1f;
     }
