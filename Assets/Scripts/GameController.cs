@@ -48,7 +48,7 @@ public class GameController : Shared.BaseGameController
         hitstopDuration = -1f;
     }
 
-    protected void Start()
+    protected virtual void Start()
     {
         LockPlayerControl();
         SetupShift();

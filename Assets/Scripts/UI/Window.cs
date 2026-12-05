@@ -10,7 +10,8 @@ namespace Shared
     {
         [SerializeField] protected bool freeze;
         [SerializeField] protected bool lockControl;
-        [SerializeField] protected GameObject defaultSelection;
+        [SerializeField] private GameObject defaultSelection;
+        public GameObject DefaultSelection { get => defaultSelection; set => defaultSelection = value; }
         [SerializeField] protected string windowTitle;
         [Tooltip("Close the window when 'Back' is pressed")]
         [SerializeField] protected bool closeOnBack = true;
