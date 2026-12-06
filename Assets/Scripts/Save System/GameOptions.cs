@@ -1,4 +1,4 @@
-using Boxerino;
+using Game;
 using Shared;
 using System;
 using System.IO;
@@ -7,28 +7,31 @@ using System.IO;
 [Serializable]
 public class GameOptionsContainer : BaseGameOptionsContainer
 {
-    public bool smashBoxOnStartup;
+    public int internalResolutionWidth = 640;
+    public int internalResolutionHeight = 480;
 
     // Necessary for Newton.json
     public GameOptionsContainer() : base()
     {
     }
 
-    public GameOptionsContainer(BaseGameOptions gameOptions) : base(gameOptions)
+    public GameOptionsContainer(BaseGameOptions baseGameOptions) : base(baseGameOptions)
     {
-        GameOptions boxerinoGameOptions = (GameOptions)gameOptions;
-        this.smashBoxOnStartup = boxerinoGameOptions.smashBoxOnStartup;
+        GameOptions gameOptions = (GameOptions)baseGameOptions;
+        this.internalResolutionWidth = gameOptions.internalResolutionWidth;
+        this.internalResolutionHeight = gameOptions.internalResolutionHeight;
     }
 }
 
 
-namespace Boxerino
+namespace Game
 {
     public class GameOptions : BaseGameOptions
     {
         public static new GameOptions Instance { get => (GameOptions)BaseGameOptions.Instance; }
 
-        public bool smashBoxOnStartup;
+        public int internalResolutionWidth = 640;
+        public int internalResolutionHeight = 480;
 
         // Start is called before the first frame update
         protected override void Awake()
@@ -39,8 +42,10 @@ namespace Boxerino
 
         protected override void FromContainer(BaseGameOptionsContainer container)
         {
-            GameOptionsContainer boxerinoContainer = (GameOptionsContainer)container;
-            smashBoxOnStartup = boxerinoContainer.smashBoxOnStartup;
+            base.FromContainer(container);
+            GameOptionsContainer gameOptionsContainer = (GameOptionsContainer)container;
+            this.internalResolutionWidth = gameOptionsContainer.internalResolutionWidth;
+            this.internalResolutionHeight = gameOptionsContainer.internalResolutionHeight;
         }
 
         protected override BaseGameOptionsContainer LoadContainer(IDataService dataService, string saveFilepath)

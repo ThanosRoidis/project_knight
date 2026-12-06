@@ -13,7 +13,9 @@ namespace Shared
 {
     public class ResolutionSelector : HorizontalSelector<ResolutionOption>
     {
-        private static int BASE_RESOLUTION_HEIGHT = 360;
+        private static int BASE_RESOLUTION_HEIGHT = 480;
+        private const int MIN_WIDTH = 640;
+        private const int MIN_HEIGHT = 480;
         [SerializeField] private List<Vector2Int> aspectRatios;
 
 
@@ -31,6 +33,11 @@ namespace Shared
             // Register apply behavior with the base selector so callers can invoke ApplyCurrent()
             base.ApplyAction = resOp => {
                 Screen.SetResolution(resOp.resolution.width, resOp.resolution.height, resOp.fullscreenMode, Screen.currentResolution.refreshRateRatio);
+                if (BaseGameOptions.Instance != null) {
+                    BaseGameOptions.Instance.screenWidth = resOp.resolution.width;
+                    BaseGameOptions.Instance.screenHeight = resOp.resolution.height;
+                    BaseGameOptions.Instance.fullscreen = resOp.fullscreenMode == FullScreenMode.ExclusiveFullScreen;
+                }
                 PlayerPrefs.Save();
             };
 
@@ -47,7 +54,7 @@ namespace Shared
         /// </summary>
         private void InitializeResolutionOptions()
         {
-            List<Resolution> fullScreenResolutions = DeduplicateBySize(Screen.resolutions.Where(res => res.height % 360 == 0).ToArray());
+            List<Resolution> fullScreenResolutions = DeduplicateBySize(Screen.resolutions.Where(res => res.width >= MIN_WIDTH && res.height >= MIN_HEIGHT).ToArray());
             int maxHeight = fullScreenResolutions[fullScreenResolutions.Count - 1].height;
             int maxWidth = fullScreenResolutions[fullScreenResolutions.Count - 1].width;
 

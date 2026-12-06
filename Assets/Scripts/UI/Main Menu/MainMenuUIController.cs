@@ -52,8 +52,6 @@ namespace Template
             }
             MainMenuWindow.DefaultSelection = preseletectedOption;
             MainMenuWindow.Open();
-
-
         }
 
     }

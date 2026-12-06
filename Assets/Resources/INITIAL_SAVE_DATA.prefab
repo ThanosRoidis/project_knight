@@ -51,7 +51,12 @@ MonoBehaviour:
   masterVolume: 50
   musicVolume: 50
   sfxVolume: 50
-  smashBoxOnStartup: 0
+  internalResolutionWidth: 320
+  internalResolutionHeight: 240
+  screenWidth: 1920
+  screenHeight: 1080
+  fullscreen: 0
+  targetFps: 20
 --- !u!114 &969840482487798395
 MonoBehaviour:
   m_ObjectHideFlags: 0

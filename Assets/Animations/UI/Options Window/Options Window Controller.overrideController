@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Options Window Controller
+  m_Controller: {fileID: 9100000, guid: d0db4005921025a4c947049ae9238066, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 6286bd0a27c364b49a94d35f79808a77, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: add14cd6d9a39734cba069c7ada9ef81, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 3e59e49f7ef590442a66c7fb823c1372, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 2606191d94a920c489f41d0c6be8595c, type: 2}

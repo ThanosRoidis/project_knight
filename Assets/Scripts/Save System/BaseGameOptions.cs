@@ -11,8 +11,12 @@ public class BaseGameOptionsContainer
     public float masterVolume;
     public float musicVolume;
     public float sfxVolume;
+    public int screenWidth = 640;
+    public int screenHeight = 480;
+    public bool fullscreen = false;
+    public int targetFps = 30;
 
-    // Necessary for Newton.json
+    // Necessary
     public BaseGameOptionsContainer() : base()
     {
     }
@@ -24,6 +28,10 @@ public class BaseGameOptionsContainer
         this.masterVolume = gameOptions.masterVolume;
         this.musicVolume = gameOptions.musicVolume;
         this.sfxVolume = gameOptions.sfxVolume;
+        this.screenWidth = gameOptions.screenWidth;
+        this.screenHeight = gameOptions.screenHeight;
+        this.fullscreen = gameOptions.fullscreen;
+        this.targetFps = gameOptions.targetFps;
     }
 }
 
@@ -43,14 +51,24 @@ namespace Shared
         [Range(0f, 100f)] public float musicVolume = 50f;
         [Range(0f, 100f)] public float sfxVolume = 50f;
 
-        // Generic version: populate from a container of type T
-        protected virtual void FromContainer(BaseGameOptionsContainer data)
+        [Header("Video")]
+        public int screenWidth = 640;
+        public int screenHeight = 480;
+        public bool fullscreen = false;
+        public int targetFps = 30;
+
+        // Generic version: populate
+        protected virtual void FromContainer(BaseGameOptionsContainer container)
         {
-            this.screenBorders = data.screenBorders;
-            this.crtFilter = data.crtFilter;
-            this.masterVolume = data.masterVolume;
-            this.musicVolume = data.musicVolume;
-            this.sfxVolume = data.sfxVolume;
+            this.screenBorders = container.screenBorders;
+            this.crtFilter = container.crtFilter;
+            this.masterVolume = container.masterVolume;
+            this.musicVolume = container.musicVolume;
+            this.sfxVolume = container.sfxVolume;
+            this.screenWidth = container.screenWidth;
+            this.screenHeight = container.screenHeight;
+            this.fullscreen = container.fullscreen;
+            this.targetFps = container.targetFps;
         }
 
         private string GetFilePath(string overrideFilename = null)

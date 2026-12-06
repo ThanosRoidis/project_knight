@@ -43,7 +43,7 @@ public class GameController : Shared.BaseGameController
     protected override void Awake()
     {
         base.Awake();
-        Application.targetFrameRate = targetFPS;
+        Application.targetFrameRate = BaseGameOptions.Instance != null ? BaseGameOptions.Instance.targetFps : targetFPS;
         hitstopStartTime = -1f;
         hitstopDuration = -1f;
     }
