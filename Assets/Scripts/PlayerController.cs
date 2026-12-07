@@ -1,5 +1,5 @@
 using InputHandling;
-using Shared;
+using Game;
 using System.Collections.Generic;
 using UnityEngine;
 using EventDirection = Shared.Directions.Direction;
@@ -18,8 +18,7 @@ public class PlayerController : Shared.Singleton<PlayerController>
     [SerializeField] private float targetingDistance = 100f;
     [SerializeField] private LayerMask targetingMask = ~0;
 
-    private PlayerInput playerInput;
-    private PlayerInput.PlayerActions input;
+    private InputMaster controls;
 
     private Actor actor;
     private MovementController movementController;
@@ -49,9 +48,9 @@ public class PlayerController : Shared.Singleton<PlayerController>
             if (value) {
                 inputBuffer.ClearAll();
                 //playerMovement.DirectionalInput = Directions.Direction.None;
-                input.Disable();
+                controls.Disable();
             } else {
-                input.Enable();
+                controls.Enable();
             }
         }
     }
@@ -73,8 +72,7 @@ public class PlayerController : Shared.Singleton<PlayerController>
         Cursor.visible = false;
 
 
-        playerInput = new PlayerInput();
-        input = playerInput.Player;
+        controls = new InputMaster();
         inputBuffer = new InputBuffer();
         moveList = new MoveList();
         //interactables = new HashSet<Interactable>();
@@ -98,7 +96,7 @@ public class PlayerController : Shared.Singleton<PlayerController>
 
     void FixedUpdate()
     {
-        movementController.SetMovementInput(input.Move.ReadValue<Vector2>());
+        movementController.SetMovementInput(controls.Player.Move.ReadValue<Vector2>());
         movementController.TickMovement(Time.fixedDeltaTime);
         if (movementController.IsMoving) {
             StopInteract();
@@ -107,32 +105,30 @@ public class PlayerController : Shared.Singleton<PlayerController>
 
     void LateUpdate()
     {
-        Vector2 lookInput = input.Look.ReadValue<Vector2>();
+        Vector2 lookInput = controls.Player.Look.ReadValue<Vector2>();
         Vector2 lookRotationDelta = lookInput * (lookSensitivity * Time.deltaTime);
         actor.ApplyLookRotation(lookRotationDelta);
     }
 
     void OnEnable()
     {
-        input.Enable();
-        playerInput.UI.Enable();
+        controls.Enable();
     }
 
     void OnDisable()
     {
-        input.Disable();
-        playerInput.UI.Disable();
+        controls.Disable();
     }
 
     void AssignInputs()
     {
-        playerInput.UI.Progress.performed += ctx => GameController.Instance?.Progress();
-        input.Attack.performed += ctx => RegisterInputEventToBuffer(EventType.ATTACK, EventPressType.PRESSED);
-        input.Jump.performed += ctx => RegisterInputEventToBuffer(EventType.JUMP, EventPressType.PRESSED);
-        input.Defend.performed += ctx => RegisterInputEventToBuffer(EventType.DEFEND, EventPressType.PRESSED);
-        input.Defend.canceled += ctx => RegisterInputEventToBuffer(EventType.DEFEND, EventPressType.RELEASED);
-        input.Interact.started += ctx => RegisterInputEventToBuffer(EventType.INTERACT, EventPressType.PRESSED);
-        input.Interact.canceled += ctx => RegisterInputEventToBuffer(EventType.INTERACT, EventPressType.RELEASED);
+        controls.Player.Attack.performed += ctx => RegisterInputEventToBuffer(EventType.ATTACK, EventPressType.PRESSED);
+        controls.Player.Jump.performed += ctx => RegisterInputEventToBuffer(EventType.JUMP, EventPressType.PRESSED);
+        controls.Player.Defend.performed += ctx => RegisterInputEventToBuffer(EventType.DEFEND, EventPressType.PRESSED);
+        controls.Player.Defend.canceled += ctx => RegisterInputEventToBuffer(EventType.DEFEND, EventPressType.RELEASED);
+        controls.Player.Interact.started += ctx => RegisterInputEventToBuffer(EventType.INTERACT, EventPressType.PRESSED);
+        controls.Player.Interact.canceled += ctx => RegisterInputEventToBuffer(EventType.INTERACT, EventPressType.RELEASED);
+
 
 
         Move attack = new Move("Attack press",

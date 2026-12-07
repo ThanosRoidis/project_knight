@@ -1,4 +1,3 @@
-using Boxerino;
 using Game;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,7 +14,12 @@ namespace Shared
         [SerializeField] protected ScreenBorders screenBordersPrefab;
 
         protected Window openedWindow;
-        public virtual Window OpenedWindow { get => openedWindow; set => openedWindow = value; }
+        public virtual Window OpenedWindow { 
+            get => openedWindow; 
+            set {
+                openedWindow = value;
+            }
+        }
         public Image TransparencyImage { get => transparencyImage; }
 
 
@@ -34,7 +38,7 @@ namespace Shared
 
         protected List<Window> windows;
 
-        protected PlayerInput controls;
+        protected InputMaster controls;
 
         protected override void Awake()
         {
@@ -50,7 +54,7 @@ namespace Shared
             }
 
 
-            controls = new PlayerInput();
+            controls = new InputMaster();
             controls.UI.Cancel.performed += context => {
                 if (OpenedWindow != null && OpenedWindow.CloseOnBack) {
                     OpenedWindow.Close(true);

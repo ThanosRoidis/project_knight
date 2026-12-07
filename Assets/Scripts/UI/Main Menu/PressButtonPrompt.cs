@@ -1,12 +1,12 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using Template;
+using Game;
 using TMPro;
 
 public class PressButtonPrompt : MonoBehaviour, ISubmitHandler
 {
-    private PlayerInput controls;
+    private InputMaster controls;
     private Button button;
     [SerializeField] private Animator animator;
 
@@ -16,7 +16,7 @@ public class PressButtonPrompt : MonoBehaviour, ISubmitHandler
     void Awake()
     {
         button = GetComponent<Button>();
-        controls = new PlayerInput();
+        controls = new InputMaster();
         controls.UI.Any.performed += context => {
             button.Select();
         };

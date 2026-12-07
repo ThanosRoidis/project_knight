@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using Game;
 
 public class DoorInteractable : Interactable
 {

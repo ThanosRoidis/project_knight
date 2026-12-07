@@ -1,4 +1,3 @@
-using Boxerino;
 using Shared;
 using System;
 using System.Collections.Generic;
@@ -6,7 +5,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace Template
+namespace Game
 {
     public class MainMenuUIController : UIController
     {
@@ -23,13 +22,6 @@ namespace Template
         public MenuWindow MainMenuWindow { get => _mainMenuWindow; }
         public OptionsWindow OptionsWindow { get => _optionsWindow; }
 
-        public override Window OpenedWindow
-        {
-            get => base.OpenedWindow;
-            set {
-                base.OpenedWindow = value;
-            }
-        }
         protected override void Awake()
         {
             windows = new List<Window> {

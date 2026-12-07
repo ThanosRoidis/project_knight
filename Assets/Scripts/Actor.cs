@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.AI;
+using Game;
 
 [RequireComponent(typeof(Animator))]
 public class Actor : MonoBehaviour

@@ -1,4 +1,5 @@
 using UnityEngine;
+using Game;
 
 /// <summary>Place on the captain's room door (or any object) to end the current shift when interacted with.</summary>
 public class ShiftEndInteractable : Interactable

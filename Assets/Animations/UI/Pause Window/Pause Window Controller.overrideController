@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Pause Window Controller
+  m_Controller: {fileID: 9100000, guid: d0db4005921025a4c947049ae9238066, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 2b3dfab3ac2f35040af17eaeda6b19c2, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 0150ef313632f4242b130db0016898b4, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 6286bd0a27c364b49a94d35f79808a77, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 62f8ac15a5f067944b6f389ca9ef1e44, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 3e59e49f7ef590442a66c7fb823c1372, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 8af8c2c008f735541a89ca7125dbbf1d, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: bddcab7b9d6566d47b749dcef536d40f, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: ddf1d4cbdc6541b439eaa4e99ae0fb3b, type: 2}

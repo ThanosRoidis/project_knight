@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Linq;
 using UnityEngine;
+using Game;
 
 [RequireComponent(typeof(Actor))]
 public class HitFeedback : MonoBehaviour

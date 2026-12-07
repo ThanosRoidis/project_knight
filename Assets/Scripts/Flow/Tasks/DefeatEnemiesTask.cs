@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Game;
 
 [CreateAssetMenu(fileName = "DefeatEnemiesTask", menuName = "Scriptable Objects/Tasks/Defeat Enemies")]
 public class DefeatEnemiesTask : TaskData

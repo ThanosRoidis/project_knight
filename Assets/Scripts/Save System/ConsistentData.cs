@@ -3,29 +3,31 @@ using System;
 using System.IO;
 using UnityEngine;
 using Shared;
-using Boxerino;
 
-[Serializable]
-public class SaveDataContainer : BaseSaveDataContainer
+namespace Game
 {
-    public float timePlayedRealtime = 0f;
-    public int currentShiftIndex = 0;
-    // Necessary for Newton.json
-    public SaveDataContainer() : base()
+    [Serializable]
+    public class SaveDataContainer : BaseSaveDataContainer
     {
+        public float timePlayedRealtime = 0f;
+        public int currentShiftIndex = 0;
+        // Necessary for Newton.json
+        public SaveDataContainer() : base()
+        {
 
-    }
+        }
 
-    public SaveDataContainer(BaseConsistentData data) : base(data)
-    {
-        ConsistentData boxerinoData = (ConsistentData)data;
-        this.timePlayedRealtime = boxerinoData.timePlayedRealtime;
-        this.currentShiftIndex = boxerinoData.currentShiftIndex;
+        public SaveDataContainer(BaseConsistentData data) : base(data)
+        {
+            ConsistentData consistentData = (ConsistentData)data;
+            this.timePlayedRealtime = consistentData.timePlayedRealtime;
+            this.currentShiftIndex = consistentData.currentShiftIndex;
+        }
     }
 }
 
 
-namespace Boxerino
+namespace Game
 {
     public class ConsistentData : BaseConsistentData
     {
@@ -48,9 +50,9 @@ namespace Boxerino
 
         protected override void FromContainer(BaseSaveDataContainer container)
         {
-            SaveDataContainer boxerinoContainer = (SaveDataContainer)container;
-            timePlayedRealtime = boxerinoContainer.timePlayedRealtime;
-            currentShiftIndex = boxerinoContainer.currentShiftIndex;
+            SaveDataContainer consistentDataContainer = (SaveDataContainer)container;
+            timePlayedRealtime = consistentDataContainer.timePlayedRealtime;
+            currentShiftIndex = consistentDataContainer.currentShiftIndex;
 
         }
 
