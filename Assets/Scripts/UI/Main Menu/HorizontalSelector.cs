@@ -3,16 +3,11 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 
 namespace Shared
 {
-    public class HorizontalSelector<T> : MonoBehaviour
+    public class HorizontalSelector<T> : MenuSelectable, IGameSetting
     {
-        [Tooltip("The input action used to navigate through the options (UI/NavigateHorizontalSelector).")]
-        [SerializeField] InputActionReference navigateAction;
-        private float navigateCooldown = 0.2f;
-        private float nextNavigateTime = 0f;
         [SerializeField] private TextMeshProUGUI currentValueLabel;
         [SerializeField] private bool wrap = true;
 
@@ -48,41 +43,38 @@ namespace Shared
         protected Func<T, string> OptionLabelFormatter { set => optionLabelFormatter = value ?? ((t) => t?.ToString() ?? ""); }
 
 
-        protected virtual void Awake()
+        public override void OnMove(AxisEventData eventData)
         {
-            nextNavigateTime = Time.time;
-        }
-
-        protected virtual void Update()
-        {
-            if (Time.unscaledTime < nextNavigateTime)
-                return;
-
-            // Only respond if this UI element is selected via EventSystem
-            if (EventSystem.current.currentSelectedGameObject != gameObject)
-                return;
-
-            Vector2 nav = navigateAction.action.ReadValue<Vector2>();
-            if (nav.x < -0.5f) {
-                nextNavigateTime = Time.unscaledTime + navigateCooldown;
+            if (IsInteractable() && eventData.moveDir == MoveDirection.Left) {
                 PreviousSelection();
-            } else if (nav.x > 0.5f) {
-                nextNavigateTime = Time.unscaledTime + navigateCooldown;
+                eventData.Use();
+            } else if (IsInteractable() && eventData.moveDir == MoveDirection.Right) {
                 NextSelection();
+                eventData.Use();
+            } else {
+                base.OnMove(eventData);
             }
         }
 
-        void PreviousSelection()
+        public void PreviousSelection()
         {
             CurrentIndex--;
             OnPreviousSelection();
+            ApplySetting();
         }
 
-        void NextSelection()
+        public void NextSelection()
         {
             CurrentIndex++;
             OnNextSelection();
+            ApplySetting();
         }
+
+        public void ApplySetting() => ApplyCurrent();
+
+        public virtual void SaveSetting() { }
+
+        public virtual void LoadSetting() { }
 
         // Default behavior: update label when selection changes. Subclasses can override.
         protected virtual void OnPreviousSelection()
@@ -138,17 +130,6 @@ namespace Shared
             }
             UpdateLabel();
         }
-
-        void OnEnable()
-        {
-            navigateAction.action.Enable();
-        }
-
-        void OnDisable()
-        {
-            navigateAction.action.Disable();
-        }
-
 
         // Returns the current option value
         public T GetSelectedOption()

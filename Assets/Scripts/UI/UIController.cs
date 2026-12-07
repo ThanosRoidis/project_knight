@@ -1,6 +1,9 @@
+using Boxerino;
+using Game;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 namespace Shared
@@ -9,10 +12,25 @@ namespace Shared
     {
         [SerializeField] protected bool _inGameplayScene;
         [SerializeField] protected Image transparencyImage;
+        [SerializeField] protected ScreenBorders screenBordersPrefab;
 
         protected Window openedWindow;
         public virtual Window OpenedWindow { get => openedWindow; set => openedWindow = value; }
         public Image TransparencyImage { get => transparencyImage; }
+
+
+        [SerializeField] protected Volume crtFilterVolume;
+        private bool crtOn;
+        public bool CrtOn
+        {
+            get => crtOn; set {
+                crtOn = value;
+                if (crtFilterVolume != null) 
+                    crtFilterVolume.enabled = crtOn;
+            }
+        }
+
+
 
         protected List<Window> windows;
 
@@ -27,6 +45,10 @@ namespace Shared
                 window.InitializeWindow(_inGameplayScene);
             }
 
+            if (BaseGameOptions.Instance.screenBorders) {
+                SpawnScreenBorders();
+            }
+
 
             controls = new PlayerInput();
             controls.UI.Cancel.performed += context => {
@@ -34,6 +56,30 @@ namespace Shared
                     OpenedWindow.Close(true);
                 }
             };
+        }
+
+        /// <summary>Shows or hides the screen borders, creating them if they do not exist yet.</summary>
+        public void SetScreenBorders(bool isOn)
+        {
+            if (isOn)
+                SpawnScreenBorders();
+            if (ScreenBorders.Instance != null)
+                ScreenBorders.Instance.SetScreenBorders(isOn);
+        }
+
+        private void SpawnScreenBorders()
+        {
+            if (ScreenBorders.Instance != null || screenBordersPrefab == null)
+                return;
+
+            // There are two options for the screen borders prefab:
+            // either it has a Canvas component and it needs to be instantiated without a parent,
+            // or it is a regular UI object that needs to be instantiated as a child of the UIController's transform.
+            if (screenBordersPrefab.GetComponent<Canvas>() == null) {
+                Instantiate(screenBordersPrefab, transform);
+            } else {
+                Instantiate(screenBordersPrefab);
+            }
         }
 
         public void CloseAllWindows()

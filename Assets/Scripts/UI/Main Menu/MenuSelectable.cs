@@ -2,36 +2,28 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class MenuSelectable : Selectable
+/// <summary>A generic Selectable whose option name changes color when selected.</summary>
+public class MenuSelectable : Selectable, ISubmitHandler
 {
-    [Header("Visuals")]
-    [SerializeField] private GameObject selectedVisual;
-
-    protected bool IsSelected =>
-        EventSystem.current != null &&
-        EventSystem.current.currentSelectedGameObject == gameObject;
+    [SerializeField] private OptionNameStyle optionName = new OptionNameStyle();
 
     protected override void OnEnable()
     {
         base.OnEnable();
-        UpdateVisual();
+        optionName.Initialize(this);
     }
 
     public override void OnSelect(BaseEventData eventData)
     {
         base.OnSelect(eventData);
-        UpdateVisual();
+        optionName.SetSelected(true);
     }
 
     public override void OnDeselect(BaseEventData eventData)
     {
         base.OnDeselect(eventData);
-        UpdateVisual();
+        optionName.SetSelected(false);
     }
 
-    protected virtual void UpdateVisual()
-    {
-        if (selectedVisual != null)
-            selectedVisual.SetActive(IsSelected);
-    }
+    public virtual void OnSubmit(BaseEventData eventData) { }
 }

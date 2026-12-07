@@ -203,35 +203,6 @@ namespace Shared
             string volumePrefStr = GetVolumePrefString(volType);
             float vol = Mathf.Log10(value / 100) * 20f + 10;
             musicMixerGroup.audioMixer.SetFloat(volumePrefStr, vol);
-
-            switch (volType) {
-                case VolumeType.MASTER:
-                    BaseGameOptions.Instance.masterVolume = value;
-                    break;
-                case VolumeType.MUSIC:
-                    BaseGameOptions.Instance.musicVolume = value;
-                    break;
-                case VolumeType.SFX:
-                    BaseGameOptions.Instance.sfxVolume = value;
-                    break;
-            }
-        }
-
-        public float GetVolume(VolumeType volType)
-        {
-            float volume = 0;
-            switch (volType) {
-                case VolumeType.MASTER:
-                    volume = BaseGameOptions.Instance.masterVolume;
-                    break;
-                case VolumeType.MUSIC:
-                    volume = BaseGameOptions.Instance.musicVolume;
-                    break;
-                case VolumeType.SFX:
-                    volume = BaseGameOptions.Instance.sfxVolume;
-                    break;
-            }
-            return volume;
         }
     }
 }

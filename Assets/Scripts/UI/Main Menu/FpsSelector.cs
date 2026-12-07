@@ -5,23 +5,23 @@ namespace Shared
 {
     public class FpsSelector : HorizontalSelector<int>
     {
-        [SerializeField] private List<int> fpsPresets = new List<int> { 20, 24, 30, 60, 90, 120};
-
         protected override void Awake()
         {
             base.Awake();
+            if (!Application.isPlaying) return;
 
-            Options = new List<int>(fpsPresets);
             OptionLabelFormatter = fps => fps + " FPS";
-            ApplyAction = fps => {
-                Application.targetFrameRate = fps;
-                if (BaseGameOptions.Instance != null)
-                    BaseGameOptions.Instance.targetFps = fps;
-            };
-            ResetSelection();
+            ApplyAction = fps => Application.targetFrameRate = fps;
+            LoadSetting();
         }
 
-        public void ResetSelection()
+        public override void SaveSetting()
+        {
+            if (BaseGameOptions.Instance != null)
+                BaseGameOptions.Instance.targetFps = GetSelectedOption();
+        }
+
+        public override void LoadSetting()
         {
             if (BaseGameOptions.Instance == null) return;
             int current = BaseGameOptions.Instance.targetFps;

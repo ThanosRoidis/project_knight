@@ -2,6 +2,7 @@ using Shared;
 using System;
 using System.IO;
 using UnityEngine;
+using static UnityEngine.Rendering.DebugUI;
 
 [Serializable]
 public class BaseGameOptionsContainer
@@ -134,5 +135,34 @@ namespace Shared
         /// <param name="saveFilepath"></param>
         /// <returns></returns>
         protected abstract bool SaveContainer(IDataService dataService, string saveFilepath);
+
+        public void SetVolume(VolumeType volType, float value)
+        {
+            switch (volType) {
+                case VolumeType.MASTER:
+                    masterVolume = value;
+                    break;
+                case VolumeType.MUSIC:
+                    musicVolume = value;
+                    break;
+                case VolumeType.SFX:
+                    sfxVolume = value;
+                    break;
+            }
+        }
+
+        public float GetVolume(VolumeType volType)
+        {
+            switch (volType) {
+                case VolumeType.MASTER:
+                    return masterVolume;
+                case VolumeType.MUSIC:
+                    return musicVolume;
+                case VolumeType.SFX:
+                    return sfxVolume;
+                default:
+                    return 0f;
+            }
+        }
     }
 }

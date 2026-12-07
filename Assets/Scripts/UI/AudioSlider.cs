@@ -7,36 +7,39 @@ using UnityEngine.Audio;
 
 namespace Shared
 {
-    public class AudioSlider : MonoBehaviour
+    public class AudioSlider : MenuSlider, IGameSetting
     {
-        [SerializeField] private Slider slider;
         [SerializeField] private VolumeType volumeType;
+        public VolumeType VolumeType { get => volumeType; }
 
-
-        // Start is called before the first frame update
-        void Start()
+        protected override void Start()
         {
-            SetVolume(AudioController.Instance.GetVolume(volumeType));
+            base.Start();
+            if (!Application.isPlaying) return;
+            ((IGameSetting)this).ResetSetting();
         }
 
-        public void SetVolumeFromSlider(float value)
+        protected override void ValueChanged(float value)
         {
-            SetVolume(value);
+            ApplySetting();
         }
 
-        private void SetVolume(float value)
+        public void ApplySetting()
         {
             if (value < 1) {
-                value = 0.001f;
+                SetValueWithoutNotify(0.001f);
             }
-            RefreshSlider(value);
             AudioController.Instance.SetVolume(volumeType, value);
         }
 
-        private void RefreshSlider(float value)
+        public void SaveSetting()
         {
-            slider.value = value;
+            BaseGameOptions.Instance.SetVolume(volumeType, value);
+        }
 
+        public void LoadSetting()
+        {
+            SetValueWithoutNotify(BaseGameOptions.Instance.GetVolume(volumeType));
         }
     }
 }

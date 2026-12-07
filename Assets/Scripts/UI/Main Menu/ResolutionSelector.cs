@@ -22,6 +22,7 @@ namespace Shared
         protected override void Awake()
         {
             base.Awake();
+            if (!Application.isPlaying) return;
 
             InitializeResolutionOptions();
 
@@ -33,19 +34,26 @@ namespace Shared
             // Register apply behavior with the base selector so callers can invoke ApplyCurrent()
             base.ApplyAction = resOp => {
                 Screen.SetResolution(resOp.resolution.width, resOp.resolution.height, resOp.fullscreenMode, Screen.currentResolution.refreshRateRatio);
-                if (BaseGameOptions.Instance != null) {
-                    BaseGameOptions.Instance.screenWidth = resOp.resolution.width;
-                    BaseGameOptions.Instance.screenHeight = resOp.resolution.height;
-                    BaseGameOptions.Instance.fullscreen = resOp.fullscreenMode == FullScreenMode.ExclusiveFullScreen;
-                }
                 PlayerPrefs.Save();
             };
 
-            // Reset selection to current screen resolution using value-based predicate
-            base.ResetSelectedIndexByPredicate(resOp => {
-                var res = resOp.resolution;
-                return res.width == Screen.width && res.height == Screen.height;
-            });
+            LoadSetting();
+        }
+
+        public override void SaveSetting()
+        {
+            if (BaseGameOptions.Instance == null) return;
+            ResolutionOption resOp = GetSelectedOption();
+            BaseGameOptions.Instance.screenWidth = resOp.resolution.width;
+            BaseGameOptions.Instance.screenHeight = resOp.resolution.height;
+            BaseGameOptions.Instance.fullscreen = resOp.fullscreenMode == FullScreenMode.ExclusiveFullScreen;
+        }
+
+        public override void LoadSetting()
+        {
+            int width = BaseGameOptions.Instance != null ? BaseGameOptions.Instance.screenWidth : Screen.width;
+            int height = BaseGameOptions.Instance != null ? BaseGameOptions.Instance.screenHeight : Screen.height;
+            ResetSelectedIndexByPredicate(resOp => resOp.resolution.width == width && resOp.resolution.height == height);
         }
 
         /// <summary>
@@ -104,19 +112,6 @@ namespace Shared
             resolutionOptions = resolutionOptions.OrderBy(r => r.resolution.height).ThenBy(r => r.resolution.width).ThenByDescending(r => r.fullscreenMode).ToList();
             base.Options = resolutionOptions;
         }
-
-        public void ResetSelectedResolution()
-        {
-            // Find current resolution index
-            for (int i = 0; i < base.Options.Count; i++) {
-                Resolution res = base.Options[i].resolution;
-                if (res.width == Screen.width && res.height == Screen.height) {
-                    CurrentIndex = i;
-                    break;
-                }
-            }
-        }
-
 
         private bool ResolutionIsFullScreen(Resolution r)
         {

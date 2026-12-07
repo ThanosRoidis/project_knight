@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class MenuInputSelectable : MenuSelectable, ISubmitHandler
+public class MenuInputSelectable : MenuSelectable
 {
     [Header("Input")]
     [SerializeField] private TMP_InputField inputField;
@@ -26,7 +26,7 @@ public class MenuInputSelectable : MenuSelectable, ISubmitHandler
         base.OnDisable();
     }
 
-    public void OnSubmit(BaseEventData eventData)
+    public override void OnSubmit(BaseEventData eventData)
     {
         if (isEditing)
             return;
