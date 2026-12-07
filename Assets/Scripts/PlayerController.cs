@@ -11,6 +11,7 @@ public class PlayerController : Shared.Singleton<PlayerController>
 {
     [Header("Look")]
     [SerializeField] private float lookSensitivity = 15f;
+    public float MouseSensitivity { get; set; } = 1f;
 
     [Header("Targeting")]
     [SerializeField] private Camera targetingCamera;
@@ -58,6 +59,7 @@ public class PlayerController : Shared.Singleton<PlayerController>
     protected override void Awake()
     {
         base.Awake();
+        if (GameOptions.Instance != null) MouseSensitivity = GameOptions.Instance.mouseSensitivity;
         actor = GetComponent<Actor>();
         movementController = GetComponent<MovementController>();
         combatController = GetComponent<CombatController>();
@@ -106,7 +108,7 @@ public class PlayerController : Shared.Singleton<PlayerController>
     void LateUpdate()
     {
         Vector2 lookInput = controls.Player.Look.ReadValue<Vector2>();
-        Vector2 lookRotationDelta = lookInput * (lookSensitivity * Time.deltaTime);
+        Vector2 lookRotationDelta = lookInput * (lookSensitivity * MouseSensitivity * Time.deltaTime);
         actor.ApplyLookRotation(lookRotationDelta);
     }
 

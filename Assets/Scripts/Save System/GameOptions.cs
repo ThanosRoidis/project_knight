@@ -9,8 +9,9 @@ public class GameOptionsContainer : BaseGameOptionsContainer
 {
     public int internalResolutionWidth = 640;
     public int internalResolutionHeight = 480;
+    public float mouseSensitivity = 1f;
 
-    // Necessary for Newton.json
+    // Necessary
     public GameOptionsContainer() : base()
     {
     }
@@ -20,6 +21,7 @@ public class GameOptionsContainer : BaseGameOptionsContainer
         GameOptions gameOptions = (GameOptions)baseGameOptions;
         this.internalResolutionWidth = gameOptions.internalResolutionWidth;
         this.internalResolutionHeight = gameOptions.internalResolutionHeight;
+        this.mouseSensitivity = gameOptions.mouseSensitivity;
     }
 }
 
@@ -32,8 +34,9 @@ namespace Game
 
         public int internalResolutionWidth = 640;
         public int internalResolutionHeight = 480;
+        public float mouseSensitivity = 1f;
 
-        // Start is called before the first frame update
+        // Start
         protected override void Awake()
         {
             base.Awake();
@@ -46,6 +49,7 @@ namespace Game
             GameOptionsContainer gameOptionsContainer = (GameOptionsContainer)container;
             this.internalResolutionWidth = gameOptionsContainer.internalResolutionWidth;
             this.internalResolutionHeight = gameOptionsContainer.internalResolutionHeight;
+                        this.mouseSensitivity = gameOptionsContainer.mouseSensitivity;
         }
 
         protected override BaseGameOptionsContainer LoadContainer(IDataService dataService, string saveFilepath)
