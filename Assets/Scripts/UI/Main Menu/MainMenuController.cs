@@ -34,7 +34,7 @@ namespace Game
 
             StartCoroutine(GenericUtils.ExecuteDelayed(() => {
                 pressButtonPrompt.gameObject.SetActive(true);
-                AudioController.Instance.PlayStageMusic();
+                AudioController.Instance.PlayMusic();
             }, FadeImage.Instance.FadeClearDuration + showPressButtonPromptDelay));
         }
 
@@ -63,7 +63,7 @@ namespace Game
         private void StartPlayScene()
         {
             MainMenuUIController.Instance.CloseAllWindows();
-            AudioController.Instance.StopStageMusic();
+            AudioController.Instance.StopMusic();
             SceneController.Instance.LoadPlayScene();
         }
 
@@ -71,7 +71,7 @@ namespace Game
         public void QuitGame()
         {
             MainMenuUIController.Instance.CloseAllWindows();
-            AudioController.Instance.StopStageMusic();
+            AudioController.Instance.StopMusic();
             SceneController.Instance.ExitGame();
         }
 

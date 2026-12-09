@@ -19,6 +19,28 @@ public class PlayerController : Shared.Singleton<PlayerController>
     [SerializeField] private float targetingDistance = 100f;
     [SerializeField] private LayerMask targetingMask = ~0;
 
+    private readonly HashSet<AIController> alertEnemies = new HashSet<AIController>();
+
+    public bool InCombat => alertEnemies.Count > 0;
+
+    public void RegisterAlertEnemy(AIController enemy)
+    {
+        if (enemy == null) return;
+        alertEnemies.Add(enemy);
+        UpdateCombatMusic();
+    }
+
+    public void UnregisterAlertEnemy(AIController enemy)
+    {
+        alertEnemies.Remove(enemy);
+        UpdateCombatMusic();
+    }
+
+    private void UpdateCombatMusic()
+    {
+        Shared.AudioController.Instance?.SetCombat(InCombat);
+    }
+
     private InputMaster controls;
 
     private Actor actor;
@@ -65,7 +87,6 @@ public class PlayerController : Shared.Singleton<PlayerController>
         combatController = GetComponent<CombatController>();
         moveList = new MoveList();
         attackDistance = combatController.AttackDistance;
-
         if (targetingCamera == null) {
             targetingCamera = Camera.main;
         }

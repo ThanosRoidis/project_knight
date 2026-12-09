@@ -104,15 +104,22 @@ public class HitFeedback : MonoBehaviour
 
     private void SpawnParticles(HitInfo info, bool killed)
     {
-        GameObject prefab = killed && profile.deathParticlePrefab != null
-            ? profile.deathParticlePrefab
-            : profile.hitParticlePrefab;
+        bool deathParticles = killed && profile.deathParticlePrefab != null;
+        GameObject prefab = deathParticles ? profile.deathParticlePrefab : profile.hitParticlePrefab;
         if (prefab == null) return;
 
-        Vector3 normal = info.Normal.sqrMagnitude > 0.0001f ? info.Normal : -info.Direction;
-        Quaternion rotation = normal.sqrMagnitude > 0.0001f ? Quaternion.LookRotation(normal) : Quaternion.identity;
+        Vector3 spawnPosition;
+        Quaternion rotation;
+        if(deathParticles) {
+            spawnPosition = transform.position;
+            rotation = transform.rotation * prefab.transform.rotation;
+        } else {
+            spawnPosition = info.Point;
+            Vector3 normal = info.Normal.sqrMagnitude > 0.0001f ? info.Normal : -info.Direction;
+            rotation = normal.sqrMagnitude > 0.0001f ? Quaternion.LookRotation(normal) : Quaternion.identity;
+        }
 
-        GameObject go = Instantiate(prefab, info.Point, rotation);
+        GameObject go = Instantiate(prefab, spawnPosition, rotation);
         Destroy(go, profile.particleLifetime);
     }
 

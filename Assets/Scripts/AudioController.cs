@@ -16,7 +16,7 @@ namespace Shared
         [SerializeField] private AudioMixerGroup sfxMixerGroup;
 
         [SerializeField] private int nurof_SFX_Sources = 10;
-        [SerializeField] private AudioClip musicClip;
+        [SerializeField] private MusicSet musicSet;
         [SerializeField] private AudioClip gameOverClip;
         [SerializeField] private AudioClip scoreClip;
         [SerializeField] private AudioClip scoreDecreaseClip;
@@ -25,8 +25,26 @@ namespace Shared
         [SerializeField] private float SFXVolume = 0.05f;
         [SerializeField] private bool muteEditorMusic;
 
+        [SerializeField] private float stageFadeOutDuration = 0.5f;
+        [SerializeField] private float stageFadeInDuration = 1f;
+
+        private enum MusicState
+        {
+            Stage,
+            FadingOutStage,
+            Combat,
+            Ending
+        }
+
         private List<AudioSource> sources;
         private AudioSource musicSource;
+        private MusicState musicState = MusicState.Stage;
+        private float baseMusicVolume = 1f;
+        private int stageSamples;
+        private double endingEndTime;
+        private bool inCombat;
+        private bool musicPaused;
+        private bool stageRequested;
 
 
         // Start is called before the first frame update
@@ -48,7 +66,8 @@ namespace Shared
             musicSource = transform.Find("MusicSource").GetComponent<AudioSource>();
             musicSource.playOnAwake = false;
             musicSource.loop = true;
-            musicSource.clip = musicClip;
+            musicSource.clip = musicSet != null ? musicSet.stageMusic : null;
+            baseMusicVolume = musicSource.volume;
         }
 
         protected void Start()
@@ -141,30 +160,177 @@ namespace Shared
             }
         }
 
-        public void PlayStageMusic(AudioClip clip)
+        public void SetMusicSet(MusicSet set)
         {
-            musicSource.clip = clip;
-            PlayStageMusic();
+            StopMusic();
+            musicSet = set;
+            musicSource.clip = set != null ? set.stageMusic : null;
         }
 
-        public void PlayStageMusic()
+        public void PlayMusic()
         {
-            musicSource.Play();
+            musicPaused = false;
+            stageRequested = true;
             if (muteEditorMusic) {
 #if UNITY_EDITOR
-                musicSource.volume = 0;
+                baseMusicVolume = 0;
 #endif
+            }
+            if (musicState == MusicState.Combat || musicState == MusicState.Ending) return;
+            PlayStage();
+        }
+
+        public void PauseMusic()
+        {
+            musicPaused = true;
+            if (musicState == MusicState.Combat || musicState == MusicState.Ending) {
+                musicSource.Stop();
+            } else {
+                musicSource.Pause();
+            }
+            musicState = MusicState.Stage;
+            musicSource.volume = baseMusicVolume;
+        }
+
+        public void StopMusic()
+        {
+            musicPaused = false;
+            stageRequested = false;
+            stageSamples = 0;
+            musicState = MusicState.Stage;
+            musicSource.Stop();
+            musicSource.volume = baseMusicVolume;
+        }
+
+        public void SetCombat(bool value)
+        {
+            inCombat = value;
+        }
+
+        private bool IsStagePlaying()
+        {
+            return musicSet != null && musicSource.isPlaying && musicSource.clip == musicSet.stageMusic;
+        }
+
+        private bool HasCombatMusic()
+        {
+            return musicSet != null && (musicSet.combatIntro != null || musicSet.combatLoop != null);
+        }
+
+        private void PlayStage()
+        {
+            AudioClip stage = musicSet != null ? musicSet.stageMusic : null;
+            if (stage == null) return;
+
+            if (musicSource.clip != stage) {
+                musicSource.Stop();
+                musicSource.clip = stage;
+                musicSource.timeSamples = Mathf.Clamp(stageSamples, 0, stage.samples - 1);
+            }
+            musicSource.loop = true;
+            musicSource.UnPause();
+            if (!musicSource.isPlaying) musicSource.Play();
+        }
+
+        // Swaps stage music with combat music (Intro -> Loop -> Ending) on the single music source.
+        private void Update()
+        {
+            if (musicSet == null || musicPaused) return;
+
+            float dt = Time.unscaledDeltaTime;
+            double now = AudioSettings.dspTime;
+
+            switch (musicState) {
+                case MusicState.Stage:
+                    FadeVolume(baseMusicVolume, stageFadeInDuration, dt);
+                    if (inCombat && HasCombatMusic()) {
+                        if (IsStagePlaying()) {
+                            musicState = MusicState.FadingOutStage;
+                        } else {
+                            StartCombat(now);
+                        }
+                    }
+                    break;
+
+                case MusicState.FadingOutStage:
+                    if (!inCombat) {
+                        musicState = MusicState.Stage;
+                        break;
+                    }
+                    FadeVolume(0f, stageFadeOutDuration, dt);
+                    if (musicSource.volume <= 0f) StartCombat(now);
+                    break;
+
+                case MusicState.Combat:
+                    if (!inCombat) EndCombat(now);
+                    break;
+
+                case MusicState.Ending:
+                    if (now >= endingEndTime) {
+                        if (inCombat) StartCombat(now);
+                        else ResumeStage();
+                    }
+                    break;
             }
         }
 
-        public void PauseStageMusic()
+        private void FadeVolume(float target, float duration, float dt)
         {
-            musicSource.Pause();
+            float step = duration > 0f ? baseMusicVolume / duration * dt : float.MaxValue;
+            musicSource.volume = Mathf.MoveTowards(musicSource.volume, target, step);
         }
 
-        public void StopStageMusic()
+        private void StartCombat(double now)
+        {
+            AudioClip intro = musicSet.combatIntro;
+            AudioClip loop = musicSet.combatLoop;
+
+            if (IsStagePlaying()) stageSamples = musicSource.timeSamples;
+
+            musicSource.Stop();
+            musicSource.volume = baseMusicVolume;
+            musicState = MusicState.Combat;
+
+            if (loop == null) {
+                musicSource.loop = false;
+                musicSource.clip = intro;
+                musicSource.Play();
+            } else if (intro == null) {
+                musicSource.loop = true;
+                musicSource.clip = loop;
+                musicSource.Play();
+            } else {
+                // The intro plays as a one-shot on the same source while the loop is scheduled to start right after it.
+                musicSource.loop = true;
+                musicSource.clip = loop;
+                musicSource.PlayOneShot(intro);
+                musicSource.PlayScheduled(now + (double)intro.samples / intro.frequency);
+            }
+        }
+
+        private void EndCombat(double now)
         {
             musicSource.Stop();
+            musicSource.loop = false;
+            musicSource.volume = baseMusicVolume;
+
+            AudioClip ending = musicSet.combatEnding;
+            if (ending == null) {
+                ResumeStage();
+                return;
+            }
+
+            musicState = MusicState.Ending;
+            endingEndTime = now + (double)ending.samples / ending.frequency;
+            musicSource.PlayOneShot(ending);
+        }
+
+        private void ResumeStage()
+        {
+            musicState = MusicState.Stage;
+            if (!stageRequested) return;
+            musicSource.volume = 0f;
+            PlayStage();
         }
 
         public void PlayScoreIncreaseSFX()

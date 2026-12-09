@@ -92,8 +92,7 @@ namespace Shared
         public virtual void StartGameplay()
         {
             gameStarted = true;
-            _gameStartTime = Time.time;
-            //AudioController.Instance.PlayStageMusic(saveData.level.stageMusicClip);
+            _gameStartTime = Time.time;          
             if (startGameCallback != null)
                 startGameCallback();
         }
@@ -105,7 +104,7 @@ namespace Shared
         {
             gameEnded = true;
             AudioController.Instance.PlayGameoverClip();
-            AudioController.Instance.StopStageMusic();
+            AudioController.Instance.StopMusic();
             if (endGameCallback != null) 
                 endGameCallback();
         }
@@ -115,7 +114,7 @@ namespace Shared
         {
             Time.timeScale = 0.0f;
             AudioController.Instance.PauseAllSFX();
-            AudioController.Instance.PauseStageMusic();
+            AudioController.Instance.PauseMusic();
         }
 
 
@@ -123,7 +122,7 @@ namespace Shared
         {
             Time.timeScale = 1.0f;
             AudioController.Instance.ContinueAllSFX();
-            AudioController.Instance.PlayStageMusic();
+            AudioController.Instance.PlayMusic();
         }
 
         public abstract void LockPlayerControl();

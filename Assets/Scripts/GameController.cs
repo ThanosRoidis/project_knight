@@ -52,6 +52,7 @@ namespace Game
 
             controls = new InputMaster();
             controls.UI.Progress.performed += ctx => Progress();
+            AddToStartGameCallback(() => AudioController.Instance.PlayMusic());
         }
 
         protected virtual void Start()

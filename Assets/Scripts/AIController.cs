@@ -122,6 +122,17 @@ public class AIController : MonoBehaviour
         }
         state = AIState.Alert;
         repathTimer = 0f;
+        PlayerController.Instance?.RegisterAlertEnemy(this);
+    }
+
+    void OnDisable()
+    {
+        if (PlayerController.Instance != null) PlayerController.Instance.UnregisterAlertEnemy(this);
+    }
+
+    void OnEnable()
+    {
+        if (state == AIState.Alert) PlayerController.Instance?.RegisterAlertEnemy(this);
     }
 
     private void UpdateRetreat()
@@ -153,6 +164,7 @@ public class AIController : MonoBehaviour
         if (Vector3.Distance(player.position, spawnPosition) > leashDistance) {
             state = AIState.Retreat;
             repathTimer = 0f;
+            PlayerController.Instance?.UnregisterAlertEnemy(this);
             return;
         }
 
