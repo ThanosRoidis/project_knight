@@ -7,7 +7,9 @@ using Game;
 public class HitFeedback : MonoBehaviour
 {
     [SerializeField] private HitFeedbackProfile profile;
+    [SerializeField] private HitFeedbackProfile blockProfile;
     [SerializeField] private Material flashMaterial;
+    [SerializeField] private Transform blockParticlesSpawnPosition;
 
     private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
     private static readonly int ColorId = Shader.PropertyToID("_Color");
@@ -50,19 +52,39 @@ public class HitFeedback : MonoBehaviour
         return new Material(shader);
     }
 
+    void OnEnable()
+    {
+        if (TryGetComponent(out Actor actor)) {
+            actor.HitBlocked += PlayBlock;
+        }
+    }
+
     public void Play(HitInfo info, bool killed)
+    {
+        Play(profile, info, killed);
+    }
+
+    public void PlayBlock(HitInfo info)
+    {
+        if(blockParticlesSpawnPosition) {
+            info.Point = blockParticlesSpawnPosition.position;
+        }
+        Play(blockProfile, info, false);
+    }
+
+    private void Play(HitFeedbackProfile profile, HitInfo info, bool killed)
     {
         if (profile == null) return;
 
         float scale = info.ImpactScale <= 0f ? 1f : info.ImpactScale;
 
-        PlayAudio(info, killed);
-        SpawnParticles(info, killed);
+        PlayAudio(profile, info, killed);
+        SpawnParticles(profile, info, killed);
         ApplyHitstop((killed ? profile.deathHitstopDuration : profile.hitstopDuration) * scale);
-        ApplyKnockback(info, (killed ? profile.deathKnockbackForce : profile.knockbackForce) * scale);
+        ApplyKnockback(profile, info, (killed ? profile.deathKnockbackForce : profile.knockbackForce) * scale);
 
         if (!killed) {
-            Flash();
+            Flash(profile);
         }
 
         if (isPlayer) {
@@ -75,7 +97,7 @@ public class HitFeedback : MonoBehaviour
         }
     }
 
-    private void PlayAudio(HitInfo info, bool killed)
+    private void PlayAudio(HitFeedbackProfile profile, HitInfo info, bool killed)
     {
         AudioClip[] clips = killed && profile.deathSounds != null && profile.deathSounds.Length > 0
             ? profile.deathSounds
@@ -102,7 +124,7 @@ public class HitFeedback : MonoBehaviour
         }
     }
 
-    private void SpawnParticles(HitInfo info, bool killed)
+    private void SpawnParticles(HitFeedbackProfile profile, HitInfo info, bool killed)
     {
         bool deathParticles = killed && profile.deathParticlePrefab != null;
         GameObject prefab = deathParticles ? profile.deathParticlePrefab : profile.hitParticlePrefab;
@@ -133,32 +155,32 @@ public class HitFeedback : MonoBehaviour
         }
     }
 
-    private void ApplyKnockback(HitInfo info, float force)
+    private void ApplyKnockback(HitFeedbackProfile profile, HitInfo info, float force)
     {
         if (movementController == null || force <= 0f) return;
 
         movementController.AddImpulse(info.Direction, force, profile.knockbackDuration);
     }
 
-    private void Flash()
+    private void Flash(HitFeedbackProfile profile)
     {
         if (profile.flashDuration <= 0f || renderers.Length == 0 || flashInstance == null) return;
 
         if (flashRoutine != null) {
             StopCoroutine(flashRoutine);
         }
-        flashRoutine = StartCoroutine(FlashRoutine());
+        flashRoutine = StartCoroutine(FlashRoutine(profile));
     }
 
-    private IEnumerator FlashRoutine()
+    private IEnumerator FlashRoutine(HitFeedbackProfile profile)
     {
-        SetFlash(true);
+        SetFlash(profile, true);
         yield return new WaitForSecondsRealtime(profile.flashDuration);
-        SetFlash(false);
+        SetFlash(profile, false);
         flashRoutine = null;
     }
 
-    private void SetFlash(bool on)
+    private void SetFlash(HitFeedbackProfile profile, bool on)
     {
         if (on) {
             flashInstance.SetColor(BaseColorId, profile.flashColor);
@@ -190,12 +212,15 @@ public class HitFeedback : MonoBehaviour
 
     void OnDisable()
     {
+        if (TryGetComponent(out Actor actor)) {
+            actor.HitBlocked -= PlayBlock;
+        }
         if (flashRoutine != null) {
             StopCoroutine(flashRoutine);
             flashRoutine = null;
         }
         if (isFlashing) {
-            SetFlash(false);
+            SetFlash(profile, false);
         }
     }
 

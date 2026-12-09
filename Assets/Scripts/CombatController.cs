@@ -32,17 +32,20 @@ public class CombatController : MonoBehaviour
     [SerializeField] private AudioClip swordSwing;
 
     public bool IsAttacking => attacking;
+    public bool IsDefending => defending;
 
     public float AttackDistance { get => attackDistance;}
 
     private const string ATTACK1 = "ATTACK_1";
     private const string ATTACK2 = "ATTACK_2";
+    private const string DEFEND = "DEFEND";
 
     private Actor actor;
     private AudioSource audioSource;
     private CharacterController characterController;
 
     private bool attacking = false;
+    private bool defending = false;
     private bool readyToAttack = true;
     private int attackCount;
 
@@ -100,8 +103,32 @@ public class CombatController : MonoBehaviour
         return readyToAttack && !attacking && characterController.isGrounded;
     }
 
+    public bool CanDefend()
+    {
+        return !defending && !attacking && characterController.isGrounded;
+    }
+
+    public void StartDefend()
+    {
+        if (!CanDefend()) return;
+
+        defending = true;
+        actor.SetDefending(true);
+        actor.ChangeAnimationState(DEFEND);
+    }
+
+    public void StopDefend()
+    {
+        if (!defending) return;
+
+        defending = false;
+        actor.SetDefending(false);
+    }
+
     public void Attack(AttackContext attackContext)
     {
+        StopDefend();
+
         if (attackContext.Direction.sqrMagnitude <= 0.0001f) {
             attackContext.Direction = attackDirection != null ? attackDirection.forward : transform.forward;
         }

@@ -78,6 +78,9 @@ public class PlayerController : Shared.Singleton<PlayerController>
         }
     }
 
+    private bool defendInputPressed;
+    private float defendInputPressTime;
+
     protected override void Awake()
     {
         base.Awake();
@@ -98,7 +101,7 @@ public class PlayerController : Shared.Singleton<PlayerController>
         controls = new InputMaster();
         inputBuffer = new InputBuffer();
         moveList = new MoveList();
-        //interactables = new HashSet<Interactable>();
+        defendInputPressed = false;
     }
 
     void Start()
@@ -195,33 +198,35 @@ public class PlayerController : Shared.Singleton<PlayerController>
 
 
         // Skills
-        //Move defendPressed = new Move("Defend on",
-        //        new List<InputSequence> { new InputSequence { new InputEvent(EventType.DEFEND, EventPressType.HELD) } },
-        //        inputTimeWindow: 1f, //TODO: Not hardcoded | High input window
-        //        canPerform: _ => playerCombat.CanCast(playerSkills[1]),
-        //        perform: inputSequence => {
-        //            playerCombat.Cast(playerSkills[1]);
-        //            defendInputPressed = true;
-        //            defendInputPressTime = inputSequence[0].eventTime;
-        //        },
-        //        priority: 6);
+        Move defendPressed = new Move("Defend on",
+                new List<InputSequence> { new InputSequence { new InputEvent(EventType.DEFEND, EventPressType.HELD) } },
+                inputTimeWindow: 1f, //TODO: Not hardcoded | High input window
+                canPerform: _ => combatController.CanDefend(),
+                perform: inputSequence => {
+                    combatController.StartDefend();
+                    defendInputPressed = true;
+                    defendInputPressTime = inputSequence[0].eventTime;
+                },
+                priority: 6);
 
-        //Move defendReleased = new Move("Defend off",
-        //        new List<InputSequence> { new InputSequence { new InputEvent(EventType.DEFEND, EventPressType.RELEASED) } },
-        //        inputTimeWindow: 2f, //TODO: Not hardcoded | High input window
-        //        canPerform: _ => { return defendInputPressed; },
-        //        perform: _ => {
-        //            playerSkills[1].OnInputReleased();
-        //            defendInputPressed = false;
-        //        },
-        //        priority: 6,
-        //        viableInput: inputSequence => inputSequence[0].eventTime >= defendInputPressTime); // Make sure that the release was after the press
+        Move defendReleased = new Move("Defend off",
+                new List<InputSequence> { new InputSequence { new InputEvent(EventType.DEFEND, EventPressType.RELEASED) } },
+                inputTimeWindow: 2f, //TODO: Not hardcoded | High input window
+                canPerform: _ => { return defendInputPressed; },
+                perform: _ => {
+                    combatController.StopDefend();
+                    defendInputPressed = false;
+                },
+                priority: 6,
+                viableInput: inputSequence => inputSequence[0].eventTime >= defendInputPressTime); // Make sure that the release was after the press
 
 
         moveList.AddMove(attack);
         moveList.AddMove(jump);
         moveList.AddMove(interactPressed);
         moveList.AddMove(interactReleased);
+        moveList.AddMove(defendPressed);
+        moveList.AddMove(defendReleased);
     }
 
     private void RegisterInputEventToBuffer(EventType eventType, EventPressType pressType)

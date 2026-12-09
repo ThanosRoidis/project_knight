@@ -17,6 +17,7 @@ public class MovementController : MonoBehaviour
     [SerializeField] private MovementParams backwardMovementParams = new MovementParams { speed = 4f, acceleration = 16f, deceleration = 20f };
     [SerializeField] private MovementParams strafeMovementParams = new MovementParams { speed = 4.5f, acceleration = 17f, deceleration = 21f };
     [SerializeField] private MovementParams attackingMovementParams = new MovementParams { speed = 2.75f, acceleration = 12f, deceleration = 16f };
+    [SerializeField] private MovementParams defendingMovementParams = new MovementParams { speed = 2.75f, acceleration = 12f, deceleration = 16f };
 
     [Header("Controller")]
     [SerializeField] private float gravity = -9.8f;
@@ -97,6 +98,10 @@ public class MovementController : MonoBehaviour
         if (combatController != null && combatController.IsAttacking) {
             return attackingMovementParams;
         }
+        if (combatController != null && combatController.IsDefending) {
+            return defendingMovementParams;
+        }
+
 
         float absForward = Mathf.Abs(movementInput.z);
         float absStrafe = Mathf.Abs(movementInput.x);

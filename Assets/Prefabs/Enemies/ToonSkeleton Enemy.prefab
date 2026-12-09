@@ -815,6 +815,10 @@ MonoBehaviour:
     speed: 0
     acceleration: 12
     deceleration: 16
+  defendingMovementParams:
+    speed: 2.75
+    acceleration: 12
+    deceleration: 16
   gravity: -9.8
   jumpHeight: 1.2
 --- !u!143 &6834274559413374466
@@ -855,7 +859,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitFeedback
   profile: {fileID: 11400000, guid: f75a7aae0960e5a49a4c2640e7099488, type: 2}
+  blockProfile: {fileID: 0}
   flashMaterial: {fileID: 2100000, guid: 90534918073fdf54a89a01f8a3fd0cc5, type: 2}
+  blockParticlesSpawnPosition: {fileID: 0}
 --- !u!95 &9542308
 Animator:
   serializedVersion: 7

@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85d31fd0d17b27746ad93166cda8e2f5, type: 3}
+  m_Name: Player BlockFeedbackProfile
+  m_EditorClassIdentifier: Assembly-CSharp::HitFeedbackProfile
+  hitSounds:
+  - {fileID: 8300000, guid: 7bb9eb43b4c3aad42a879921494440fd, type: 3}
+  deathSounds: []
+  pitchRange: {x: 0.9, y: 1.1}
+  volume: 1
+  hitParticlePrefab: {fileID: 2455798567355110976, guid: 6a66d75edcf6de143832a4053fcb0b08, type: 3}
+  deathParticlePrefab: {fileID: 0}
+  particleLifetime: 3
+  hitstopDuration: 0.05
+  deathHitstopDuration: 0.1
+  knockbackForce: 4
+  deathKnockbackForce: 6
+  knockbackDuration: 0.2
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashDuration: 0
+  shakeIntensity: 0
+  shakeDuration: 0.15
+  screenFlashColor: {r: 1, g: 1, b: 1, a: 0.2}
+  screenFlashDuration: 0.1

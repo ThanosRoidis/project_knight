@@ -38,8 +38,10 @@ public class Actor : MonoBehaviour
     private string currentAnimationState;
     private float xRotation;
     private bool attacking;
+    private bool defending;
 
     public event Action<Actor> HealthChanged;
+    public event Action<HitInfo> HitBlocked;
 
     public string ActorName => actorName;
     public int MaxHealth => maxHealth;
@@ -119,6 +121,17 @@ public class Actor : MonoBehaviour
         }
     }
 
+    public bool IsDefending => defending;
+
+    public void SetDefending(bool isDefending)
+    {
+        defending = isDefending;
+
+        if (!defending) {
+            currentAnimationState = string.Empty;
+        }
+    }
+
     public void PlayAttackAnimation(string stateName)
     {
         ChangeAnimationState(stateName);
@@ -126,10 +139,9 @@ public class Actor : MonoBehaviour
 
     public void UpdateLocomotionAnimation(bool isMoving)
     {
-        if (attacking) return;
+        if (attacking || defending) return;
 
-        ChangeAnimationState(isMoving ? WALK : IDLE);
-    }
+        ChangeAnimationState(isMoving ? WALK : IDLE);    }
 
     public void ChangeAnimationState(string newState)
     {
@@ -150,6 +162,11 @@ public class Actor : MonoBehaviour
     public void GetHit(HitInfo info)
     {
         if (dead) return;
+
+        if (defending) {
+            HitBlocked?.Invoke(info);
+            return;
+        }
 
         TakeDamage(info.Damage);
         bool killed = currentHealth <= 0;
