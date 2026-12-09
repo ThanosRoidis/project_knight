@@ -457,6 +457,12 @@ MonoBehaviour:
   maxHealth: 5
   hitSound: {fileID: 0}
   hitEffect: {fileID: 0}
+  useStamina: 1
+  maxStamina: 100
+  staminaRegenPerSecond: 20
+  staminaDepletedCooldown: 2
+  attackStaminaCost: 20
+  blockStaminaCost: 15
   height: 1.8
   updateCenter: 0
   lookDirection: {fileID: 1748056045351463557}

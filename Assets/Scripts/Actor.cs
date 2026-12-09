@@ -13,6 +13,18 @@ public class Actor : MonoBehaviour
     [SerializeField] private AudioClip hitSound;
     [SerializeField] private GameObject hitEffect;
 
+    [Header("Stamina")]
+    [Tooltip("If disabled, the actor has infinite stamina and nothing consumes it.")]
+    [SerializeField] private bool useStamina = false;
+    [SerializeField] private float maxStamina = 100f;
+    [SerializeField] private float staminaRegenPerSecond = 30f;
+    [Tooltip("Seconds to wait before recharging after stamina runs out.")]
+    [SerializeField] private float staminaDepletedCooldown = 1.5f;
+    [Tooltip("Seconds to wait before recharging after any stamina is spent.")]
+    [SerializeField] private float staminaRegenDelay = 0.5f;
+    [SerializeField] private float attackStaminaCost = 20f;
+    [SerializeField] private float blockStaminaCost = 15f;
+
     [Header("Body")]
     [SerializeField] private float height = 2f;
     [SerializeField] private bool updateCenter = true;
@@ -42,6 +54,18 @@ public class Actor : MonoBehaviour
 
     public event Action<Actor> HealthChanged;
     public event Action<HitInfo> HitBlocked;
+    public event Action<Actor> StaminaChanged;
+    public event Action<Actor> StaminaDepleted;
+
+    private float currentStamina;
+    private float staminaCooldownTimer;
+
+    public bool UsesStamina => useStamina;
+    public float MaxStamina => maxStamina;
+    public float CurrentStamina => useStamina ? currentStamina : Mathf.Infinity;
+    public float AttackStaminaCost => attackStaminaCost;
+    public float BlockStaminaCost => blockStaminaCost;
+    public bool HasStamina => !useStamina || currentStamina > 0f;
 
     public string ActorName => actorName;
     public int MaxHealth => maxHealth;
@@ -83,6 +107,7 @@ public class Actor : MonoBehaviour
     void Awake()
     {
         currentHealth = maxHealth;
+        currentStamina = maxStamina;
         audioSource = GetComponent<AudioSource>();
         animator = GetComponent<Animator>();
         hitFeedback = GetComponent<HitFeedback>();
@@ -90,6 +115,35 @@ public class Actor : MonoBehaviour
 
         if (lookDirection == null) {
             lookDirection = transform;
+        }
+    }
+
+    void Update()
+    {
+        if (!useStamina || dead) return;
+
+        if (staminaCooldownTimer > 0f) {
+            staminaCooldownTimer -= Time.deltaTime;
+            return;
+        }
+
+        if (attacking || defending || currentStamina >= maxStamina) return;
+
+        currentStamina = Mathf.Min(maxStamina, currentStamina + staminaRegenPerSecond * Time.deltaTime);
+        StaminaChanged?.Invoke(this);
+    }
+
+    public void ConsumeStamina(float amount)
+    {
+        if (!useStamina || amount <= 0f) return;
+
+        currentStamina = Mathf.Max(0f, currentStamina - amount);
+        staminaCooldownTimer = Mathf.Max(staminaCooldownTimer, staminaRegenDelay);
+        StaminaChanged?.Invoke(this);
+
+        if (currentStamina <= 0f) {
+            staminaCooldownTimer = staminaDepletedCooldown;
+            StaminaDepleted?.Invoke(this);
         }
     }
 
@@ -164,6 +218,7 @@ public class Actor : MonoBehaviour
         if (dead) return;
 
         if (defending) {
+            ConsumeStamina(blockStaminaCost);
             HitBlocked?.Invoke(info);
             return;
         }

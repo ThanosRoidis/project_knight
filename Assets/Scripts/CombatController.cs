@@ -69,6 +69,22 @@ public class CombatController : MonoBehaviour
         attackDirection = actor.LookDirection;
     }
 
+    void OnEnable()
+    {
+        if (actor == null) actor = GetComponent<Actor>();
+        actor.StaminaDepleted += OnStaminaDepleted;
+    }
+
+    void OnDisable()
+    {
+        actor.StaminaDepleted -= OnStaminaDepleted;
+    }
+
+    private void OnStaminaDepleted(Actor _)
+    {
+        StopDefend();
+    }
+
     public void TickCombat(float deltaTime)
     {
         attackResetTimer -= deltaTime;
@@ -100,12 +116,12 @@ public class CombatController : MonoBehaviour
 
     public bool CanAttack()
     {
-        return readyToAttack && !attacking && characterController.isGrounded;
+        return readyToAttack && !attacking && characterController.isGrounded && actor.HasStamina;
     }
 
     public bool CanDefend()
     {
-        return !defending && !attacking && characterController.isGrounded;
+        return !defending && !attacking && characterController.isGrounded && actor.HasStamina;
     }
 
     public void StartDefend()
@@ -128,6 +144,7 @@ public class CombatController : MonoBehaviour
     public void Attack(AttackContext attackContext)
     {
         StopDefend();
+        actor.ConsumeStamina(actor.AttackStaminaCost);
 
         if (attackContext.Direction.sqrMagnitude <= 0.0001f) {
             attackContext.Direction = attackDirection != null ? attackDirection.forward : transform.forward;

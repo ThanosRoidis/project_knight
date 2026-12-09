@@ -723,9 +723,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Actor
   actorName: Skeleton
-  maxHealth: 3
+  maxHealth: 4
   hitSound: {fileID: 0}
   hitEffect: {fileID: 0}
+  useStamina: 0
+  maxStamina: 100
+  staminaRegenPerSecond: 30
+  staminaDepletedCooldown: 1.5
+  staminaRegenDelay: 0.5
+  attackStaminaCost: 20
+  blockStaminaCost: 15
   height: 1.8
   updateCenter: 1
   lookDirection: {fileID: 0}
@@ -744,8 +751,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be3db710051f81a41b59b803c3ec0625, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AIController
-  hearingRadius: 3
-  sightRange: 6
+  hearingRadius: 4
+  sightRange: 8
   sightAngle: 90
   perceptionInterval: 0.2
   eyeHeight: 1.6
@@ -780,7 +787,7 @@ MonoBehaviour:
   attackDamageDelay: 0.33333334
   attackResetDelay: 0.1
   impactScale: 1
-  attackRadius: 0.1
+  attackRadius: 0.5
   attackLayer:
     serializedVersion: 2
     m_Bits: 64
