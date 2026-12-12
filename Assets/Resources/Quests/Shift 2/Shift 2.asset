@@ -22,8 +22,11 @@ MonoBehaviour:
   captainComment: We've had complaints about rats in the castle. Get rid of them
     before they start chewing through the supplies. Also, several doors are broken.
     Fix them. And do try to keep the noise down. Some of us are trying to sleep.
-  canRepairDoors: 1
-  canOpenLockedDoors: 0
+  canRepairDoors: 0
+  canOpenLockedDoors: 1
+  repairAllDoors: 0
+  flags:
+  - {fileID: 11400000, guid: c8051b6925a51fe4288e00fe9eef2763, type: 2}
   tasks:
   - {fileID: 11400000, guid: bf027fcb85db6194396d82b5cf9073fd, type: 2}
   - {fileID: 11400000, guid: bc1ad85a352cb044eaedd11d11cbc482, type: 2}

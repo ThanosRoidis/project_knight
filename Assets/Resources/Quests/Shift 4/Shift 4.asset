@@ -24,5 +24,8 @@ MonoBehaviour:
     patrol. Deal with it. And stop filing complaints.
   canRepairDoors: 1
   canOpenLockedDoors: 1
+  repairAllDoors: 1
+  flags:
+  - {fileID: 11400000, guid: dfcfd5ee05410234db9965d42d2a67dc, type: 2}
   tasks:
   - {fileID: 11400000, guid: 405a37010569cc541b25af03aa9ffaa1, type: 2}

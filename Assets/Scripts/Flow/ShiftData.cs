@@ -12,6 +12,11 @@ public class ShiftData : ScriptableObject
     public bool canRepairDoors;
     [Tooltip("Locked doors can be opened during this shift.")]
     public bool canOpenLockedDoors;
+    [Tooltip("All doors will be repaired during this shift.")]
+    public bool repairAllDoors;
+    [Header("Quest Flags")]
+    [Tooltip("Flags that are present during this shift.")]
+    public List<QuestFlag> flags = new List<QuestFlag>();
     [Header("Tasks")]
     [Tooltip("Visible and hidden tasks. Hidden ones are flagged on the task asset.")]
     public List<TaskData> tasks = new List<TaskData>();

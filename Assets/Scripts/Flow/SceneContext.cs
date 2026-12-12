@@ -19,9 +19,10 @@ public class SceneContext
 
         DoorInteractable[] allDoors = Object.FindObjectsOfType<DoorInteractable>(true);
         foreach (DoorInteractable door in allDoors) {
-            if (canOpenLocked) door.SetNormal();
+            if (door.IsLocked && canOpenLocked) door.SetNormal();
+            if (shift.repairAllDoors && door.IsBroken) door.SetNormal();
             door.RefreshState();
-            if (!door.IsLocked) context.Doors.Add(door);
+            context.Doors.Add(door);
         }
 
         foreach (TorchInteractable torch in Object.FindObjectsOfType<TorchInteractable>(true)) {
@@ -37,9 +38,9 @@ public class SceneContext
             }
         }
 
-        foreach (Actor actor in Object.FindObjectsOfType<Actor>(true)) {
+        // Spawning/despawning is handled by QuestFlagConditional; only enemies still active count.
+        foreach (Actor actor in Object.FindObjectsOfType<Actor>(false)) {
             if (actor.GetComponent<PlayerController>() != null) continue;
-            actor.gameObject.SetActive(false);
             context.Enemies.Add(actor);
         }
 

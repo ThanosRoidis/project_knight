@@ -8,14 +8,13 @@ using Shared;
 
 namespace Game
 {
+    [DefaultExecutionOrder(-100)]
     public class GameController : Shared.BaseGameController
     {
         public static new GameController Instance { get => (GameController)BaseGameController.Instance; }
 
         [SerializeField] private int targetFPS = 30;
         [SerializeField] private float hitstopSlowdown = 0.01f;
-        [SerializeField] private List<GameObject> enemyGroups;
-        private Dictionary<string, GameObject> tag2enemyGroup;
         private float hitstopStartTime;
         private float hitstopDuration;
 
@@ -31,6 +30,9 @@ namespace Game
         }
 
         private ShiftData shift;
+
+        /// <summary>The shift being played. Resolved in Awake (before default-order scripts such as QuestFlagConditional). Null without a campaign.</summary>
+        public ShiftData CurrentShift { get => shift;}
         private List<TaskInstance> tasks = new List<TaskInstance>();
         private FlowState flowState = FlowState.None;
 
@@ -40,12 +42,13 @@ namespace Game
         public bool CanOpenLockedDoors => shift == null || shift.canOpenLockedDoors;
 
         /// <summary>When a shift flow is active, the intro fade is triggered by the flow (after the diary), not by SceneController.</summary>
-        public override bool HandlesFadeIntro => GetCurrentShift() != null && DiaryUI.Instance != null && TaskListUI.Instance != null;
+        public override bool HandlesFadeIntro => CurrentShift != null && DiaryUI.Instance != null && TaskListUI.Instance != null;
 
         private InputMaster controls;
         protected override void Awake()
         {
             base.Awake();
+            LoadShift();
             Application.targetFrameRate = BaseGameOptions.Instance != null ? BaseGameOptions.Instance.targetFps : targetFPS;
             hitstopStartTime = -1f;
             hitstopDuration = -1f;
@@ -124,39 +127,23 @@ namespace Game
             UnlockPlayerControl();
         }
 
-        private ShiftData GetCurrentShift()
+        private void LoadShift()
         {
             ConsistentData data = ConsistentData.Instance;
             CampaignScenario campaign = data != null ? data.campaign : null;
-            if (campaign == null) return null;
-            int index = data.currentShiftIndex;
-            return index >= 0 && index < campaign.shifts.Count ? campaign.shifts[index] : null;
+            int index = data != null ? data.currentShiftIndex : -1;
+            shift = campaign != null && index >= 0 && index < campaign.shifts.Count ? campaign.shifts[index] : null;
         }
 
         private void SetupShift()
         {
-            ShiftData current = GetCurrentShift();
-            tag2enemyGroup = new Dictionary<string, GameObject>();
-            foreach (GameObject group in enemyGroups) {
-                tag2enemyGroup[group.tag] = group;
-                group.SetActive(false);
-            }
-
-
-            if (current == null || DiaryUI.Instance == null || TaskListUI.Instance == null) {
+            if (shift == null || DiaryUI.Instance == null || TaskListUI.Instance == null) {
                 Debug.LogWarning("GameController: no valid shift/campaign/UI, running without shift flow.");
                 return;
             }
 
-            shift = current;
             SceneContext context = SceneContext.Gather(shift);
             tasks = shift.tasks.Where(t => t != null).Select(t => t.CreateInstance(context)).ToList();
-        }
-
-        public GameObject GetEnemyGroup(string tag)
-        {
-            if (tag2enemyGroup.TryGetValue(tag, out GameObject group)) return group;
-            return null;
         }
 
         /// <summary>Called by the end-of-shift interactable.</summary>

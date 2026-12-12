@@ -23,6 +23,11 @@ MonoBehaviour:
     chill here. Just make sure to light all torches in the hallways and extinguish
     those inside private rooms. No need to burn through the budget. Familiarise yourself
     with the castle. Try not to get lost!
+  canRepairDoors: 0
+  canOpenLockedDoors: 0
+  repairAllDoors: 0
+  flags:
+  - {fileID: 11400000, guid: 109bebfce9b539541affe677ff5445e6, type: 2}
   tasks:
   - {fileID: 11400000, guid: 28bbae1fe4bb6984698e3adc392b8d72, type: 2}
   - {fileID: 11400000, guid: c478a89a47c666448af5fada1f9a58ff, type: 2}

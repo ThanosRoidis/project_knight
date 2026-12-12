@@ -22,5 +22,8 @@ MonoBehaviour:
   captainComment: ...
   canRepairDoors: 1
   canOpenLockedDoors: 1
+  repairAllDoors: 1
+  flags:
+  - {fileID: 11400000, guid: 8c0f4537b5a79394db3f07f6a60396c8, type: 2}
   tasks:
   - {fileID: 11400000, guid: f9e736fe4b942f94a8631c65d08844a2, type: 2}
