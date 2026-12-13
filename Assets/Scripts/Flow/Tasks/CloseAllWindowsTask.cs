@@ -6,7 +6,7 @@ public class CloseAllWindowsTask : TaskData
 {
     public override TaskInstance CreateInstance(SceneContext context)
     {
-        WindowInteractable[] windows = context.Windows.ToArray();
+        WindowInteractable[] windows = FilterByZone(context.Windows).ToArray();
         foreach (WindowInteractable window in windows) {
             window.SetState(true, true);
         }

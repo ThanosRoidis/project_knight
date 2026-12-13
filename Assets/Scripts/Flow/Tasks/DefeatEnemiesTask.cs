@@ -6,7 +6,7 @@ public class DefeatEnemiesTask : TaskData
 {
     public override TaskInstance CreateInstance(SceneContext context)
     {
-        List<Actor> targets = new List<Actor>(context.Enemies);
+        List<Actor> targets = FilterByZone(context.Enemies);
 
         if (targets.Count == 0) {
             Debug.LogWarning($"DefeatEnemiesTask '{name}': no enemies in the scene.");

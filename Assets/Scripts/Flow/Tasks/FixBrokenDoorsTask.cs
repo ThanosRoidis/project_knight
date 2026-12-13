@@ -7,7 +7,7 @@ public class FixBrokenDoorsTask : TaskData
 {
     public override TaskInstance CreateInstance(SceneContext context)
     {
-        List<DoorInteractable> broken = context.Doors.Where(d => d.IsBroken).ToList();
+        List<DoorInteractable> broken = FilterByZone(context.Doors).Where(d => d.IsBroken).ToList();
 
         return new TaskInstance(this, () => {
             if (broken.Count == 0) return 1f;

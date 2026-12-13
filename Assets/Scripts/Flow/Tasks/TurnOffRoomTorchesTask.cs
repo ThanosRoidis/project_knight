@@ -10,7 +10,7 @@ public class TurnOffRoomTorchesTask : TorchTaskData
 
     public override TaskInstance CreateInstance(SceneContext context)
     {
-        List<TorchInteractable> pool = new List<TorchInteractable>(context.RoomTorches);
+        List<TorchInteractable> pool = FilterByZone(context.RoomTorches);
         SceneContext.Shuffle(pool);
 
         List<TorchInteractable> toTurnOff = Take(pool, torchesToTurnOff, name);

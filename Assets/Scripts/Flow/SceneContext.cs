@@ -10,6 +10,8 @@ public class SceneContext
     public List<TorchInteractable> RoomTorches { get; } = new List<TorchInteractable>();
     public List<WindowInteractable> Windows { get; } = new List<WindowInteractable>();
     public List<DoorInteractable> Doors { get; } = new List<DoorInteractable>();
+    public List<BedInteractable> Beds { get; } = new List<BedInteractable>();
+    public List<HealInteractable> HealItems { get; } = new List<HealInteractable>();
     public List<Actor> Enemies { get; } = new List<Actor>();
 
     public static SceneContext Gather(ShiftData shift)
@@ -40,6 +42,14 @@ public class SceneContext
         }
 
         context.Windows.AddRange(Object.FindObjectsOfType<WindowInteractable>(false));
+
+        foreach (BedInteractable bed in Object.FindObjectsOfType<BedInteractable>(false)) {
+            if (bed.isActiveAndEnabled && IsRoomAccessible(bed.transform, allDoors, canRepair, canOpenLocked)) {
+                context.Beds.Add(bed);
+            }
+        }
+
+        context.HealItems.AddRange(Object.FindObjectsOfType<HealInteractable>(false));
 
         // Spawning/despawning is handled by QuestFlagConditional; only enemies still active count.
         foreach (Actor actor in Object.FindObjectsOfType<Actor>(false)) {

@@ -10,7 +10,7 @@ public class LightHallTorchesTask : TorchTaskData
 
     public override TaskInstance CreateInstance(SceneContext context)
     {
-        List<TorchInteractable> pool = new List<TorchInteractable>(context.HallTorches);
+        List<TorchInteractable> pool = FilterByZone(context.HallTorches);
         SceneContext.Shuffle(pool);
 
         List<TorchInteractable> toLight = Take(pool, torchesToLight, name);
