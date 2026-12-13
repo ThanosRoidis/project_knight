@@ -29,4 +29,5 @@ MonoBehaviour:
   flags:
   - {fileID: 11400000, guid: 758044f7b5141f542bbc89ee7b823c51, type: 2}
   tasks:
+  - {fileID: 11400000, guid: bf027fcb85db6194396d82b5cf9073fd, type: 2}
   - {fileID: 11400000, guid: fcc0cdef157b64b418bee8adc1d77c8f, type: 2}

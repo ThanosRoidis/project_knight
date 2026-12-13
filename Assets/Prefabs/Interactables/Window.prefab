@@ -86,8 +86,8 @@ MonoBehaviour:
   leftSide: {fileID: 6083438807462213240}
   rightSide: {fileID: 373689710281826284}
   startsOpen: 0
-  leftOpenAngle: -120
-  rightOpenAngle: 120
+  leftOpenAngle: 90
+  rightOpenAngle: -90
   rotationDuration: 0.5
   openWindowText: Open Window
   closeWindowText: Close Window

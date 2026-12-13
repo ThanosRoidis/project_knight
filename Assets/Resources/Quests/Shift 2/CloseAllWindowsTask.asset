@@ -9,10 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5978f9bd057de994fa64e5b452e0f762, type: 3}
-  m_Name: FixBrokenDoorsTask 2
-  m_EditorClassIdentifier: Assembly-CSharp::FixBrokenDoorsTask
-  displayName: Fix broken doors
+  m_Script: {fileID: 11500000, guid: 79caa0ad74a2a2c459a82899ec5eb677, type: 3}
+  m_Name: CloseAllWindowsTask
+  m_EditorClassIdentifier: Assembly-CSharp::CloseAllWindowsTask
+  displayName: Close all windows
   hidden: 0
   weight: 1
-  doorsToFix: 3

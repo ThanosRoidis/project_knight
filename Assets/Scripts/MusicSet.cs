@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "MusicSet", menuName = "Scriptable Object/Music Set")]
+[CreateAssetMenu(fileName = "MusicSet", menuName = "Scriptable Objects/Music Set")]
 public class MusicSet : ScriptableObject
 {
     [Header("Stage")]

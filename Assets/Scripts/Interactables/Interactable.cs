@@ -20,6 +20,8 @@ public abstract class Interactable : MonoBehaviour
     public bool IsInteracting => isInteracting;
     public float ProgressNormalized => interactDuration <= 0f ? 1f : Mathf.Clamp01(interactionElapsed / interactDuration);
 
+    protected virtual bool CanInteract => true;
+
     protected virtual void Awake()
     {
     }
@@ -64,6 +66,19 @@ public abstract class Interactable : MonoBehaviour
             return;
         }
 
+        RefreshInteractionAvailability();
+    }
+
+    protected void RefreshInteractionAvailability()
+    {
+        if (!CanInteract) {
+            StopInteraction();
+            InteractableUI.Instance?.Hide(this);
+            return;
+        }
+
+        if (!isTargeted) return;
+
         InteractableUI ui = InteractableUI.Instance;
         if (ui == null) return;
 
@@ -78,7 +93,7 @@ public abstract class Interactable : MonoBehaviour
 
     public void StartInteraction()
     {
-        if (!isTargeted || isInteracting) return;
+        if (!isTargeted || isInteracting || !CanInteract) return;
 
         isInteracting = true;
 
@@ -114,13 +129,13 @@ public abstract class Interactable : MonoBehaviour
         Shared.AudioController.Instance?.PlaySFXAt(GetInteractClip(), transform.position);
         OnInteract();
 
-        if (isTargeted) {
+        if (isTargeted && CanInteract) {
             UpdateProgressUI(0f);
         }
     }
 
     private void UpdateProgressUI(float normalized)
     {
-        InteractableUI.Instance?.SetProgress(this, normalized);
+        if (CanInteract) InteractableUI.Instance?.SetProgress(this, normalized);
     }
 }

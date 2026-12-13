@@ -8,6 +8,7 @@ public class SceneContext
 
     public List<TorchInteractable> HallTorches { get; } = new List<TorchInteractable>();
     public List<TorchInteractable> RoomTorches { get; } = new List<TorchInteractable>();
+    public List<WindowInteractable> Windows { get; } = new List<WindowInteractable>();
     public List<DoorInteractable> Doors { get; } = new List<DoorInteractable>();
     public List<Actor> Enemies { get; } = new List<Actor>();
 
@@ -37,6 +38,8 @@ public class SceneContext
                 }
             }
         }
+
+        context.Windows.AddRange(Object.FindObjectsOfType<WindowInteractable>(false));
 
         // Spawning/despawning is handled by QuestFlagConditional; only enemies still active count.
         foreach (Actor actor in Object.FindObjectsOfType<Actor>(false)) {

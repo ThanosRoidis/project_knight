@@ -27,6 +27,8 @@ public class WindowInteractable : Interactable
     private Quaternion rightClosedRotation;
     private Coroutine rotateCoroutine;
 
+    public bool IsOpen => isOpen;
+
     protected override void Awake()
     {
         base.Awake();
@@ -54,8 +56,27 @@ public class WindowInteractable : Interactable
     {
         if (isRotating) return;
 
-        if (rotateCoroutine != null) StopCoroutine(rotateCoroutine);
-        rotateCoroutine = StartCoroutine(RotateRoutine(!isOpen));
+        SetState(!isOpen, false);
+    }
+
+    public void SetState(bool open, bool instant)
+    {
+        if (rotateCoroutine != null) {
+            StopCoroutine(rotateCoroutine);
+            rotateCoroutine = null;
+        }
+
+        if (instant) {
+            isRotating = false;
+            if (leftSide != null) leftSide.localRotation = open ? GetOpenRotation(leftClosedRotation, leftOpenAngle) : leftClosedRotation;
+            if (rightSide != null) rightSide.localRotation = open ? GetOpenRotation(rightClosedRotation, rightOpenAngle) : rightClosedRotation;
+            isOpen = open;
+            UpdateInteractPrompt();
+            return;
+        }
+
+        if (isOpen == open && !isRotating) return;
+        rotateCoroutine = StartCoroutine(RotateRoutine(open));
     }
 
     private IEnumerator RotateRoutine(bool open)
