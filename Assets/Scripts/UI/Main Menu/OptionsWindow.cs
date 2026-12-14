@@ -15,13 +15,11 @@ public class OptionsWindow : Window
     {
         base.InitializeWindow(inGameplayScene);
         _animator = GetComponent<Animator>();
-        Debug.Log("Animator initialized for OptionsWindow: " + (_animator != null ? "Success" : "Failed"));
     }
 
     protected override void OnOpen()
     {
         gameObject.SetActive(true);
-        Debug.Log("Animator value: " + (_animator != null ? _animator.enabled.ToString() : "Animator is null"));
         _animator.SetBool("VISIBLE", true);
 
         _changesSaved = false;

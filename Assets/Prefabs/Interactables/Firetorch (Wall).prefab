@@ -145,6 +145,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Firetorch
       objectReference: {fileID: 0}
+    - target: {fileID: 6569271059017981962, guid: 539b9900e5a0ef84597ec88c7fdd49b9, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

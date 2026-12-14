@@ -300,7 +300,7 @@ public class PlayerController : Shared.Singleton<PlayerController>
         if (Physics.Raycast(ray, out RaycastHit hit, attackDistance, targetingMask)) {
             Actor hitActor = hit.transform.GetComponentInParent<Actor>();
 
-            if (hitActor != null && hitActor != actor && hitActor.TryGetComponent(out AIController _)) {
+            if (hitActor != null && hitActor != actor) {
                 nextEnemy = hitActor;
             }
         }
