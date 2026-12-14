@@ -27,3 +27,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8c0f4537b5a79394db3f07f6a60396c8, type: 2}
   tasks:
   - {fileID: 11400000, guid: f9e736fe4b942f94a8631c65d08844a2, type: 2}
+  - {fileID: 11400000, guid: fdbd8634edd82434db91bd586854498b, type: 2}
