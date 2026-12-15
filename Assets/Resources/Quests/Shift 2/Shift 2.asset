@@ -13,15 +13,17 @@ MonoBehaviour:
   m_Name: Shift 2
   m_EditorClassIdentifier: Assembly-CSharp::ShiftData
   day: 7
-  diaryEntry: A week has passed, and I have yet to cross swords with a single enemy.
-    My days are spent lighting torches, putting them out, and occasionally chasing
-    mice. I trained for years to become a knight, not a glorified candle boy! Still,
-    I must remain positive. Every great warrior starts somewhere. Perhaps tomorrow
-    will bring something worthy of my talents. In the meantime, I shall continue
-    to give it my all. Surely, someone important will notice.
-  captainComment: We've had complaints about rats in the castle. Get rid of them
-    before they start chewing through the supplies. Also, several doors are broken.
-    Fix them. And do try to keep the noise down. Some of us are trying to sleep.
+  diaryEntry: A week in and I am beginning to question what exactly I signed up for.
+    No monsters, no bandits, no glorious battles. Just endless corridors and bloody
+    torches. Make the bed, wash the dishes. I am a knight, not an innkeeper! All
+    those apples lying around and I can't even have a little snack during my shift.
+    Still, I suppose every great man has humble beginnings. I should remain grateful
+    for the opportunity.
+  captainComment: We have received complaints about rats in the castle. Head upstairs
+    and close all the windows in the private chambers to keep them from slipping
+    in. Here's a key to access the rooms. Make sure the beds are made and DO NOT
+    eat the apples. We've had enough trouble with inventory. Please review yesterday's
+    instructions before asking questions.
   canRepairDoors: 0
   canOpenLockedDoors: 1
   repairAllDoors: 0

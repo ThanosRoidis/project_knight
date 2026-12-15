@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: AvoidHealingTask
   m_EditorClassIdentifier: Assembly-CSharp::AvoidHealingTask
   displayName: Task
-  hidden: 0
+  hidden: 1
   weight: 1
   eligibleZones: []

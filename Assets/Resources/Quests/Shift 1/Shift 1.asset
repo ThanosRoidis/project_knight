@@ -13,16 +13,19 @@ MonoBehaviour:
   m_Name: Shift 1
   m_EditorClassIdentifier: Assembly-CSharp::ShiftData
   day: 1
-  diaryEntry: Today, I officially joined the Royal Knight's Guard! After finishing
-    top of my class at the academy, I can finally put my training to good use. A
-    prestigious position, a noble duty, and the honour of protecting the King's summer
-    residence! I can hardly contain my excitement. I shall serve with courage, discipline,
-    and unwavering dedication. Mother will be so proud. I will quickly rise through
-    the ranks and be a Commander in no time!
-  captainComment: What do we have here, a new cadet? Take it easy son, things are
-    chill here. Just make sure to light all torches in the hallways and extinguish
-    those inside private rooms. No need to burn through the budget. Familiarise yourself
-    with the castle. Try not to get lost!
+  diaryEntry: Today marks the beginning of my glorious career as a knight of the
+    Royal Guard! After years of rigorous training, graduating at the top of my class
+    at the academy, I was finally selected. Mother would be so proud! The Commander
+    seems like a fine fellow, and the castle is magnificent. I shall serve with honour,
+    courage, and unwavering dedication. I can already picture the songs they'll sing
+    about my heroic deeds as I quickly rise through the ranks. This is going to be
+    the greatest adventure of my life!
+  captainComment: Well well, what do we have here, a new cadet? I see you came highly
+    recommended. But don't get your hopes up, things are pretty chill here. Let's
+    start simple. Patrol the castle, light torches in open areas, extinguish those
+    inside rooms. No need to burn through the budget. Make sure you follow the standard
+    procedures, they exist for a reason. And try not to make a mess. See you in the
+    morning inspection.
   canRepairDoors: 0
   canOpenLockedDoors: 0
   repairAllDoors: 0

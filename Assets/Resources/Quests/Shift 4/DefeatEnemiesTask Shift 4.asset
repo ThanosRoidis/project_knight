@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bcf6cd7dc1dce884e9aa902719fa793b, type: 3}
   m_Name: DefeatEnemiesTask Shift 4
   m_EditorClassIdentifier: Assembly-CSharp::DefeatEnemiesTask
-  displayName: Whatever, kill all monsters I guess...
+  displayName: Whatever, kill all skeletons and rats I guess...
   hidden: 0
   weight: 1
-  enemyTag: ENEMY_SHIFT_4
+  eligibleZones: []

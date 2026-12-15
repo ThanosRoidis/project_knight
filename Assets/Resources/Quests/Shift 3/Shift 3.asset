@@ -13,16 +13,17 @@ MonoBehaviour:
   m_Name: Shift 3
   m_EditorClassIdentifier: Assembly-CSharp::ShiftData
   day: 31
-  diaryEntry: Another month of this nonsense. Sir Reginald has been promoted to Senior
-    Guard. He can barely hold a sword, but apparently his uncle knows the Commander
-    rather well. Meanwhile, I have mastered the ancient art of door repair. I even
-    received a commendation for extinguishing a torch without setting the curtains
-    on fire. A proud moment indeed. I used to dream of glory. Now I dream of a chair
-    that doesn't wobble. Perhaps I should have studied accounting.
-  captainComment: There's been some noise coming from the basement. Probably those
-    rats again. Go down and investigate. Here, take the keys to the basement. And
-    please, don't make a fuss unless something is actually wrong. We can't keep sending
-    people down there every time you hear a squeak.
+  diaryEntry: Another month of service. I have mastered the ancient skill of lighting
+    torches, closing windows, making beds, killing rats and pretending to look busy
+    whenever the Commander walks by. Sir Reginald, meanwhile, has been promoted to
+    Senior Guard. The man can barely distinguish a sword from a broom, but apparently
+    his uncle is old pals with the commander. I used to dream of glory, now I dream
+    of a chair that doesn't wobble. Perhaps I should have studied accounting, at
+    least it would have paid better...
+  captainComment: There's been some noise coming from the basement. Probably rats
+    again. Investigate and report back. The doors are broken downstairs, here, take
+    the tools and fix them on your way. Please ensure all tasks are completed before
+    the end of your shift. Your performance has been... noted.
   canRepairDoors: 1
   canOpenLockedDoors: 1
   repairAllDoors: 0

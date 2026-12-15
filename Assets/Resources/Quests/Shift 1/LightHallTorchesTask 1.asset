@@ -15,4 +15,5 @@ MonoBehaviour:
   displayName: Light all hall torches
   hidden: 0
   weight: 1
-  torchesToLight: 10
+  eligibleZones: []
+  torchesToLight: 5

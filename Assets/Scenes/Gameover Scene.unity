@@ -183,9 +183,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.GameOverController
   initialSaveDataGO: {fileID: 5134884817618261504, guid: 14e9fc3a0e108024583c51369ee57ae0, type: 3}
   skipLoadDataInEditor: 1
-  day: 1
-  diaryEntry: Gameover bitches
-  useCurrentShiftDay: 1
+  dayString: Monday, 7:00 AM
+  diaryEntry: "The alarm is ringing. I hit snooze. \n\n7:05... 7:10... 7:45... I
+    open my eyes and stare at the ceiling, wishing I hadn't. It was all a dream.
+    The castle, the sword, the skeletons... Even in my sleep, I couldn't escape the
+    same bloody routine. Pointless chores, incompetent management, and people dumping
+    their problems on me. Now I have to get out of this bed, get dressed, and spend
+    another day staring at a screen pretending my work matters. \n\nFive more minutes
+    at bed. Just five more minutes..."
 --- !u!1 &342606483
 GameObject:
   m_ObjectHideFlags: 0
@@ -570,7 +575,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: -8}
-  m_SizeDelta: {x: 100, y: 16}
+  m_SizeDelta: {x: 200, y: 16}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &692605734
 MonoBehaviour:
@@ -592,7 +597,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Day 1000
+  m_text: Monday, 7:00 AM
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1288,14 +1293,13 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec
-    luctus mi. Proin dignissim diam a diam bibendum luctus. Cras scelerisque velit
-    vel ex cursus, vitae posuere metus eleifend. Mauris eu egestas justo. Morbi vel
-    euismod urna. Maecenas ut laoreet lacus. Nunc porttitor sem vitae vehicula vulpLorem
-    ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec luctus mi. Proin
-    dignissim diam a diam bibendum luctus. Cras scelerisque velit vel ex cursus,
-    vitae posuere metus eleifend. Mauris eu egestas justo. Morbi vel euismod urna.
-    Maecenas ut laoreet lacus. Nunc porttitor sem vitae vehicula vulp
+  m_text: "The alarm is ringing. I hit snooze. 7:05... 7:10... 7:45... I open my
+    eyes and stare at the ceiling, wishing I hadn't. It was all a dream. The castle,
+    the sword, the skeletons... Even in my sleep, I couldn't escape the same bloody
+    routine. Pointless chores, incompetent management, and people dumping their problems
+    on me. Now I have to get out of this bed, get dressed, and spend another day
+    staring at a screen pretending my work matters. \n\nFive more minutes at bed.
+    Just five more minutes..."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

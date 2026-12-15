@@ -16,12 +16,14 @@ MonoBehaviour:
   diaryEntry: I KNEW IT! Skeletons. Actual, walking skeletons in the basement! I
     reported it immediately, but the Commander laughed and asked whether I'd been
     drinking the cleaning solution. Now they're roaming the corridors every night,
-    and somehow it's MY responsibility to deal with them. The others still refuse
-    to believe me. They call me paranoid, a coward, even a lunatic. Fine. Let them
-    laugh. I'll be the one laughing when they get eaten by a pile of bones.
-  captainComment: We've received another report of skeletons. Very funny. If you
-    have time to dress up bones and scare the staff, you have time to finish your
-    patrol. Deal with it. And stop filing complaints.
+    and somehow it's MY responsibility to deal with them, alone. The others still
+    refuse to believe me. They call me paranoid, a coward, even a lunatic. Fine.
+    Let them laugh. I'll be the one laughing when they get eaten by a pile of bones.
+    I just need to hold on until I go on my first leave. T-minus 22 days
+  captainComment: 'Reports of unauthorised occupants have been noted. Please refrain
+    from spreading rumours about skeletons that may affect morale. Remove any unauthorised
+    occupants and ensure the castle is presentable. Remember: there is no such thing
+    as an unsolvable problem. Only insufficient commitment.'
   canRepairDoors: 1
   canOpenLockedDoors: 1
   repairAllDoors: 1

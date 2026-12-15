@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79caa0ad74a2a2c459a82899ec5eb677, type: 3}
   m_Name: CloseAllWindowsTask
   m_EditorClassIdentifier: Assembly-CSharp::CloseAllWindowsTask
-  displayName: Close all windows
+  displayName: Close all windows in the second floor
   hidden: 0
   weight: 1
+  eligibleZones: []

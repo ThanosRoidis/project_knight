@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5978f9bd057de994fa64e5b452e0f762, type: 3}
   m_Name: FixBrokenDoorsTask
   m_EditorClassIdentifier: Assembly-CSharp::FixBrokenDoorsTask
-  displayName: Fix broken doors
+  displayName: Fix broken doors in the basement
   hidden: 0
   weight: 1
+  eligibleZones: []

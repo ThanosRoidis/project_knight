@@ -16,9 +16,14 @@ public class DiaryUI : Shared.Singleton<DiaryUI>
 
     public void Show(int day, string diaryEntry)
     {
-        if (root != null) root.SetActive(true);
-        if (dayText != null) dayText.text = $"Day {day}";
+        string dayStr= $"Day {day}";
+        Show(dayStr, diaryEntry);
+    }
 
+    public void Show(string dayStr, string diaryEntry)
+    {
+        if (root != null) root.SetActive(true);
+        if (dayText != null) dayText.text = dayStr;
         if (entryFader != null) {
             entryFader.ShowText(diaryEntry);
         }

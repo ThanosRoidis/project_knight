@@ -10,10 +10,8 @@ namespace Game
         public static new GameOverController Instance { get => (GameOverController)BaseGameController.Instance; }
 
         [Header("Diary")]
-        [SerializeField] private int day = 1;
+        [SerializeField] private string dayString = "Monday, 7:00 AM";
         [SerializeField, TextArea(3, 10)] private string diaryEntry;
-        [Tooltip("If set (and a campaign shift is active), the day number is taken from the current shift.")]
-        [SerializeField] private bool useCurrentShiftDay = true;
 
         private InputMaster controls;
         private bool leaving;
@@ -40,15 +38,10 @@ namespace Game
 
         private void Start()
         {
-            int shownDay = day;
             ConsistentData data = ConsistentData.Instance;
-            if (useCurrentShiftDay && data != null && data.campaign != null
-                && data.currentShiftIndex >= 0 && data.currentShiftIndex < data.campaign.shifts.Count) {
-                shownDay = data.campaign.shifts[data.currentShiftIndex].day;
-            }
-
+      
             if (DiaryUI.Instance != null) {
-                DiaryUI.Instance.Show(shownDay, diaryEntry);
+                DiaryUI.Instance.Show(dayString, diaryEntry);
             }
             FadeImage.Instance.FadeClear();
         }
