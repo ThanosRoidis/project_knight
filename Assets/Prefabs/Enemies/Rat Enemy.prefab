@@ -57,6 +57,9 @@ MonoBehaviour:
   maxHealth: 2
   hitSound: {fileID: 0}
   hitEffect: {fileID: 0}
+  onDeath:
+    m_PersistentCalls:
+      m_Calls: []
   useStamina: 0
   maxStamina: 100
   staminaRegenPerSecond: 30

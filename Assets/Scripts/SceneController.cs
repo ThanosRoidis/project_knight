@@ -14,6 +14,7 @@ namespace Shared
 
         [SerializeField] private string _playScene = "Play";
         [SerializeField] private string _mainMenuScene = "Main Menu Scene";
+        [SerializeField] private string _gameOverScene = "Gameover Scene";
 
         // Start is called before the first frame update
         void Start()
@@ -32,6 +33,12 @@ namespace Shared
         public void LoadPlayScene()
         {
             LoadScene(_playScene);
+        }
+        
+
+        public void LoadGameoverScene()
+        {
+            LoadScene(_gameOverScene);
         }
 
 
@@ -62,7 +69,7 @@ namespace Shared
         private IEnumerator UnloadAdditiveScene()
         {
             //TODO: Fix, VERY hacky solution
-            HashSet<string> baseScenes = new HashSet<string> { _playScene, _mainMenuScene, "SplashScreen" };
+            HashSet<string> baseScenes = new HashSet<string> { _playScene, _mainMenuScene, _gameOverScene,"SplashScreen" };
 
             for (int sceneIdx = 0; sceneIdx < SceneManager.sceneCount; sceneIdx++) {
                 Scene scene = SceneManager.GetSceneAt(sceneIdx);

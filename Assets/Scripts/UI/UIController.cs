@@ -46,7 +46,7 @@ namespace Shared
             windows ??= new List<Window>();
 
             foreach (var window in windows) {
-                window.InitializeWindow(_inGameplayScene);
+                window?.InitializeWindow(_inGameplayScene);
             }
 
             if (BaseGameOptions.Instance.screenBorders) {

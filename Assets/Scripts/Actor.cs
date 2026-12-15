@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Events;
 using Game;
 
 [RequireComponent(typeof(Animator))]
@@ -12,6 +13,8 @@ public class Actor : MonoBehaviour
     [SerializeField] private int maxHealth;
     [SerializeField] private AudioClip hitSound;
     [SerializeField] private GameObject hitEffect;
+    [Tooltip("Invoked once when this actor dies, before it is destroyed.")]
+    public UnityEvent onDeath;
 
     [Header("Stamina")]
     [Tooltip("If disabled, the actor has infinite stamina and nothing consumes it.")]
@@ -245,6 +248,7 @@ public class Actor : MonoBehaviour
     void Die()
     {
         dead = true;
+        onDeath?.Invoke();
 
         bool hasFeedback = hitFeedback != null && hitFeedback.Profile != null;
         if (GetComponent<PlayerController>() != null && GameController.Instance != null) {

@@ -149,6 +149,7 @@ namespace Game
         /// <summary>Called by the end-of-shift interactable.</summary>
         public void FinishShift()
         {
+            gameEnded = true;
             if (shift == null || flowState != FlowState.Playing) return;
             flowState = FlowState.Grade;
 
@@ -184,6 +185,7 @@ namespace Game
             }
             SceneController.Instance.LoadMainMenuScene();
         }
+
 
         private void Update()
         {
@@ -265,10 +267,22 @@ namespace Game
 
         public void LoadMainMenu()
         {
+            gameEnded = true;
+            LockPlayerControl();
             SceneController.Instance.LoadMainMenuScene();
         }
+        
+        public void LoadGameover()
+        {
+            gameEnded = true;
+            LockPlayerControl();
+            SceneController.Instance.LoadGameoverScene();
+        }
+
         public void ExitGame()
         {
+            gameEnded = true;
+            LockPlayerControl();
             SceneController.Instance.ExitGame();
         }
 
