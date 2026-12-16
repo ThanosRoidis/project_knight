@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
-/// <summary>Captain's comment + task list at the start of a shift, and the task results at the end. Display only.</summary>
+/// <summary>Captain's comment and task list at the start of a shift. Display only.</summary>
 public class TaskListUI : Shared.Singleton<TaskListUI>
 {
     [SerializeField] private GameObject root;
@@ -19,11 +19,6 @@ public class TaskListUI : Shared.Singleton<TaskListUI>
     public void ShowBriefing(string captainComment, IEnumerable<string> taskNames)
     {
         Show("Captain's Orders", captainComment, "- " + string.Join("\n- ", taskNames));
-    }
-
-    public void ShowGrade(string grade, IEnumerable<string> taskResults)
-    {
-        Show($"Grade: {grade}", "", string.Join("\n", taskResults));
     }
 
     public void Hide()

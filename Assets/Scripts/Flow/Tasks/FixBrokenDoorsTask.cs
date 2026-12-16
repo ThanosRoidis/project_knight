@@ -9,9 +9,6 @@ public class FixBrokenDoorsTask : TaskData
     {
         List<DoorInteractable> broken = FilterByZone(context.Doors).Where(d => d.IsBroken).ToList();
 
-        return new TaskInstance(this, () => {
-            if (broken.Count == 0) return 1f;
-            return broken.Count(d => d != null && !d.IsBroken) / (float)broken.Count;
-        });
+        return new TaskInstance(this, broken.Count, () => broken.Count(d => d != null && !d.IsBroken));
     }
 }

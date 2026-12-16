@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Shift 2
   m_EditorClassIdentifier: Assembly-CSharp::ShiftData
   day: 7
-  diaryEntry: A week in and I am beginning to question what exactly I signed up for.
-    No monsters, no bandits, no glorious battles. Just endless corridors and bloody
+  diaryEntry: it am already a week into my new post and now that the initial enthusiasm
+    has worn off, I am beginning to question what exactly I signed up for. This is
+    not what I imagined the knight life to be. No monsters, no bandits, no glorious
+    battles. We are skipping training every day. Just endless corridors and bloody
     torches. Make the bed, wash the dishes. I am a knight, not an innkeeper! All
     those apples lying around and I can't even have a little snack during my shift.
     Still, I suppose every great man has humble beginnings. I should remain grateful

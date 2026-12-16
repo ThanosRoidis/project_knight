@@ -8,11 +8,8 @@ public abstract class TorchTaskData : TaskData
     protected static TaskInstance TrackTorches(TaskData data, List<TorchInteractable> lightTargets, List<TorchInteractable> extinguishTargets)
     {
         int total = lightTargets.Count + extinguishTargets.Count;
-        return new TaskInstance(data, () => {
-            if (total == 0) return 1f;
-            int done = lightTargets.Count(t => t != null && t.IsOn) + extinguishTargets.Count(t => t != null && !t.IsOn);
-            return done / (float)total;
-        });
+        return new TaskInstance(data, total, () =>
+            lightTargets.Count(t => t != null && t.IsOn) + extinguishTargets.Count(t => t != null && !t.IsOn));
     }
 
     protected static List<TorchInteractable> Take(List<TorchInteractable> pool, int count, string taskName)

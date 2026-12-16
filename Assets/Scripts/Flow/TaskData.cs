@@ -11,7 +11,7 @@ public abstract class TaskData : ScriptableObject
     [Header("Task")]
     [Tooltip("Text shown in the UI for this task.")]
     public string displayName = "Task";
-    [Tooltip("Hidden tasks are not shown in the briefing but still count towards the grade.")]
+    [Tooltip("Hidden tasks are omitted from the briefing but revealed in the grade report.")]
     public bool hidden;
     [Min(0f)] public float weight = 1f;
 
@@ -38,17 +38,36 @@ public abstract class TaskData : ScriptableObject
     }
 }
 
+public readonly struct TaskProgress
+{
+    public int Completed { get; }
+    public int Total { get; }
+    public float Fraction => Total == 0 ? 1f : (float)Completed / Total;
+
+    public TaskProgress(int completed, int total)
+    {
+        if (total < 0 || completed < 0 || completed > total) {
+            throw new ArgumentOutOfRangeException(nameof(completed), $"Invalid task progress: {completed} / {total}.");
+        }
+        Completed = completed;
+        Total = total;
+    }
+}
+
 public class TaskInstance
 {
-    private readonly Func<float> progressEvaluator;
+    private readonly Func<int> completedEvaluator;
+    private readonly int total;
 
     public TaskData Data { get; }
-    public float Progress => Mathf.Clamp01(progressEvaluator());
+    public TaskProgress EvaluateProgress() => new TaskProgress(completedEvaluator(), total);
+    public float Progress => EvaluateProgress().Fraction;
     public bool IsComplete => Progress >= 1f;
 
-    public TaskInstance(TaskData data, Func<float> progressEvaluator)
+    public TaskInstance(TaskData data, int total, Func<int> completedEvaluator)
     {
         Data = data;
-        this.progressEvaluator = progressEvaluator;
+        this.total = total;
+        this.completedEvaluator = completedEvaluator;
     }
 }

@@ -21,9 +21,6 @@ public class TidyBedsTask : TaskData
         List<BedInteractable> targets = pool.GetRange(0, count);
         foreach (BedInteractable bed in targets) bed.SetMessy(true);
 
-        return new TaskInstance(this, () => {
-            if (targets.Count == 0) return 1f;
-            return targets.Count(bed => bed != null && !bed.IsMessy) / (float)targets.Count;
-        });
+        return new TaskInstance(this, targets.Count, () => targets.Count(bed => bed != null && !bed.IsMessy));
     }
 }

@@ -79,6 +79,14 @@ namespace Shared
             }
         }
 
+        public void ConfigureSFXSource(AudioSource source)
+        {
+            source.playOnAwake = false;
+            source.spatialBlend = 0f;
+            source.volume = SFXVolume;
+            source.outputAudioMixerGroup = sfxMixerGroup;
+        }
+
         public void PlaySFX(AudioClip clip, bool exclusive = true)
         {
             if (clip == null) return;

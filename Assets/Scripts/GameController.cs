@@ -44,7 +44,6 @@ namespace Game
         /// <summary>When a shift flow is active, the intro fade is triggered by the flow (after the diary), not by SceneController.</summary>
         public override bool HandlesFadeIntro => CurrentShift != null && DiaryUI.Instance != null && TaskListUI.Instance != null;
 
-        private InputMaster controls;
         protected override void Awake()
         {
             base.Awake();
@@ -53,8 +52,6 @@ namespace Game
             hitstopStartTime = -1f;
             hitstopDuration = -1f;
 
-            controls = new InputMaster();
-            controls.UI.Progress.performed += ctx => Progress();
             AddToStartGameCallback(() => AudioController.Instance.PlayMusic());
         }
 
@@ -70,15 +67,6 @@ namespace Game
                 flowState = FlowState.Diary;
                 DiaryUI.Instance.Show(shift.day, shift.diaryEntry);
             }
-        }
-        void OnEnable()
-        {
-            controls.Enable();
-        }
-
-        void OnDisable()
-        {
-            controls.Disable();
         }
 
         /// <summary>
@@ -100,6 +88,7 @@ namespace Game
                     StartGameplay();
                     break;
                 case FlowState.Grade:
+                    if (!ShiftGradeUI.Instance.Advance()) break;
                     flowState = FlowState.Ending;
                     AdvanceShift();
                     break;
@@ -149,21 +138,16 @@ namespace Game
         /// <summary>Called by the end-of-shift interactable.</summary>
         public void FinishShift()
         {
-            gameEnded = true;
             if (shift == null || flowState != FlowState.Playing) return;
+            if (ShiftGradeUI.Instance == null) {
+                Debug.LogError("GameController: assign a ShiftGradeUI before ending the shift.", this);
+                return;
+            }
+            if (!ShiftGradeUI.Instance.Show(tasks)) return;
+
+            gameEnded = true;
             flowState = FlowState.Grade;
-
             LockPlayerControl();
-
-            float totalWeight = tasks.Sum(t => t.Data.weight);
-            float score = totalWeight <= 0f ? 1f : tasks.Sum(t => t.Data.weight * t.Progress) / totalWeight;
-            string grade = $"{Mathf.RoundToInt(score * 100f)}%";
-
-            IEnumerable<string> results = tasks
-                .Where(t => !t.Data.hidden)
-                .Select(t => $"{t.Data.displayName}: {(t.IsComplete ? "Done" : $"{Mathf.RoundToInt(t.Progress * 100f)}%")}");
-
-            TaskListUI.Instance.ShowGrade(grade, results);
         }
 
         private void AdvanceShift()

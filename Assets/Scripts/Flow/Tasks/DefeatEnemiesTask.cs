@@ -10,15 +10,14 @@ public class DefeatEnemiesTask : TaskData
 
         if (targets.Count == 0) {
             Debug.LogWarning($"DefeatEnemiesTask '{name}': no enemies in the scene.");
-            return new TaskInstance(this, () => 1f);
         }
 
-        return new TaskInstance(this, () => {
+        return new TaskInstance(this, targets.Count, () => {
             int defeated = 0;
             foreach (Actor enemy in targets) {
                 if (enemy == null || enemy.CurrentHealth <= 0) defeated++;
             }
-            return defeated / (float)targets.Count;
+            return defeated;
         });
     }
 }

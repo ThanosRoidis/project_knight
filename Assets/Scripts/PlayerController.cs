@@ -71,9 +71,9 @@ public class PlayerController : Shared.Singleton<PlayerController>
             if (value) {
                 inputBuffer.ClearAll();
                 //playerMovement.DirectionalInput = Directions.Direction.None;
-                controls.Disable();
-            } else {
-                controls.Enable();
+                controls.Player.Disable();
+            } else if (isActiveAndEnabled) {
+                controls.Player.Enable();
             }
         }
     }
@@ -99,6 +99,9 @@ public class PlayerController : Shared.Singleton<PlayerController>
 
 
         controls = new InputMaster();
+        controls.UI.Progress.performed += ctx => {
+            if (Shared.BaseGameController.Instance is GameController gameController) gameController.Progress();
+        };
         inputBuffer = new InputBuffer();
         moveList = new MoveList();
         defendInputPressed = false;
@@ -139,6 +142,7 @@ public class PlayerController : Shared.Singleton<PlayerController>
     void OnEnable()
     {
         controls.Enable();
+        if (inputLocked) controls.Player.Disable();
     }
 
     void OnDisable()

@@ -11,10 +11,6 @@ public class CloseAllWindowsTask : TaskData
             window.SetState(true, true);
         }
 
-        return new TaskInstance(this, () => {
-            if (windows.Length == 0) return 1f;
-            int closed = windows.Count(window => window != null && !window.IsOpen);
-            return closed / (float)windows.Length;
-        });
+        return new TaskInstance(this, windows.Length, () => windows.Count(window => window != null && !window.IsOpen));
     }
 }

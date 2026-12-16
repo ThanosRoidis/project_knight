@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c1e7a4b9d2f4e68a3b0c7d815f2e964, type: 3}
   m_Name: AvoidHealingTask
   m_EditorClassIdentifier: Assembly-CSharp::AvoidHealingTask
-  displayName: Task
+  displayName: Do not eat apples
   hidden: 1
   weight: 1
   eligibleZones: []

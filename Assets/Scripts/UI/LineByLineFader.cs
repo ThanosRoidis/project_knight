@@ -57,6 +57,9 @@ public class LineByLineFader : MonoBehaviour
 
         // 2. Loop through each line and fade it in
         for (int lineIndex = 0; lineIndex < totalLines; lineIndex++) {
+            if (delayBetweenLines > 0f)
+                yield return new WaitForSeconds(delayBetweenLines);
+
             TMP_LineInfo lineInfo = textInfo.lineInfo[lineIndex];
             float elapsedTime = 0f;
 
@@ -74,8 +77,6 @@ public class LineByLineFader : MonoBehaviour
             SetLineAlpha(textInfo, lineInfo, 255);
             textComponent.UpdateVertexData(TMP_VertexDataUpdateFlags.Colors32);
 
-            if (delayBetweenLines > 0f)
-                yield return new WaitForSeconds(delayBetweenLines);
         }
 
         IsPlaying = false;

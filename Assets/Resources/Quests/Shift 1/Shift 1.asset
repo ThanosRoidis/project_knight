@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Shift 1
   m_EditorClassIdentifier: Assembly-CSharp::ShiftData
   day: 1
-  diaryEntry: Today marks the beginning of my glorious career as a knight of the
-    Royal Guard! After years of rigorous training, graduating at the top of my class
-    at the academy, I was finally selected. Mother would be so proud! The Commander
+  diaryEntry: "Today marks the beginning of my glorious career as a knight of the
+    Royal Guard! \n\nAfter years of rigorous training, graduating at the top of my
+    class at the academy, I was finally selected. Mother would be so proud! The Commander
     seems like a fine fellow, and the castle is magnificent. I shall serve with honour,
     courage, and unwavering dedication. I can already picture the songs they'll sing
-    about my heroic deeds as I quickly rise through the ranks. This is going to be
-    the greatest adventure of my life!
+    about my heroic deeds as I quickly rise through the ranks. \n\nThis is going
+    to be the greatest adventure of my life!"
   captainComment: 'Well well, what do we have here, a new cadet? I see you came highly
     recommended. Don''t get too excited, things are pretty chill here. Go easy on
     your first night shift. Patrol the castle, light torches in open areas, extinguish

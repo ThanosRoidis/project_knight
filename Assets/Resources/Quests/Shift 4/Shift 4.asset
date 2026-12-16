@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Shift 4
   m_EditorClassIdentifier: Assembly-CSharp::ShiftData
   day: 35
-  diaryEntry: I KNEW IT! Skeletons. Actual, walking skeletons in the basement! I
+  diaryEntry: "I KNEW IT! Skeletons. Actual, walking skeletons in the basement! \nI
     reported it immediately, but the Commander laughed and asked whether I'd been
     drinking the cleaning solution. Now they're roaming the corridors every night,
-    and somehow it's MY responsibility to deal with them, alone. The others still
+    and somehow it's MY responsibility alone to deal with them. The others still
     refuse to believe me. They call me paranoid, a coward, even a lunatic. Fine.
     Let them laugh. I'll be the one laughing when they get eaten by a pile of bones.
-    I just need to hold on until I go on my first leave. T-minus 22 days
+    I just need to hold on until I go on my first leave. T-minus 22 days."
   captainComment: 'Reports of unauthorised occupants have been noted. Please refrain
     from spreading rumours about skeletons that may affect morale. Remove any unauthorised
     occupants and ensure the castle is presentable. Remember: there is no such thing

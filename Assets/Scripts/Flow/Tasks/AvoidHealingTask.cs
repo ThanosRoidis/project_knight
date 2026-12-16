@@ -10,9 +10,6 @@ public class AvoidHealingTask : TaskData
         // Heal items destroy themselves when consumed, so a destroyed reference means it was used.
         List<HealInteractable> items = FilterByZone(context.HealItems);
 
-        return new TaskInstance(this, () => {
-            if (items.Count == 0) return 1f;
-            return items.Count(item => item != null) / (float)items.Count;
-        });
+        return new TaskInstance(this, items.Count, () => items.Count(item => item != null));
     }
 }

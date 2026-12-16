@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Shift 3
   m_EditorClassIdentifier: Assembly-CSharp::ShiftData
   day: 31
-  diaryEntry: Another month of service. I have mastered the ancient skill of lighting
-    torches, closing windows, making beds, killing rats and pretending to look busy
-    whenever the Commander walks by. Sir Reginald, meanwhile, has been promoted to
-    Senior Guard. The man can barely distinguish a sword from a broom, but apparently
-    his uncle is old pals with the commander. I used to dream of glory, now I dream
-    of a chair that doesn't wobble. Perhaps I should have studied accounting, at
-    least it would have paid better...
+  diaryEntry: One full month of service is officially complete. I have mastered the
+    ancient skill of lighting torches, closing windows, making beds, killing rats
+    and pretending to look busy whenever the Commander walks by. Sir Reginald, meanwhile,
+    has been promoted to Senior Guard. The man can barely distinguish a sword from
+    a broom, but apparently his uncle is old pals with the commander. I used to dream
+    of glory, now I dream of holidays and going home early. Perhaps I should have
+    studied accounting, at least it would have paid better...
   captainComment: There's been some noise coming from the basement. Probably rats
     again. Investigate and report back. The doors are broken downstairs, here, take
     the tools and fix them on your way. Please ensure all tasks are completed before
