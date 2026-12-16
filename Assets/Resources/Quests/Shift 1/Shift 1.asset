@@ -20,12 +20,12 @@ MonoBehaviour:
     courage, and unwavering dedication. I can already picture the songs they'll sing
     about my heroic deeds as I quickly rise through the ranks. This is going to be
     the greatest adventure of my life!
-  captainComment: Well well, what do we have here, a new cadet? I see you came highly
-    recommended. But don't get your hopes up, things are pretty chill here. Let's
-    start simple. Patrol the castle, light torches in open areas, extinguish those
-    inside rooms. No need to burn through the budget. Make sure you follow the standard
-    procedures, they exist for a reason. And try not to make a mess. See you in the
-    morning inspection.
+  captainComment: 'Well well, what do we have here, a new cadet? I see you came highly
+    recommended. Don''t get too excited, things are pretty chill here. Go easy on
+    your first night shift. Patrol the castle, light torches in open areas, extinguish
+    those inside rooms. No need to burn through the budget. Just follow the standard
+    procedures, they exist for a reason. And try not to make a mess. Report back
+    to me here once finished. '
   canRepairDoors: 0
   canOpenLockedDoors: 0
   repairAllDoors: 0
