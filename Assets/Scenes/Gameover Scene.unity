@@ -185,7 +185,7 @@ MonoBehaviour:
   skipLoadDataInEditor: 1
   dayString: Monday, 7:00 AM
   diaryEntry: "The alarm is ringing. I hit snooze. \n7:05... 7:10... 7:45... I open
-    my eyes and stare at the ceiling, with an emptyness inside. \nIt was all a dream.
+    my eyes and stare at the ceiling, feeling empty inside. \nIt was all a dream.
     The castle, the swords, the skeletons. Even in my sleep, I couldn't escape the
     same mundane routine. Pointless chores, incompetent management. Now I have to
     get out of bed, get dressed, and spend another day staring at a screen pretending
@@ -1271,6 +1271,7 @@ MonoBehaviour:
   crtFilterVolume: {fileID: 0}
   _pauseWindow: {fileID: 0}
   _optionsWindow: {fileID: 0}
+  _taskListWindow: {fileID: 0}
 --- !u!1 &1875675839
 GameObject:
   m_ObjectHideFlags: 0
@@ -1329,13 +1330,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "The alarm is ringing. I hit snooze. \n7:05... 7:10... 7:45... I open my
-    eyes and stare at the ceiling, with an emptyness inside. \nIt was all a dream.
-    The castle, the swords, the skeletons. Even in my sleep, I couldn't escape the
-    same mundane routine. Pointless chores, incompetent management. Now I have to
-    get out of bed, get dressed, and spend another day staring at a screen pretending
-    my work matters. I shoud do something to change it. Maybe tomorrow.\n\nFive more
-    minutes at bed. Just five more..."
+  m_text: ads
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

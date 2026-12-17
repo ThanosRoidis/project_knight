@@ -17,6 +17,7 @@ namespace Game
         [SerializeField] private float hitstopSlowdown = 0.01f;
         private float hitstopStartTime;
         private float hitstopDuration;
+        private bool loadGameoverOnPlayerDeath;
 
         private enum FlowState
         {
@@ -229,28 +230,30 @@ namespace Game
             PlayerController.Instance.InputLocked = false;
         }
 
-        public void OnPlayerDied(Actor player)
+        public void KillPlayer()
         {
-            LockPlayerControl();
-
-            Camera cam = Camera.main;
-            if (cam != null) {
-                Transform camTransform = cam.transform;
-                camTransform.SetParent(null, true);
-
-                if (!camTransform.TryGetComponent(out BoxCollider col)) {
-                    col = camTransform.gameObject.AddComponent<BoxCollider>();
-                }
-                col.size = new Vector3(0.3f, 0.3f, 0.3f);
-
-                Rigidbody rb = camTransform.gameObject.AddComponent<Rigidbody>();
-                rb.mass = 1f;
-                rb.AddTorque(UnityEngine.Random.onUnitSphere * 2f, ForceMode.VelocityChange);
+            if (PlayerController.Instance == null || !PlayerController.Instance.TryGetComponent(out Actor player)) {
+                Debug.LogError("GameController: cannot kill the player because the player actor is missing.", this);
+                return;
             }
 
-            Destroy(player.gameObject);
+            player.Die();
+        }
+
+        /// <summary>Call before killing the player to use the ending scene instead of restarting.</summary>
+        public void SetGameoverOnPlayerDeath()
+        {
+            loadGameoverOnPlayerDeath = true;
+        }
+
+        public void OnPlayerDied()
+        {
+            gameEnded = true;
+            LockPlayerControl();
+            bool showEnding = loadGameoverOnPlayerDeath;
             StartCoroutine(Shared.GenericUtils.ExecuteDelayed(() => {
-                SceneController.Instance.LoadPlayScene();
+                if (showEnding) SceneController.Instance.LoadGameoverScene();
+                else SceneController.Instance.LoadPlayScene();
             }, 2f));
         }
 

@@ -28868,8 +28868,12 @@ PrefabInstance:
       objectReference: {fileID: 305347407}
     - target: {fileID: 8074961113690172506, guid: 00a9b609e8d446544a18fa3fa99da767, type: 3}
       propertyPath: onDeath.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: LoadGameover
+      value: SetGameoverOnPlayerDeath
       objectReference: {fileID: 0}
+    - target: {fileID: 8074961113690172506, guid: 00a9b609e8d446544a18fa3fa99da767, type: 3}
+      propertyPath: onDeath.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value:
+      objectReference: {fileID: 305347407}
     - target: {fileID: 8464812492996126652, guid: 00a9b609e8d446544a18fa3fa99da767, type: 3}
       propertyPath: m_LocalScale.z
       value: -1

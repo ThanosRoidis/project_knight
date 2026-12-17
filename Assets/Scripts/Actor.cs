@@ -219,6 +219,8 @@ public class Actor : MonoBehaviour, IAimable
 
     public void TakeDamage(int amount)
     {
+        if (dead) return;
+
         currentHealth = Mathf.Max(0, currentHealth - amount);
         HealthChanged?.Invoke(this);
 
@@ -254,14 +256,22 @@ public class Actor : MonoBehaviour, IAimable
         }
     }
 
-    void Die()
+    public void Die()
     {
+        if (dead) return;
+
         dead = true;
+        if (currentHealth != 0) {
+            currentHealth = 0;
+            HealthChanged?.Invoke(this);
+        }
         onDeath?.Invoke();
 
         bool hasFeedback = hitFeedback != null && hitFeedback.Profile != null;
         if (GetComponent<PlayerController>() != null && GameController.Instance != null) {
-            GameController.Instance.OnPlayerDied(this);
+            GameController.Instance.OnPlayerDied();
+            DropPlayerCamera();
+            Destroy(gameObject);
             return;
         }
 
@@ -278,8 +288,28 @@ public class Actor : MonoBehaviour, IAimable
         Destroy(gameObject, Mathf.Max(0.05f, hitFeedback.Profile.flashDuration));
     }
 
+    private void DropPlayerCamera()
+    {
+        Camera cam = Camera.main;
+        if (cam == null) return;
+
+        Transform camTransform = cam.transform;
+        camTransform.SetParent(null, true);
+
+        if (!camTransform.TryGetComponent(out BoxCollider col)) {
+            col = camTransform.gameObject.AddComponent<BoxCollider>();
+        }
+        col.size = new Vector3(0.3f, 0.3f, 0.3f);
+
+        Rigidbody rb = camTransform.gameObject.AddComponent<Rigidbody>();
+        rb.mass = 1f;
+        rb.AddTorque(UnityEngine.Random.onUnitSphere * 2f, ForceMode.VelocityChange);
+    }
+
     public void Heal(int healAmount)
     {
+        if (dead) return;
+
         currentHealth = Mathf.Min(currentHealth + healAmount, MaxHealth);
         HealthChanged?.Invoke(this);
     }
