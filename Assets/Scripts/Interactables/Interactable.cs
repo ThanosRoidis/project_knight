@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public abstract class Interactable : MonoBehaviour
+public abstract class Interactable : MonoBehaviour, IAimable
 {
     [Header("Interaction")]
     [SerializeField] protected string interactText = "Interact";
@@ -54,6 +54,11 @@ public abstract class Interactable : MonoBehaviour
 
         ui.Hide(this);
         ui.SetProgress(this, 0f);
+    }
+
+    public void SetAimed(bool aimed)
+    {
+        SetTargeted(aimed);
     }
 
     public void SetTargeted(bool targeted)

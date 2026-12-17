@@ -17,6 +17,7 @@ public class PlayerController : Shared.Singleton<PlayerController>
     [SerializeField] private Camera targetingCamera;
     [SerializeField] private RectTransform crosshair;
     [SerializeField] private float targetingDistance = 100f;
+    [SerializeField] private float aimDistance = 3f;
     [SerializeField] private LayerMask targetingMask = ~0;
 
     private readonly HashSet<AIController> alertEnemies = new HashSet<AIController>();
@@ -54,11 +55,9 @@ public class PlayerController : Shared.Singleton<PlayerController>
     private InputBuffer inputBuffer;
 
     [Header("Interaction")]
-    [SerializeField] private LayerMask interactableMask;
-    [SerializeField] private float interactDistance = 2f;
+    private IAimable currentAimable;
     private Interactable targettedInteractable;
     private Actor targettedEnemy;
-    private float attackDistance;
 
     public bool HasCurrentTarget => targettedInteractable != null || targettedEnemy != null;
 
@@ -89,7 +88,6 @@ public class PlayerController : Shared.Singleton<PlayerController>
         movementController = GetComponent<MovementController>();
         combatController = GetComponent<CombatController>();
         moveList = new MoveList();
-        attackDistance = combatController.AttackDistance;
         if (targetingCamera == null) {
             targetingCamera = Camera.main;
         }
@@ -117,8 +115,7 @@ public class PlayerController : Shared.Singleton<PlayerController>
 
     void Update()
     {
-        UpdateCurrentInteractableTarget();
-        UpdateCurrentEnemyTarget();
+        UpdateAimTarget();
 
         inputBuffer.Cleanup();
         moveList.ExecuteMoves(inputBuffer);
@@ -265,58 +262,32 @@ public class PlayerController : Shared.Singleton<PlayerController>
         return new Vector2(Screen.width * 0.5f, Screen.height * 0.5f);
     }
 
-    private void UpdateCurrentInteractableTarget()
+    private void UpdateAimTarget()
     {
-        Ray ray = GetCrosshairRay();
-        Interactable nextInteractable = null;
+        IAimable next = null;
 
-        if (Physics.Raycast(ray, out RaycastHit hit, interactDistance, interactableMask)) {
-            nextInteractable = hit.transform.GetComponentInParent<Interactable>();
-        }
+        if (Physics.Raycast(GetCrosshairRay(), out RaycastHit hit, aimDistance, targetingMask)) {
+            next = hit.transform.GetComponentInParent<IAimable>();
 
-        if (targettedInteractable == nextInteractable) return;
-
-        if (targettedInteractable != null) {
-            targettedInteractable.SetTargeted(false);
-        }
-
-        targettedInteractable = nextInteractable;
-
-        if (targettedInteractable != null) {
-            targettedInteractable.SetTargeted(true);
-        }
-    }
-
-    private void UpdateCurrentEnemyTarget()
-    {
-        Ray ray = GetCrosshairRay();
-        Actor nextEnemy = null;
-
-        if (Physics.Raycast(ray, out RaycastHit hit, attackDistance, targetingMask)) {
-            Actor hitActor = hit.transform.GetComponentInParent<Actor>();
-
-            if (hitActor != null && hitActor != actor) {
-                nextEnemy = hitActor;
+            if (ReferenceEquals(next, actor)) {
+                next = null;
             }
         }
 
-        if (targettedEnemy == nextEnemy) {
+        if (ReferenceEquals(currentAimable, next)) {
+            // Enemy UI is refreshed every frame to keep the health bar in sync
             if (targettedEnemy != null) {
-                EnemyUI.Instance?.Show(targettedEnemy);
+                targettedEnemy.SetAimed(true);
             }
 
             return;
         }
 
-        if (targettedEnemy != null) {
-            EnemyUI.Instance?.Hide(targettedEnemy);
-        }
-
-        targettedEnemy = nextEnemy;
-
-        if (targettedEnemy != null) {
-            EnemyUI.Instance?.Show(targettedEnemy);
-        }
+        currentAimable?.SetAimed(false);
+        currentAimable = next;
+        targettedInteractable = next as Interactable;
+        targettedEnemy = next as Actor;
+        currentAimable?.SetAimed(true);
     }
 
     public void Interact()
@@ -333,15 +304,10 @@ public class PlayerController : Shared.Singleton<PlayerController>
 
     void OnDestroy()
     {
-        if (targettedInteractable != null) {
-            targettedInteractable.SetTargeted(false);
-            targettedInteractable = null;
-        }
-
-        if (targettedEnemy != null) {
-            EnemyUI.Instance?.Hide(targettedEnemy);
-            targettedEnemy = null;
-        }
+        currentAimable?.SetAimed(false);
+        currentAimable = null;
+        targettedInteractable = null;
+        targettedEnemy = null;
     }
 }
 

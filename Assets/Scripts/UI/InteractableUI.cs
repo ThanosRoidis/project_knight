@@ -5,11 +5,13 @@ using UnityEngine.UI;
 public class InteractableUI : Shared.Singleton<InteractableUI>
 {
     [SerializeField] private TMP_Text interactTextLabel;
+    [SerializeField] private GameObject promptGO;
     [SerializeField] private Image interactionProgressFill;
     [SerializeField] private Image holdIcon;
     [SerializeField] private CanvasGroup canvasGroup;
 
     private Interactable currentInteractable;
+    private NamedAimable currentNamed;
 
     protected override void Awake()
     {
@@ -29,25 +31,40 @@ public class InteractableUI : Shared.Singleton<InteractableUI>
     public void Show(Interactable interactable)
     {
         if (interactable == null) return;
+        promptGO.SetActive(true);
 
+        currentNamed = null;
         currentInteractable = interactable;
 
         bool hasInteractDuration = interactable.HasInteractDuration;
 
-        if (holdIcon != null) {
-            holdIcon.gameObject.SetActive(hasInteractDuration);
-        }
-
-        if (interactTextLabel != null) {
-            interactTextLabel.text = interactable.InteractText;
-        }
-
-        if (interactionProgressFill != null) {
-            interactionProgressFill.gameObject.SetActive(hasInteractDuration);
-        }
-
+        
+        holdIcon.gameObject.SetActive(hasInteractDuration);
+        interactTextLabel.text = interactable.InteractText;
+        interactionProgressFill.gameObject.SetActive(hasInteractDuration);
+        
         SetVisible(true);
         SetProgress(interactable, interactable.ProgressNormalized);
+    }
+
+    public void ShowName(NamedAimable named)
+    {
+        if (named == null) return;
+        promptGO.SetActive(false);
+
+        currentInteractable = null;
+        currentNamed = named;
+
+        promptGO.SetActive(false);
+        interactTextLabel.text = named.AimName;
+
+        SetVisible(true);
+    }
+
+    public void Hide(NamedAimable named)
+    {
+        if (currentNamed != named) return;
+        Hide();
     }
 
     public void Hide(Interactable interactable)
@@ -59,6 +76,7 @@ public class InteractableUI : Shared.Singleton<InteractableUI>
     public void Hide()
     {
         currentInteractable = null;
+        currentNamed = null;
         SetProgressRaw(0f);
         SetVisible(false);
     }

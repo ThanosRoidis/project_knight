@@ -5,7 +5,7 @@ using UnityEngine.Events;
 using Game;
 
 [RequireComponent(typeof(Animator))]
-public class Actor : MonoBehaviour
+public class Actor : MonoBehaviour, IAimable
 {
     [SerializeField] private string actorName;
 
@@ -71,6 +71,15 @@ public class Actor : MonoBehaviour
     public bool HasStamina => !useStamina || currentStamina > 0f;
 
     public string ActorName => actorName;
+
+    public void SetAimed(bool aimed)
+    {
+        if (aimed) {
+            EnemyUI.Instance?.Show(this);
+        } else {
+            EnemyUI.Instance?.Hide(this);
+        }
+    }
     public int MaxHealth => maxHealth;
     public int CurrentHealth => currentHealth;
     public Transform LookDirection => lookDirection != null ? lookDirection : transform;

@@ -112,7 +112,8 @@ PrefabInstance:
       propertyPath: m_VersionIndex
       value: 15735
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 7642580987521130209, guid: d19f3d1fba2aa3145b2e3a7a5996acdd, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

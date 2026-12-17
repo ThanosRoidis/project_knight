@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 6638319718763391408}
   - component: {fileID: 1871247413933868957}
   - component: {fileID: 5246578904235071350}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -370,7 +370,7 @@ GameObject:
   - component: {fileID: 4836428562260217537}
   - component: {fileID: 2708464651286710510}
   - component: {fileID: 2493393128930408835}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cube (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1110,7 +1110,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4005803155189353916}
-  m_Layer: 0
+  - component: {fileID: 7642580987521130209}
+  m_Layer: 7
   m_Name: Tomb
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1137,6 +1138,19 @@ Transform:
   - {fileID: 3285247382032298826}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7642580987521130209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4634572775338656478}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6dd42096bb8f2704f8ef058cccf4cc4c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NamedAimable
+  aimName: Here lies ...
 --- !u!1 &6251101939663588402
 GameObject:
   m_ObjectHideFlags: 0
@@ -1151,7 +1165,7 @@ GameObject:
   - component: {fileID: 6433271268916241260}
   - component: {fileID: 7578886373852425964}
   - component: {fileID: 9202799199296767045}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cube (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1508,7 +1522,7 @@ GameObject:
   - component: {fileID: 3844398680241187786}
   - component: {fileID: 7794702157702347976}
   - component: {fileID: 1301362024083827629}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cube (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1865,7 +1879,7 @@ GameObject:
   - component: {fileID: 6621345111673082464}
   - component: {fileID: 8901087165878994855}
   - component: {fileID: 5464636104972065437}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cube (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
