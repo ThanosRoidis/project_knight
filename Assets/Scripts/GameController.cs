@@ -42,7 +42,7 @@ namespace Game
         public bool CanOpenLockedDoors => shift == null || shift.canOpenLockedDoors;
 
         /// <summary>When a shift flow is active, the intro fade is triggered by the flow (after the diary), not by SceneController.</summary>
-        public override bool HandlesFadeIntro => CurrentShift != null && DiaryUI.Instance != null && TaskListUI.Instance != null;
+        public override bool HandlesFadeIntro => CurrentShift != null && DiaryUI.Instance != null && GameUIController.Instance != null && GameUIController.Instance.TaskListWindow != null;
 
         protected override void Awake()
         {
@@ -82,10 +82,13 @@ namespace Game
                     FadeImage.Instance.FadeClear();
                     break;
                 case FlowState.Briefing:
-                    // 6. Press continue  7. Assume control
-                    TaskListUI.Instance.Hide();
-                    flowState = FlowState.Playing;
-                    StartGameplay();
+                    GameUIController.Instance.TaskListWindow.Close();
+                    break;
+                case FlowState.Playing:
+                    if (GameUIController.Instance != null && GameUIController.Instance.TaskListWindow != null &&
+                        GameUIController.Instance.OpenedWindow == GameUIController.Instance.TaskListWindow) {
+                        GameUIController.Instance.TaskListWindow.Close();
+                    }
                     break;
                 case FlowState.Grade:
                     if (!ShiftGradeUI.Instance.Advance()) break;
@@ -105,9 +108,27 @@ namespace Game
             if (flowState == FlowState.FadingIn) {
                 // 5. Shift tasks are shown
                 flowState = FlowState.Briefing;
-                IEnumerable<string> visible = tasks.Where(t => !t.Data.hidden).Select(t => t.Data.displayName);
-                TaskListUI.Instance.ShowBriefing(shift.captainComment, visible);
+                GameUIController.Instance.TaskListWindow.Open();
             }
+        }
+
+        public void OnBriefingClosed()
+        {
+            if (flowState != FlowState.Briefing) return;
+            flowState = FlowState.Playing;
+            StartGameplay();
+        }
+
+        public void ToggleTaskList()
+        {
+            if ((flowState != FlowState.Playing && flowState != FlowState.Briefing) || GameUIController.Instance == null) return;
+            TaskListUI taskList = GameUIController.Instance.TaskListWindow;
+            if (taskList == null) {
+                Debug.LogError("GameController: no task list window is assigned.", this);
+                return;
+            }
+            if (GameUIController.Instance.OpenedWindow == taskList) taskList.Close();
+            else if (flowState == FlowState.Playing && GameUIController.Instance.OpenedWindow == null) taskList.Open();
         }
 
         public override void StartGameplay()
@@ -126,13 +147,15 @@ namespace Game
 
         private void SetupShift()
         {
-            if (shift == null || DiaryUI.Instance == null || TaskListUI.Instance == null) {
+            if (shift == null || DiaryUI.Instance == null || GameUIController.Instance == null || GameUIController.Instance.TaskListWindow == null) {
                 Debug.LogWarning("GameController: no valid shift/campaign/UI, running without shift flow.");
                 return;
             }
 
             SceneContext context = SceneContext.Gather(shift);
             tasks = shift.tasks.Where(t => t != null).Select(t => t.CreateInstance(context)).ToList();
+            IEnumerable<string> visible = tasks.Where(t => !t.Data.hidden).Select(t => t.Data.displayName);
+            GameUIController.Instance.TaskListWindow.SetBriefing(shift.captainComment, visible);
         }
 
         /// <summary>Called by the end-of-shift interactable.</summary>

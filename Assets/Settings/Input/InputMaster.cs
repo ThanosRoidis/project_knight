@@ -659,6 +659,16 @@ public partial class @InputMaster: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""Tasks"",
+                    ""type"": ""Button"",
+                    ""id"": ""bbf72de4-08d3-429f-bf28-63573ab5c1fd"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -1420,6 +1430,28 @@ public partial class @InputMaster: IInputActionCollection2, IDisposable
                     ""action"": ""Pause"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""d4dd6c6b-ff4c-4e06-8c07-7d0ea9a81ede"",
+                    ""path"": ""<Keyboard>/tab"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Tasks"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c14c68d0-b240-43b5-b552-3ea87dfc8c6e"",
+                    ""path"": ""<Gamepad>/{Back}"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Tasks"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -1514,6 +1546,7 @@ public partial class @InputMaster: IInputActionCollection2, IDisposable
         m_UI_Progress = m_UI.FindAction("Progress", throwIfNotFound: true);
         m_UI_Any = m_UI.FindAction("Any", throwIfNotFound: true);
         m_UI_Pause = m_UI.FindAction("Pause", throwIfNotFound: true);
+        m_UI_Tasks = m_UI.FindAction("Tasks", throwIfNotFound: true);
     }
 
     ~@InputMaster()
@@ -1793,6 +1826,7 @@ public partial class @InputMaster: IInputActionCollection2, IDisposable
     private readonly InputAction m_UI_Progress;
     private readonly InputAction m_UI_Any;
     private readonly InputAction m_UI_Pause;
+    private readonly InputAction m_UI_Tasks;
     /// <summary>
     /// Provides access to input actions defined in input action map "UI".
     /// </summary>
@@ -1861,6 +1895,10 @@ public partial class @InputMaster: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @Pause => m_Wrapper.m_UI_Pause;
         /// <summary>
+        /// Provides access to the underlying input action "UI/Tasks".
+        /// </summary>
+        public InputAction @Tasks => m_Wrapper.m_UI_Tasks;
+        /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
         public InputActionMap Get() { return m_Wrapper.m_UI; }
@@ -1928,6 +1966,9 @@ public partial class @InputMaster: IInputActionCollection2, IDisposable
             @Pause.started += instance.OnPause;
             @Pause.performed += instance.OnPause;
             @Pause.canceled += instance.OnPause;
+            @Tasks.started += instance.OnTasks;
+            @Tasks.performed += instance.OnTasks;
+            @Tasks.canceled += instance.OnTasks;
         }
 
         /// <summary>
@@ -1981,6 +2022,9 @@ public partial class @InputMaster: IInputActionCollection2, IDisposable
             @Pause.started -= instance.OnPause;
             @Pause.performed -= instance.OnPause;
             @Pause.canceled -= instance.OnPause;
+            @Tasks.started -= instance.OnTasks;
+            @Tasks.performed -= instance.OnTasks;
+            @Tasks.canceled -= instance.OnTasks;
         }
 
         /// <summary>
@@ -2255,5 +2299,12 @@ public partial class @InputMaster: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnPause(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Tasks" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnTasks(InputAction.CallbackContext context);
     }
 }

@@ -102,6 +102,9 @@ public class PlayerController : Shared.Singleton<PlayerController>
         controls.UI.Progress.performed += ctx => {
             if (Shared.BaseGameController.Instance is GameController gameController) gameController.Progress();
         };
+        controls.UI.Tasks.performed += ctx => {
+            if (Shared.BaseGameController.Instance is GameController gameController) gameController.ToggleTaskList();
+        };
         inputBuffer = new InputBuffer();
         moveList = new MoveList();
         defendInputPressed = false;
@@ -170,17 +173,6 @@ public class PlayerController : Shared.Singleton<PlayerController>
                         },
                         priority: 10);
 
-        Move jump = new Move("Jump press",
-                        new List<InputSequence> { new InputSequence { new InputEvent(EventType.JUMP, EventPressType.PRESSED) } },
-                        inputTimeWindow: jumpInputWindow,
-                        canPerform: _ => movementController.CanJump(),
-                        perform: inputSequence => {
-                            movementController.Jump();
-                        },
-                        priority: 10);
-
-
-
         // Skills
         Move interactPressed = new Move("Interact press",
                 new List<InputSequence> { new InputSequence { new InputEvent(EventType.INTERACT, EventPressType.PRESSED) } },
@@ -226,7 +218,6 @@ public class PlayerController : Shared.Singleton<PlayerController>
 
 
         moveList.AddMove(attack);
-        moveList.AddMove(jump);
         moveList.AddMove(interactPressed);
         moveList.AddMove(interactReleased);
         moveList.AddMove(defendPressed);

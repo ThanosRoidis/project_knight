@@ -12,11 +12,13 @@ namespace Game
 
         [SerializeField] private PauseWindow _pauseWindow;
         [SerializeField] private OptionsWindow _optionsWindow;
+        [SerializeField] private TaskListUI _taskListWindow;
 
 
 
         public PauseWindow PauseWindow { get => _pauseWindow; }
         public OptionsWindow OptionsWindow { get => _optionsWindow; }
+        public TaskListUI TaskListWindow { get => _taskListWindow; }
 
 
         protected override void Awake()
@@ -24,6 +26,7 @@ namespace Game
             windows = new List<Window> {
                 _pauseWindow,
                 _optionsWindow,
+                _taskListWindow,
             };
             base.Awake();
 

@@ -2,35 +2,40 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
-/// <summary>Captain's comment and task list at the start of a shift. Display only.</summary>
-public class TaskListUI : Shared.Singleton<TaskListUI>
+/// <summary>Captain's comment and task list for the current shift.</summary>
+public class TaskListUI : Shared.Window
 {
     [SerializeField] private GameObject root;
     [SerializeField] private TMP_Text titleText;
     [SerializeField] private TMP_Text captainCommentText;
     [SerializeField] private TMP_Text tasksText;
 
-    protected override void Awake()
+    public override void InitializeWindow(bool inGameplayScene)
     {
-        base.Awake();
-        Hide();
-    }
-
-    public void ShowBriefing(string captainComment, IEnumerable<string> taskNames)
-    {
-        Show("Captain's Orders", captainComment, "- " + string.Join("\n- ", taskNames));
-    }
-
-    public void Hide()
-    {
+        base.InitializeWindow(inGameplayScene);
         if (root != null) root.SetActive(false);
     }
 
-    private void Show(string title, string comment, string tasks)
+    public void SetBriefing(string captainComment, IEnumerable<string> taskNames)
     {
-        if (titleText != null) titleText.text = title;
-        if (captainCommentText != null) captainCommentText.text = comment;
-        if (tasksText != null) tasksText.text = tasks;
+        if (titleText != null) titleText.text = "Captain's Orders";
+        if (captainCommentText != null) captainCommentText.text = captainComment;
+        if (tasksText != null) tasksText.text = "- " + string.Join("\n- ", taskNames);
+    }
+
+    protected override void OnOpen()
+    {
         if (root != null) root.SetActive(true);
+    }
+
+    protected override void OnClose()
+    {
+        if (root != null) root.SetActive(false);
+        Game.GameController.Instance.OnBriefingClosed();
+    }
+
+    public override void UnfocusChild(GameObject childGO)
+    {
+        Close();
     }
 }

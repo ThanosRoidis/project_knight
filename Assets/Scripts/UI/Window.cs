@@ -34,6 +34,8 @@ namespace Shared
         protected GameObject _nextSelectionOnOpen;
 
         private bool _opened;
+        private bool _frozeTime;
+        private bool _lockedControl;
 
         public bool Opened { get => _opened; }
         public bool CloseOnBack { get => closeOnBack; set => closeOnBack = value; }
@@ -70,9 +72,11 @@ namespace Shared
                         if (freeze) {
                             BaseGameController.Instance.PauseTime();
                             UIController.Instance.TransparencyImage.gameObject.SetActive(true);
+                            _frozeTime = true;
                         }
                         if (lockControl) {
                             BaseGameController.Instance.LockPlayerControl();
+                            _lockedControl = true;
                         }
                     }
                 }
@@ -113,12 +117,14 @@ namespace Shared
 
             if (_opened) {
                 if (_inGameplayScene) {
-                    if (freeze) {
+                    if (_frozeTime) {
                         UIController.Instance.TransparencyImage.gameObject.SetActive(false);
                         BaseGameController.Instance.ContinueTime();
+                        _frozeTime = false;
                     }
-                    if (lockControl) {
+                    if (_lockedControl) {
                         BaseGameController.Instance.UnlockPlayerControl();
+                        _lockedControl = false;
                     }
                 }
 
