@@ -1,9 +1,8 @@
 namespace Shared
 {
     /// <summary>
-    /// A setting editable from the options menu. Changes are applied to the game immediately
-    /// (<see cref="ApplySetting"/>) but only written to the game options when
-    /// <see cref="SaveSetting"/> is called.
+    /// A setting editable from the options menu. Changes may be previewed immediately or deferred
+    /// until Apply; they are written to the game options when <see cref="SaveSetting"/> is called.
     /// </summary>
     public interface IGameSetting
     {
@@ -16,7 +15,7 @@ namespace Shared
         /// <summary>Reads the saved value from the game options into the UI. Does not apply it in the game.</summary>
         void LoadSetting();
 
-        /// <summary>Reverts to the saved value: loads it from the game options and applies it in the game.</summary>
+        /// <summary>Reverts the UI and any previewed changes to the saved value.</summary>
         void ResetSetting()
         {
             LoadSetting();

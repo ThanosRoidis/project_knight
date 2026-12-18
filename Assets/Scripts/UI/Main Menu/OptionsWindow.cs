@@ -48,8 +48,11 @@ public class OptionsWindow : Window
 
     public void ApplyChanges()
     {
-        foreach (IGameSetting setting in GetComponentsInChildren<IGameSetting>(true))
+        foreach (IGameSetting setting in GetComponentsInChildren<IGameSetting>(true)) {
+            if (setting is ResolutionSelector resolutionSelector)
+                resolutionSelector.ApplySetting();
             setting.SaveSetting();
+        }
         BaseGameOptions.Instance.SaveToFile();
         _changesSaved = true;
         Close();

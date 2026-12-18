@@ -18,6 +18,7 @@ namespace Shared
         private const int MIN_HEIGHT = 480;
         [SerializeField] private List<Vector2Int> aspectRatios;
 
+        protected override bool ApplyOnSelection => false;
 
         protected override void Awake()
         {
@@ -53,7 +54,9 @@ namespace Shared
         {
             int width = BaseGameOptions.Instance != null ? BaseGameOptions.Instance.screenWidth : Screen.width;
             int height = BaseGameOptions.Instance != null ? BaseGameOptions.Instance.screenHeight : Screen.height;
-            ResetSelectedIndexByPredicate(resOp => resOp.resolution.width == width && resOp.resolution.height == height);
+            bool fullscreen = BaseGameOptions.Instance != null ? BaseGameOptions.Instance.fullscreen : Screen.fullScreen;
+            ResetSelectedIndexByPredicate(resOp => resOp.resolution.width == width && resOp.resolution.height == height
+                && (resOp.fullscreenMode == FullScreenMode.ExclusiveFullScreen) == fullscreen);
         }
 
         /// <summary>
@@ -97,7 +100,7 @@ namespace Shared
                 resOpFull.fullscreenMode = FullScreenMode.ExclusiveFullScreen;
                 ResolutionOption resOpWd = new ResolutionOption();
                 resOpWd.resolution = r;
-                resOpFull.fullscreenMode = FullScreenMode.Windowed;
+                resOpWd.fullscreenMode = FullScreenMode.Windowed;
 
                 resolutionOptions.Add(resOpFull);
                 resolutionOptions.Add(resOpWd);

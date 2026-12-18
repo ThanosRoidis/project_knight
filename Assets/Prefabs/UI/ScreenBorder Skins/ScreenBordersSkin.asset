@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fbf27c1165d18994c8a20b5645bde3c2, type: 3}
   m_Name: ScreenBordersSkin
   m_EditorClassIdentifier: Assembly-CSharp::ScreenBordersSkin
-  imageLeft: {fileID: -6785192050121449609, guid: a2fed31b829c0734e8b2ee549aab0dd3, type: 3}
-  imageRight: {fileID: -6785192050121449609, guid: a2fed31b829c0734e8b2ee549aab0dd3, type: 3}
+  imageLeft: {fileID: 1299214948385804419, guid: ffd834622ac5073459a1cef186eb5da7, type: 3}
+  imageRight: {fileID: 586750190, guid: ffd834622ac5073459a1cef186eb5da7, type: 3}

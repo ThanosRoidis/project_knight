@@ -55119,6 +55119,7 @@ MonoBehaviour:
   fadeFillClip: {fileID: 0}
   playFadeClearSound: 1
   playFadeFillSound: 1
+  fillOnStartup: 1
 --- !u!4 &5950798735757933932
 Transform:
   m_ObjectHideFlags: 0
@@ -55272,7 +55273,7 @@ MonoBehaviour:
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 320, y: 240}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 1
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96

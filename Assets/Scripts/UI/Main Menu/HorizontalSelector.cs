@@ -37,6 +37,7 @@ namespace Shared
         // Function to execute when option value <T> is selected
         protected Action<T> applyAction;
         protected Action<T> ApplyAction { set => applyAction = value; }
+        protected virtual bool ApplyOnSelection => true;
 
         // Formatter for displaying options in the label. Defaults to ToString().
         protected Func<T, string> optionLabelFormatter = (t) => t?.ToString() ?? "";
@@ -60,14 +61,14 @@ namespace Shared
         {
             CurrentIndex--;
             OnPreviousSelection();
-            ApplySetting();
+            if (ApplyOnSelection) ApplySetting();
         }
 
         public void NextSelection()
         {
             CurrentIndex++;
             OnNextSelection();
-            ApplySetting();
+            if (ApplyOnSelection) ApplySetting();
         }
 
         public void ApplySetting() => ApplyCurrent();
@@ -75,6 +76,12 @@ namespace Shared
         public virtual void SaveSetting() { }
 
         public virtual void LoadSetting() { }
+
+        public void ResetSetting()
+        {
+            LoadSetting();
+            if (ApplyOnSelection) ApplySetting();
+        }
 
         // Default behavior: update label when selection changes. Subclasses can override.
         protected virtual void OnPreviousSelection()

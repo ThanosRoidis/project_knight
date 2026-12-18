@@ -2,6 +2,7 @@ using InputHandling;
 using Game;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using EventDirection = Shared.Directions.Direction;
 using EventType = InputHandling.EventType;
 using InputEvent = InputHandling.Event;
@@ -11,6 +12,7 @@ public class PlayerController : Shared.Singleton<PlayerController>
 {
     [Header("Look")]
     [SerializeField] private float lookSensitivity = 15f;
+    [SerializeField] private float pointerLookSensitivity = 0.16666667f;
     public float MouseSensitivity { get; set; } = 1f;
 
     [Header("Targeting")]
@@ -134,8 +136,12 @@ public class PlayerController : Shared.Singleton<PlayerController>
 
     void LateUpdate()
     {
-        Vector2 lookInput = controls.Player.Look.ReadValue<Vector2>();
-        Vector2 lookRotationDelta = lookInput * (lookSensitivity * MouseSensitivity * Time.deltaTime);
+        var look = controls.Player.Look;
+        Vector2 lookInput = look.ReadValue<Vector2>();
+        float sensitivity = look.activeControl?.device is Pointer
+            ? pointerLookSensitivity
+            : lookSensitivity * Time.deltaTime;
+        Vector2 lookRotationDelta = lookInput * (sensitivity * MouseSensitivity);
         actor.ApplyLookRotation(lookRotationDelta);
     }
 
