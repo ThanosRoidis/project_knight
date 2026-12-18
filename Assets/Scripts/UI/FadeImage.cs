@@ -23,6 +23,7 @@ namespace Shared
         [SerializeField] private AudioClip fadeFillClip;
         [SerializeField] private bool playFadeClearSound = true;
         [SerializeField] private bool playFadeFillSound = true;
+        [SerializeField] private bool fillOnStartup = true;
 
         private UnityEngine.UI.Image fadeImage;
         private Color initialColor;
@@ -41,6 +42,8 @@ namespace Shared
             base.Awake();
             fadeImage = GetComponent<UnityEngine.UI.Image>();
             initialColor = fadeImage.color;
+            if(fillOnStartup)
+                InitializeFadeImage(filled: true);
         }
 
         /// <summary>
@@ -64,32 +67,34 @@ namespace Shared
                 AudioController.Instance.PlaySFX(fadeFillClip);
         }
 
-        public IEnumerator Fade(float fadeDuration, bool fill = true)
+        private void InitializeFadeImage(bool filled)
         {
             //Initialize Fade Image filling
             if (fadeMethod == FadeMethod.Fill) {
                 initialColor.a = 1f; // When using fill, transparency should be 1
-                fadeImage.color = initialColor;
-                if (fill) {
-                    fadeImage.fillAmount = 0;
-                } else {
+                if (filled) {
                     fadeImage.fillAmount = 1f;
+                } else {
+                    fadeImage.fillAmount = 0;
                 }
             } else if (fadeMethod == FadeMethod.Transparent) {
                 fadeImage.fillAmount = 1f; // When using transparency, fill amount should be 1
-                if (fill) {
-                    initialColor.a = 0f;
-                } else {
+                if (filled) {
                     initialColor.a = 1f;
+                } else {
+                    initialColor.a = 0f;
                 }
-                fadeImage.color = initialColor;
             } else if (fadeMethod == FadeMethod.Flash) {
                 // Only clear with FadeMethod.Flash
                 fadeImage.fillAmount = 1f; // When using transparency, fill amount should be 1
                 initialColor.a = 1f;
-                fadeImage.color = initialColor;
-
             }
+            fadeImage.color = initialColor;
+        }
+
+        public IEnumerator Fade(float fadeDuration, bool fill = true)
+        {
+            InitializeFadeImage(!fill);
 
             Color targetFlashColor = Color.white;
             float flashStayPerc = 0.2f;

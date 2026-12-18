@@ -22,6 +22,7 @@ namespace Game
         private enum FlowState
         {
             None,
+            Timelapse,
             Diary,
             FadingIn,
             Briefing,
@@ -63,21 +64,50 @@ namespace Game
 
             FadeImage.Instance.ExecuteOnClear += OnFadeCleared;
 
-            if (shift != null) {
-                // 1. Scene loads  2. Show the diary entry (screen is still faded out)
-                flowState = FlowState.Diary;
-                DiaryUI.Instance.Show(shift.day, shift.diaryEntry);
+            if (HandlesFadeIntro) {
+                flowState = FlowState.Timelapse;
+                ShiftTimelapseUI timelapse = ShiftTimelapseUI.Instance;
+                if (timelapse == null) {
+                    Debug.LogError("GameController: add an active ShiftTimelapseUI to the scene.", this);
+                    ShowDiary();
+                } else if (!timelapse.Show(GetPreviousShiftDay(), shift.day, ShowDiary)) {
+                    ShowDiary();
+                }
             }
         }
 
+        private int GetPreviousShiftDay()
+        {
+            ConsistentData data = ConsistentData.Instance;
+            CampaignScenario campaign = data != null ? data.campaign : null;
+            int index = data != null ? data.currentShiftIndex : 0;
+            if (index <= 0) return shift.day;
+            if (campaign == null || index >= campaign.shifts.Count || campaign.shifts[index - 1] == null) {
+                Debug.LogWarning("GameController: previous shift is missing; showing the current day only.", this);
+                return shift.day;
+            }
+            int previousDay = campaign.shifts[index - 1].day;
+            if (previousDay > shift.day) {
+                Debug.LogWarning("GameController: previous shift day is later than the current shift day; showing the current day only.", this);
+                return shift.day;
+            }
+            return previousDay;
+        }
+
+        private void ShowDiary()
+        {
+            flowState = FlowState.Diary;
+            DiaryUI.Instance.Show(shift.day, shift.diaryEntry);
+        }
+
         /// <summary>
-        /// Advances the shift flow (diary -> fade in -> task list -> gameplay, and the grade screen). Input is forwarded by PlayerController.
+        /// Advances the shift flow (timelapse -> diary -> fade in -> task list -> gameplay, and the grade screen). Input is forwarded by PlayerController.
         /// </summary>
         public void Progress()
         {
             switch (flowState) {
                 case FlowState.Diary:
-                    // 3. Press continue (first reveals the full text, then closes)  4. FadeImage will clear
+                    // First reveal the full text, then close the diary and clear the fade.
                     if (!DiaryUI.Instance.Advance()) break;
                     flowState = FlowState.FadingIn;
                     FadeImage.Instance.FadeClear();
@@ -101,13 +131,13 @@ namespace Game
 
         private void OnFadeCleared()
         {
-            if (shift == null) {
+            if (!HandlesFadeIntro) {
+                flowState = FlowState.Playing;
                 StartGameplay();
                 return;
             }
 
             if (flowState == FlowState.FadingIn) {
-                // 5. Shift tasks are shown
                 flowState = FlowState.Briefing;
                 GameUIController.Instance.TaskListWindow.Open();
             }
