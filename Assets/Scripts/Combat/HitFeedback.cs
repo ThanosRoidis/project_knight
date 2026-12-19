@@ -2,6 +2,7 @@ using System.Collections;
 using System.Linq;
 using UnityEngine;
 using Game;
+using Shared;
 
 [RequireComponent(typeof(Actor))]
 public class HitFeedback : MonoBehaviour
@@ -14,7 +15,6 @@ public class HitFeedback : MonoBehaviour
     private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
     private static readonly int ColorId = Shader.PropertyToID("_Color");
 
-    private AudioSource audioSource;
     private MovementController movementController;
     private Renderer[] renderers;
     private Material[][] originalMaterials;
@@ -27,7 +27,6 @@ public class HitFeedback : MonoBehaviour
 
     void Awake()
     {
-        audioSource = GetComponent<AudioSource>();
         movementController = GetComponent<MovementController>();
         renderers = GetComponentsInChildren<Renderer>()
             .Where(r => r is MeshRenderer || r is SkinnedMeshRenderer)
@@ -99,29 +98,26 @@ public class HitFeedback : MonoBehaviour
 
     private void PlayAudio(HitFeedbackProfile profile, HitInfo info, bool killed)
     {
-        AudioClip[] clips = killed && profile.deathSounds != null && profile.deathSounds.Length > 0
-            ? profile.deathSounds
-            : profile.hitSounds;
+        AudioClip[] clips = killed ? profile.deathSounds : profile.hitSounds;
         if (clips == null || clips.Length == 0) return;
 
         AudioClip clip = clips[Random.Range(0, clips.Length)];
         if (clip == null) return;
 
-        float pitch = Random.Range(profile.pitchRange.x, profile.pitchRange.y);
-
-        if (killed || audioSource == null) {
-            // The actor is about to be destroyed, so the sound needs its own source.
-            GameObject go = new GameObject("HitSound");
-            go.transform.position = info.Point;
-            AudioSource source = go.AddComponent<AudioSource>();
-            source.spatialBlend = 1f;
-            source.pitch = pitch;
-            source.PlayOneShot(clip, profile.volume);
-            Destroy(go, clip.length / Mathf.Max(0.1f, pitch) + 0.1f);
-        } else {
-            audioSource.pitch = pitch;
-            audioSource.PlayOneShot(clip, profile.volume);
+        AudioController controller = AudioController.Instance;
+        if (controller == null) {
+            Debug.LogWarning($"HitFeedback on {name}: no AudioController found. Sound cannot play.", this);
+            return;
         }
+
+        float pitch = Random.Range(profile.pitchRange.x, profile.pitchRange.y);
+        AudioSource source = controller.CreateAudioSourceSFX();
+        source.gameObject.name = "HitSound";
+        source.transform.position = info.Point;
+        source.spatialBlend = 1f;
+        source.pitch = pitch;
+        source.PlayOneShot(clip, profile.volume);
+        Destroy(source.gameObject, clip.length / Mathf.Max(0.1f, pitch) + 0.1f);
     }
 
     private void SpawnParticles(HitFeedbackProfile profile, HitInfo info, bool killed)

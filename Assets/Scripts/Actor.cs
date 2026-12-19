@@ -11,8 +11,6 @@ public class Actor : MonoBehaviour, IAimable
 
     [Header("Health")]
     [SerializeField] private int maxHealth;
-    [SerializeField] private AudioClip hitSound;
-    [SerializeField] private GameObject hitEffect;
     [Tooltip("Invoked once when this actor dies, before it is destroyed.")]
     public UnityEvent onDeath;
 
@@ -243,16 +241,6 @@ public class Actor : MonoBehaviour, IAimable
         if (hitFeedback != null && hitFeedback.Profile != null) {
             hitFeedback.Play(info, killed);
             return;
-        }
-
-        if (audioSource != null && hitSound != null) {
-            audioSource.pitch = 1;
-            audioSource.PlayOneShot(hitSound);
-        }
-
-        if (hitEffect != null) {
-            GameObject GO = Instantiate(hitEffect, info.Point, Quaternion.identity);
-            Destroy(GO, 20);
         }
     }
 

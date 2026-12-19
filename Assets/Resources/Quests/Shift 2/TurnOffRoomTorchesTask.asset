@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TurnOffRoomTorchesTask
   m_EditorClassIdentifier: Assembly-CSharp::TurnOffRoomTorchesTask
   displayName: Extinguish torches inside rooms
-  hidden: 1
+  hidden: 0
   weight: 1
   eligibleZones: []
   torchesToTurnOff: 5

@@ -55,8 +55,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Actor
   actorName: Rat
   maxHealth: 2
-  hitSound: {fileID: 0}
-  hitEffect: {fileID: 0}
   onDeath:
     m_PersistentCalls:
       m_Calls: []
@@ -94,7 +92,7 @@ MonoBehaviour:
   obstacleMask:
     serializedVersion: 2
     m_Bits: 4294967295
-  noticeClip: {fileID: 0}
+  noticeClip: {fileID: 8300000, guid: 34fe938ce16d1b548875837502dd2c4e, type: 3}
   attackRange: 1.5
   attackDelay: 2
   leashDistance: 15
@@ -127,7 +125,7 @@ MonoBehaviour:
     m_Bits: 64
   attackOrigin: {fileID: 0}
   attackDirection: {fileID: 0}
-  swordSwing: {fileID: 0}
+  swordSwing: {fileID: 8300000, guid: 81ee5d8274c4a2244bd772e3f773de5e, type: 3}
 --- !u!114 &636547248797335271
 MonoBehaviour:
   m_ObjectHideFlags: 0

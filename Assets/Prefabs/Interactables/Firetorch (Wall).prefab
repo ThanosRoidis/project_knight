@@ -157,7 +157,7 @@ PrefabInstance:
     - target: {fileID: 1154775904333696056, guid: 539b9900e5a0ef84597ec88c7fdd49b9, type: 3}
       propertyPath: interactClip
       value: 
-      objectReference: {fileID: 8300000, guid: 4311897908d052143b5c012434c3a4cd, type: 3}
+      objectReference: {fileID: 8300000, guid: 4773cb4bf1cd041448ca453b3d4614b5, type: 3}
     - target: {fileID: 1154775904333696056, guid: 539b9900e5a0ef84597ec88c7fdd49b9, type: 3}
       propertyPath: extinguishText
       value: Extinguish Torch

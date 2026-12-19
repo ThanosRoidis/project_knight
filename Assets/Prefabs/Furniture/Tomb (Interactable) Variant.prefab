@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 42874913920659552, guid: d19f3d1fba2aa3145b2e3a7a5996acdd, type: 3}
       propertyPath: m_VersionIndex
-      value: 15935
+      value: 16025
       objectReference: {fileID: 0}
     - target: {fileID: 42874913920659552, guid: d19f3d1fba2aa3145b2e3a7a5996acdd, type: 3}
       propertyPath: m_SelectedEdges.Array.size
@@ -26,7 +26,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2060608873203235195, guid: d19f3d1fba2aa3145b2e3a7a5996acdd, type: 3}
       propertyPath: m_VersionIndex
-      value: 15643
+      value: 15733
       objectReference: {fileID: 0}
     - target: {fileID: 2060608873203235195, guid: d19f3d1fba2aa3145b2e3a7a5996acdd, type: 3}
       propertyPath: m_SelectedEdges.Array.size
@@ -42,11 +42,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2485348590670458973, guid: d19f3d1fba2aa3145b2e3a7a5996acdd, type: 3}
       propertyPath: m_VersionIndex
-      value: 16650
+      value: 16740
       objectReference: {fileID: 0}
     - target: {fileID: 3457248848509020288, guid: d19f3d1fba2aa3145b2e3a7a5996acdd, type: 3}
       propertyPath: m_VersionIndex
-      value: 15653
+      value: 15743
       objectReference: {fileID: 0}
     - target: {fileID: 3457248848509020288, guid: d19f3d1fba2aa3145b2e3a7a5996acdd, type: 3}
       propertyPath: m_SelectedEdges.Array.size
@@ -60,17 +60,21 @@ PrefabInstance:
       propertyPath: m_SelectedVertices.Array.size
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3844398680241187786, guid: d19f3d1fba2aa3145b2e3a7a5996acdd, type: 3}
+      propertyPath: m_SelectedEditorRenderState
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 4005803155189353916, guid: d19f3d1fba2aa3145b2e3a7a5996acdd, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 22.866467
+      value: 0.0000007972121
       objectReference: {fileID: 0}
     - target: {fileID: 4005803155189353916, guid: d19f3d1fba2aa3145b2e3a7a5996acdd, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.9374995
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4005803155189353916, guid: d19f3d1fba2aa3145b2e3a7a5996acdd, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.7536588
+      value: -0.2611637
       objectReference: {fileID: 0}
     - target: {fileID: 4005803155189353916, guid: d19f3d1fba2aa3145b2e3a7a5996acdd, type: 3}
       propertyPath: m_LocalRotation.w
@@ -108,13 +112,69 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6433271268916241260, guid: d19f3d1fba2aa3145b2e3a7a5996acdd, type: 3}
+      propertyPath: m_SelectedEditorRenderState
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6621345111673082464, guid: d19f3d1fba2aa3145b2e3a7a5996acdd, type: 3}
+      propertyPath: m_SelectedEditorRenderState
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6638319718763391408, guid: d19f3d1fba2aa3145b2e3a7a5996acdd, type: 3}
+      propertyPath: m_SelectedEditorRenderState
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 9198801132090843647, guid: d19f3d1fba2aa3145b2e3a7a5996acdd, type: 3}
       propertyPath: m_VersionIndex
-      value: 15735
+      value: 15825
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 7642580987521130209, guid: d19f3d1fba2aa3145b2e3a7a5996acdd, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4634572775338656478, guid: d19f3d1fba2aa3145b2e3a7a5996acdd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5175399363857431046}
+    - targetCorrespondingSourceObject: {fileID: 4634572775338656478, guid: d19f3d1fba2aa3145b2e3a7a5996acdd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2136689111046463668}
   m_SourcePrefab: {fileID: 100100000, guid: d19f3d1fba2aa3145b2e3a7a5996acdd, type: 3}
+--- !u!1 &4579339195519955412 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4634572775338656478, guid: d19f3d1fba2aa3145b2e3a7a5996acdd, type: 3}
+  m_PrefabInstance: {fileID: 9213339947560121098}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5175399363857431046
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4579339195519955412}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ed7e798e10f4b77a199d38cb11605c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoveInteractable
+  interactText: Here lies The Cadet
+  interactDuration: 0
+  resetProgressOnStop: 1
+  interactClip: {fileID: 8300000, guid: 3de3338ef3f42d54faadc0ad583b6ecf, type: 3}
+  displacement: {x: 2, y: 0, z: 0}
+  movementDuration: 1
+--- !u!114 &2136689111046463668
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4579339195519955412}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88c791f3337414946966e5c83f117883, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestFlagConditional
+  flags:
+  - {fileID: 11400000, guid: 8c0f4537b5a79394db3f07f6a60396c8, type: 2}
+  mode: 0

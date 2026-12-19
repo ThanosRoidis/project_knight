@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: PC HitFeedbackProfile
   m_EditorClassIdentifier: Assembly-CSharp::HitFeedbackProfile
   hitSounds:
-  - {fileID: 8300000, guid: 286fba48039ecb94783563cc993e840a, type: 3}
-  deathSounds: []
+  - {fileID: 8300000, guid: c43e019550e71414f8d3fed963633c94, type: 3}
+  deathSounds:
+  - {fileID: 0}
   pitchRange: {x: 0.9, y: 1.1}
   volume: 1
   hitParticlePrefab: {fileID: 0}

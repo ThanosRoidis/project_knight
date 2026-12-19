@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Rat HitFeedbackProfile
   m_EditorClassIdentifier: Assembly-CSharp::HitFeedbackProfile
   hitSounds:
-  - {fileID: 8300000, guid: 286fba48039ecb94783563cc993e840a, type: 3}
-  deathSounds: []
+  - {fileID: 8300000, guid: c43e019550e71414f8d3fed963633c94, type: 3}
+  deathSounds:
+  - {fileID: 8300000, guid: 1ff6d209241e1074da1ba6f6f50948c1, type: 3}
   pitchRange: {x: 0.9, y: 1.1}
   volume: 1
   hitParticlePrefab: {fileID: 2455798567355110976, guid: c5fd3833e5258404998662d30426a4b1, type: 3}

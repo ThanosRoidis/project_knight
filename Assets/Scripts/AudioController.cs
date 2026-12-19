@@ -53,13 +53,8 @@ namespace Shared
             base.Awake();
             sources = new List<AudioSource>();
             for (int i = 0; i < nurof_SFX_Sources; i++) {
-                GameObject sourceGO = new GameObject();
-                sourceGO.transform.parent = transform;
-                AudioSource source = sourceGO.AddComponent<AudioSource>();
-                source.volume = SFXVolume;
-                source.playOnAwake = false;
-                source.outputAudioMixerGroup = sfxMixerGroup;
-                source.spatialBlend = 0f;
+                AudioSource source = CreateAudioSourceSFX();
+                source.transform.parent = transform;
                 sources.Add(source);
             }
 
@@ -68,6 +63,17 @@ namespace Shared
             musicSource.loop = true;
             musicSource.clip = musicSet != null ? musicSet.stageMusic : null;
             baseMusicVolume = musicSource.volume;
+        }
+
+        public AudioSource CreateAudioSourceSFX()
+        {
+            GameObject sourceGO = new GameObject();
+            AudioSource source = sourceGO.AddComponent<AudioSource>();
+            source.volume = SFXVolume;
+            source.playOnAwake = false;
+            source.outputAudioMixerGroup = sfxMixerGroup;
+            source.spatialBlend = 0f;
+            return source;
         }
 
         protected void Start()

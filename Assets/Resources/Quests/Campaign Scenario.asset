@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CampaignScenario
   shifts:
   - {fileID: 11400000, guid: b3edb3da38d492a4eaa04b063c7bb6d1, type: 2}
+  - {fileID: 11400000, guid: 68993431fc0fa044f9fad49f30250a9f, type: 2}
   - {fileID: 11400000, guid: e756abc04c799a14e802873672672f89, type: 2}
   - {fileID: 11400000, guid: adc8e99fe5000c34693d1343821c7671, type: 2}
   - {fileID: 11400000, guid: af355ff62c972934ea3c3191f013aafc, type: 2}
