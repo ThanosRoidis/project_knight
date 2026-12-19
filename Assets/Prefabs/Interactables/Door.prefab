@@ -52,6 +52,7 @@ MonoBehaviour:
   interactClip: {fileID: 0}
   state: 0
   startsOpen: 0
+  requiredKey: {fileID: 11400000, guid: a814886a305841aebc8d947d411ce76e, type: 2}
   openAngle: -90
   rotationDuration: 0.5
   openDoorText: Open Door

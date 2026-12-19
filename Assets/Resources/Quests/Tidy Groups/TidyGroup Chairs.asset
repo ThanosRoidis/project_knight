@@ -9,11 +9,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bb66aa22d1b44ca79e6ee725324f0bbe, type: 3}
-  m_Name: TidyBedsTask Shift 4
-  m_EditorClassIdentifier: Assembly-CSharp::TidyBedsTask
-  displayName: Make the beds
-  hidden: 1
-  weight: 1
-  eligibleZones: []
-  bedsToTidy: 4
+  m_Script: {fileID: 11500000, guid: 5e5230d4c4314a64bbce3cfa04712b92, type: 3}
+  m_Name: TidyGroup Chairs
+  m_EditorClassIdentifier: Assembly-CSharp::TidyGroup

@@ -6,24 +6,24 @@ public class SceneContext
 {
     public const string RoomKeyword = "Room";
 
+    public ShiftData Shift { get; private set; }
     public List<TorchInteractable> HallTorches { get; } = new List<TorchInteractable>();
     public List<TorchInteractable> RoomTorches { get; } = new List<TorchInteractable>();
     public List<WindowInteractable> Windows { get; } = new List<WindowInteractable>();
     public List<DoorInteractable> Doors { get; } = new List<DoorInteractable>();
-    public List<BedInteractable> Beds { get; } = new List<BedInteractable>();
+    public List<TidyInteractable> TidyInteractables { get; } = new List<TidyInteractable>();
     public List<HealInteractable> HealItems { get; } = new List<HealInteractable>();
     public List<Actor> Enemies { get; } = new List<Actor>();
 
     public static SceneContext Gather(ShiftData shift)
     {
-        SceneContext context = new SceneContext();
+        SceneContext context = new SceneContext { Shift = shift };
         bool canRepair = shift == null || shift.canRepairDoors;
-        bool canOpenLocked = shift == null || shift.canOpenLockedDoors;
 
         DoorInteractable[] allDoors = Object.FindObjectsOfType<DoorInteractable>(true);
         foreach (DoorInteractable door in allDoors) {
-            if (door.IsLocked && canOpenLocked) door.SetNormal();
-            if (shift.repairAllDoors && door.IsBroken) door.SetNormal();
+            if (door.IsLocked && door.HasRequiredKey(shift)) door.SetNormal();
+            if (shift != null && shift.repairAllDoors && door.IsBroken) door.SetNormal();
             door.RefreshState();
             context.Doors.Add(door);
         }
@@ -35,7 +35,7 @@ public class SceneContext
             }
             else {
                 torch.SetState(false, true);
-                if (IsRoomAccessible(torch.transform, allDoors, canRepair, canOpenLocked)) {
+                if (IsRoomAccessible(torch.transform, allDoors, canRepair, shift)) {
                     context.RoomTorches.Add(torch);
                 }
             }
@@ -43,9 +43,9 @@ public class SceneContext
 
         context.Windows.AddRange(Object.FindObjectsOfType<WindowInteractable>(false));
 
-        foreach (BedInteractable bed in Object.FindObjectsOfType<BedInteractable>(false)) {
-            if (bed.isActiveAndEnabled && IsRoomAccessible(bed.transform, allDoors, canRepair, canOpenLocked)) {
-                context.Beds.Add(bed);
+        foreach (TidyInteractable item in Object.FindObjectsOfType<TidyInteractable>(false)) {
+            if (item.isActiveAndEnabled && IsRoomAccessible(item.transform, allDoors, canRepair, shift)) {
+                context.TidyInteractables.Add(item);
             }
         }
 
@@ -60,11 +60,8 @@ public class SceneContext
         return context;
     }
 
-    /// <summary>
-    /// A room is
-    /// without the shift allowing to open/repair it.
-    /// </summary>
-    private static bool IsRoomAccessible(Transform transform, DoorInteractable[] allDoors, bool canRepair, bool canOpenLocked)
+    /// <summary>A room is inaccessible if one of its doors cannot be opened or repaired during the shift.</summary>
+    private static bool IsRoomAccessible(Transform transform, DoorInteractable[] allDoors, bool canRepair, ShiftData shift)
     {
         Transform room = null;
         for (Transform t = transform.parent; t != null; t = t.parent) {
@@ -75,7 +72,7 @@ public class SceneContext
 
         foreach (DoorInteractable door in allDoors) {
             if (!door.transform.IsChildOf(room)) continue;
-            if (door.IsBlocked(canRepair, canOpenLocked)) return false;
+            if (door.IsBlocked(canRepair, shift)) return false;
         }
         return true;
     }

@@ -11,10 +11,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bb66aa22d1b44ca79e6ee725324f0bbe, type: 3}
   m_Name: TidyBedsTask Floor 2
-  m_EditorClassIdentifier: Assembly-CSharp::TidyBedsTask
+  m_EditorClassIdentifier: Assembly-CSharp::TidyTask
   displayName: Make the beds in the private chambers
-  hidden: 1
+  hidden: 0
   weight: 1
   eligibleZones:
   - {fileID: 11400000, guid: 19375dda5a1c2a248a07adc04b4dfb1f, type: 2}
-  bedsToTidy: 3
+  group: {fileID: 11400000, guid: 27b1a6464b5541eaa07eccd6e04b2285, type: 2}
+  objectsToTidy: 2

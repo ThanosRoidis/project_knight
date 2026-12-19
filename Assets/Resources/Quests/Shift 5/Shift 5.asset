@@ -12,21 +12,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 489b7b34b14f054479f192e27182a3a5, type: 3}
   m_Name: Shift 5
   m_EditorClassIdentifier: Assembly-CSharp::ShiftData
-  day: 67
-  diaryEntry: 'Unfortunately, my PTO is over and I am back at work. The castle has
-    fallen into absolute shambles while I was away, as expected. The entire Guard
-    was slaughtered, skeletons now run the place, and Reginald''s head is rolling
-    around the courtyard. What a shame. Anyway, on the bright side it seems I''m
-    the highest-ranking officer now. Congratulations to me! No more meetings, no
-    more reports, no more performance reviews. My first official order as Commander
-    is to find the source of these skeletons in the tomb and put an end to it. '
-  captainComment: Gods above... skeletons! The cadet was right! How can this be?
-    They're coming through the basement! SOMEONE, RAISE THE ALARM! They're...
+  day: 90
+  diaryEntry: I KNEW IT! Skeletons. Actual, walking skeletons in the basement! I
+    reported it immediately, but the Commander laughed and asked whether I'd been
+    drinking the cleaning solution. Now they're roaming the corridors every night
+    for a month now, and somehow it's MY responsibility to deal with them, alone.
+    The others still refuse to believe me. They call me paranoid, a coward, even
+    a lunatic. Fine. Let them laugh. I'll be the one laughing when they get eaten
+    by a pile of bones. I am exhausted, but hopefully today is my last day before
+    I go on vacation for the next 10 days. Let's see how smoothly things run without
+    me.
+  captainComment: 'Reports of unauthorised occupants have been noted. Please refrain
+    from spreading rumours about skeletons that may affect morale. Remove any unauthorised
+    occupants and ensure the castle is presentable. Remember: there is no such thing
+    as an unsolvable problem. Only insufficient commitment.'
   canRepairDoors: 1
-  canOpenLockedDoors: 1
+  keys:
+  - {fileID: 11400000, guid: a814886a305841aebc8d947d411ce76e, type: 2}
+  - {fileID: 11400000, guid: 5e9770a972ee51a48ac724e7ecf95ff7, type: 2}
   repairAllDoors: 1
   flags:
-  - {fileID: 11400000, guid: 8c0f4537b5a79394db3f07f6a60396c8, type: 2}
+  - {fileID: 11400000, guid: dfcfd5ee05410234db9965d42d2a67dc, type: 2}
   tasks:
-  - {fileID: 11400000, guid: f9e736fe4b942f94a8631c65d08844a2, type: 2}
+  - {fileID: 11400000, guid: 405a37010569cc541b25af03aa9ffaa1, type: 2}
+  - {fileID: 11400000, guid: 266bebeb19721c445a126b42ed997ba5, type: 2}
+  - {fileID: 11400000, guid: 4d1377c8a5396b146833cbaee39b7f22, type: 2}
+  - {fileID: 11400000, guid: b292914b7684fbe4cb7001b226d8f370, type: 2}
+  - {fileID: 11400000, guid: d16038f89140454489969ef73fe998dd, type: 2}
   - {fileID: 11400000, guid: fdbd8634edd82434db91bd586854498b, type: 2}

@@ -10,8 +10,8 @@ public class ShiftData : ScriptableObject
     [Header("Door Abilities")]
     [Tooltip("Broken doors can be repaired during this shift.")]
     public bool canRepairDoors;
-    [Tooltip("Locked doors can be opened during this shift.")]
-    public bool canOpenLockedDoors;
+    [Tooltip("Keys available during this shift.")]
+    public List<Key> keys = new List<Key>();
     [Tooltip("All doors will be repaired during this shift.")]
     public bool repairAllDoors;
     [Header("Quest Flags")]

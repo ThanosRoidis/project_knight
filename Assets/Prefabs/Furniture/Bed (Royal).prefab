@@ -46,14 +46,15 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c23d3f34c61224e43b5069d39d5f3f8e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BedInteractable
+  m_EditorClassIdentifier: Assembly-CSharp::TidyInteractable
   interactText: Make the bed
   interactDuration: 0
   resetProgressOnStop: 1
   interactClip: {fileID: 0}
+  group: {fileID: 11400000, guid: 27b1a6464b5541eaa07eccd6e04b2285, type: 2}
   state: 0
-  messySheets: {fileID: 3861216986565776550}
-  tidySheets: {fileID: 6425343218185243323}
+  messyObject: {fileID: 3861216986565776550}
+  tidyObject: {fileID: 6425343218185243323}
 --- !u!1 &3790881771433955440
 GameObject:
   m_ObjectHideFlags: 0

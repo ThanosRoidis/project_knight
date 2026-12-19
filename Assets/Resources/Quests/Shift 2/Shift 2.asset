@@ -12,27 +12,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 489b7b34b14f054479f192e27182a3a5, type: 3}
   m_Name: Shift 2
   m_EditorClassIdentifier: Assembly-CSharp::ShiftData
-  day: 7
-  diaryEntry: it am already a week into my new post and now that the initial enthusiasm
-    has worn off, I am beginning to question what exactly I signed up for. This is
-    not what I imagined the knight life to be. No monsters, no bandits, no glorious
-    battles. We are skipping training every day. Just endless corridors and bloody
-    torches. Make the bed, wash the dishes. I am a knight, not an innkeeper! All
-    those apples lying around and I can't even have a little snack during my shift.
-    Still, I suppose every great man has humble beginnings. I should remain grateful
-    for the opportunity.
-  captainComment: We have received complaints about rats in the castle. Head upstairs
-    and close all the windows in the private chambers to keep them from slipping
-    in. Here's a key to access the rooms. Make sure the beds are made and DO NOT
-    eat the apples. We've had enough trouble with inventory. Please review yesterday's
-    instructions before asking questions.
+  day: 8
+  diaryEntry: First week is over already. I suppose I expected a little more excitement
+    from the Royal Guard, but I mustn't complain. Everyone starts somewhere, and
+    I am still learning the ropes. The Commander mentioned that starting this week
+    I will be taking on more responsibilities. Surely this is just the beginning.
+    I'll keep my head down, do the work, and prove myself.
+  captainComment: Good work on your first week, cadet. Now that you've completed
+    your initial onboarding, let's talk about your next task. You now have the keys
+    to all rooms on the first floor. Go inside, extinguish any lit torches, make
+    sure everything is nice and tidy. Beds made, furniture in its proper place, no
+    mess left behind. And close all doors on your way out. We take great pride in
+    maintaining the castle's standards.
   canRepairDoors: 0
-  canOpenLockedDoors: 1
+  keys:
+  - {fileID: 11400000, guid: a814886a305841aebc8d947d411ce76e, type: 2}
   repairAllDoors: 0
   flags:
-  - {fileID: 11400000, guid: c8051b6925a51fe4288e00fe9eef2763, type: 2}
+  - {fileID: 11400000, guid: 4b50c81b0d4a387428909394ff384bb8, type: 2}
   tasks:
-  - {fileID: 11400000, guid: bc1ad85a352cb044eaedd11d11cbc482, type: 2}
-  - {fileID: 11400000, guid: d16038f89140454489969ef73fe998dd, type: 2}
-  - {fileID: 11400000, guid: dbe9104fd10c8434cba372c043b95671, type: 2}
+  - {fileID: 11400000, guid: c478a89a47c666448af5fada1f9a58ff, type: 2}
+  - {fileID: 11400000, guid: 19e8c50ab64e660488fa013b75b8b1d0, type: 2}
+  - {fileID: 11400000, guid: 8ad7d6f6406679545bf9d185b2ca428a, type: 2}
+  - {fileID: 11400000, guid: b292914b7684fbe4cb7001b226d8f370, type: 2}
   - {fileID: 11400000, guid: fdbd8634edd82434db91bd586854498b, type: 2}

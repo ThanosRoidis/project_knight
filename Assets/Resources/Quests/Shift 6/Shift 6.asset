@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 489b7b34b14f054479f192e27182a3a5, type: 3}
+  m_Name: Shift 6
+  m_EditorClassIdentifier: Assembly-CSharp::ShiftData
+  day: 100
+  diaryEntry: 'Unfortunately, my PTO is over and I am back at work. The castle has
+    fallen into absolute shambles while I was away, as expected. The entire Guard
+    was slaughtered, skeletons now run the place, and Reginald''s head is rolling
+    around the courtyard. What a shame. Anyway, on the bright side it seems I''m
+    the highest-ranking officer now. Congratulations to me! No more meetings, no
+    more reports, no more performance reviews. My first official order as Commander
+    is to find the source of these skeletons in the tombs and put an end to it. '
+  captainComment: Gods above... skeletons! The cadet was right! How can this be?
+    They're coming through the basement! SOMEONE, RAISE THE ALARM! They're...
+  canRepairDoors: 1
+  keys:
+  - {fileID: 11400000, guid: a814886a305841aebc8d947d411ce76e, type: 2}
+  - {fileID: 11400000, guid: 5e9770a972ee51a48ac724e7ecf95ff7, type: 2}
+  repairAllDoors: 1
+  flags:
+  - {fileID: 11400000, guid: 8c0f4537b5a79394db3f07f6a60396c8, type: 2}
+  tasks:
+  - {fileID: 11400000, guid: f9e736fe4b942f94a8631c65d08844a2, type: 2}
+  - {fileID: 11400000, guid: fdbd8634edd82434db91bd586854498b, type: 2}

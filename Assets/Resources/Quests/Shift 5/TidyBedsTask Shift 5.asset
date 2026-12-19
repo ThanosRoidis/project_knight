@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb66aa22d1b44ca79e6ee725324f0bbe, type: 3}
+  m_Name: TidyBedsTask Shift 5
+  m_EditorClassIdentifier: Assembly-CSharp::TidyTask
+  displayName: Make the beds
+  hidden: 0
+  weight: 1
+  eligibleZones: []
+  group: {fileID: 11400000, guid: 27b1a6464b5541eaa07eccd6e04b2285, type: 2}
+  objectsToTidy: 4

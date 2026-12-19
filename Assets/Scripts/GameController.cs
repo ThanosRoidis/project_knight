@@ -40,8 +40,6 @@ namespace Game
 
         /// <summary>Whether broken doors can be repaired in the current shift (always true without a shift flow).</summary>
         public bool CanRepairDoors => shift == null || shift.canRepairDoors;
-        /// <summary>Whether locked doors can be opened in the current shift (always true without a shift flow).</summary>
-        public bool CanOpenLockedDoors => shift == null || shift.canOpenLockedDoors;
 
         /// <summary>When a shift flow is active, the intro fade is triggered by the flow (after the diary), not by SceneController.</summary>
         public override bool HandlesFadeIntro => CurrentShift != null && DiaryUI.Instance != null && GameUIController.Instance != null && GameUIController.Instance.TaskListWindow != null;

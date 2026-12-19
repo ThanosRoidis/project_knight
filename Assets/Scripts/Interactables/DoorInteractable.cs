@@ -14,6 +14,8 @@ public class DoorInteractable : Interactable
     [Header("Door State")]
     [SerializeField] private DoorState state = DoorState.Normal;
     [SerializeField] private bool startsOpen;
+    [Tooltip("Key required when this door is locked.")]
+    [SerializeField] private Key requiredKey;
 
     [Header("Door Rotation")]
     [SerializeField] private float openAngle = 90f;
@@ -40,15 +42,22 @@ public class DoorInteractable : Interactable
 
     public bool IsLocked => state == DoorState.Locked;
     public bool IsBroken => state == DoorState.Broken;
+    public bool IsClosed => !isOpen && !isRotating;
     public event System.Action<DoorInteractable> StateChanged;
 
     private static bool CanRepair => GameController.Instance == null || GameController.Instance.CanRepairDoors;
-    private static bool CanOpenLocked => GameController.Instance == null || GameController.Instance.CanOpenLockedDoors;
+    private bool CanOpenLocked => HasRequiredKey(GameController.Instance != null ? GameController.Instance.CurrentShift : null);
+
+    /// <summary>Without a shift, configured locked doors remain accessible.</summary>
+    public bool HasRequiredKey(ShiftData shift)
+    {
+        return requiredKey != null && (shift == null || (shift.keys != null && shift.keys.Contains(requiredKey)));
+    }
 
     /// <summary>True if the door state blocks passage under the given shift abilities.</summary>
-    public bool IsBlocked(bool canRepair, bool canOpenLocked)
+    public bool IsBlocked(bool canRepair, ShiftData shift)
     {
-        return (IsLocked && !canOpenLocked) || (IsBroken && !canRepair);
+        return (IsLocked && !HasRequiredKey(shift)) || (IsBroken && !canRepair);
     }
 
     public void RefreshState()
@@ -73,6 +82,10 @@ public class DoorInteractable : Interactable
 
         closedRotation = transform.localRotation;
         isOpen = startsOpen;
+
+        if (IsLocked && requiredKey == null) {
+            Debug.LogWarning("DoorInteractable: locked door has no required key assigned.", this);
+        }
 
         if (isOpen) {
             transform.localRotation = GetOpenRotation();
@@ -187,7 +200,8 @@ public class DoorInteractable : Interactable
                 interactText = isOpen ? closeDoorText : openDoorText;
                 break;
             case DoorState.Locked:
-                interactText = CanOpenLocked ? (isOpen ? closeDoorText : openDoorText) : lockedDoorText;
+                interactText = CanOpenLocked ? (isOpen ? closeDoorText : openDoorText) :
+                    requiredKey != null ? $"{lockedDoorText} (Requires {requiredKey.name})" : lockedDoorText;
                 break;
             case DoorState.Broken:
                 interactText = CanRepair ? repairDoorText : brokenDoorText;

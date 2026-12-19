@@ -14,25 +14,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShiftData
   day: 1
   diaryEntry: "Today marks the beginning of my glorious career as a knight of the
-    Royal Guard! \n\nAfter years of rigorous training, graduating at the top of my
-    class at the academy, I was finally selected. Mother would be so proud! The Commander
-    seems like a fine fellow, and the castle is magnificent. I shall serve with honour,
-    courage, and unwavering dedication. I can already picture the songs they'll sing
-    about my heroic deeds as I quickly rise through the ranks. \n\nThis is going
-    to be the greatest adventure of my life!"
-  captainComment: 'Well well, what do we have here, a new cadet? I see you came highly
-    recommended. Don''t get too excited, things are pretty chill here. Go easy on
-    your first night shift. Patrol the castle, light torches in open areas, extinguish
-    those inside rooms. No need to burn through the budget. Just follow the standard
-    procedures, they exist for a reason. And try not to make a mess. Report back
-    to me here once finished. '
+    Royal Guard! \n\nAfter years of rigorous training and graduating top of my class
+    at the academy, I was finally selected. Mother would be so proud! The Commander
+    seems like a fine fellow, and the castle is magnificent. Apparently, this is
+    the King's summer residence, so everyone is away for the season. A quiet first
+    assignment, perhaps but I shall serve with honour, courage, and unwavering dedication.
+    I can already picture the songs they'll sing about my heroic deeds as I quickly
+    rise through the ranks. \n\nThis is going to be the greatest adventure of my
+    life!"
+  captainComment: Well well, what do we have here, a new cadet? I see you came highly
+    recommended. Don't get too excited, things are pretty chill here. We'll get you
+    through our standard onboarding, so pretty simple stuff for your first shift.
+    Patrol the castle and light any torches you might find. And please, don't eat
+    any of the apples lying around. We follow the standard procedures here, and procedures
+    exist for a reason. Report back here once you're done.
   canRepairDoors: 0
-  canOpenLockedDoors: 0
+  keys: []
   repairAllDoors: 0
   flags:
   - {fileID: 11400000, guid: 109bebfce9b539541affe677ff5445e6, type: 2}
   tasks:
   - {fileID: 11400000, guid: 28bbae1fe4bb6984698e3adc392b8d72, type: 2}
-  - {fileID: 11400000, guid: c478a89a47c666448af5fada1f9a58ff, type: 2}
-  - {fileID: 11400000, guid: 19e8c50ab64e660488fa013b75b8b1d0, type: 2}
   - {fileID: 11400000, guid: fdbd8634edd82434db91bd586854498b, type: 2}

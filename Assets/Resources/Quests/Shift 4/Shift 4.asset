@@ -12,25 +12,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 489b7b34b14f054479f192e27182a3a5, type: 3}
   m_Name: Shift 4
   m_EditorClassIdentifier: Assembly-CSharp::ShiftData
-  day: 35
-  diaryEntry: "I KNEW IT! Skeletons. Actual, walking skeletons in the basement! \nI
-    reported it immediately, but the Commander laughed and asked whether I'd been
-    drinking the cleaning solution. Now they're roaming the corridors every night,
-    and somehow it's MY responsibility alone to deal with them. The others still
-    refuse to believe me. They call me paranoid, a coward, even a lunatic. Fine.
-    Let them laugh. I'll be the one laughing when they get eaten by a pile of bones.
-    I just need to hold on until I go on my first leave. T-minus 22 days."
-  captainComment: 'Reports of unauthorised occupants have been noted. Please refrain
-    from spreading rumours about skeletons that may affect morale. Remove any unauthorised
-    occupants and ensure the castle is presentable. Remember: there is no such thing
-    as an unsolvable problem. Only insufficient commitment.'
+  day: 60
+  diaryEntry: Another month of service. I have mastered the ancient skill of lighting
+    torches, closing windows, making beds, killing rats and pretending to look busy
+    whenever the Commander walks by. Sir Reginald, meanwhile, has been promoted to
+    Senior Guard. The man can barely distinguish a sword from a broom, but apparently
+    his uncle is old pals with the commander. I used to dream of glory, now I dream
+    of holidays and going home early. Perhaps I should have studied accounting, at
+    least it would have paid better...
+  captainComment: There's been some noise coming from the basement. Probably rats
+    again. Investigate and report back. The doors are broken downstairs, here, take
+    the tools and fix them on your way. Please ensure all tasks are completed before
+    the end of your shift. Your performance has been... noted.
   canRepairDoors: 1
-  canOpenLockedDoors: 1
-  repairAllDoors: 1
+  keys:
+  - {fileID: 11400000, guid: a814886a305841aebc8d947d411ce76e, type: 2}
+  - {fileID: 11400000, guid: 5e9770a972ee51a48ac724e7ecf95ff7, type: 2}
+  repairAllDoors: 0
   flags:
-  - {fileID: 11400000, guid: dfcfd5ee05410234db9965d42d2a67dc, type: 2}
+  - {fileID: 11400000, guid: 758044f7b5141f542bbc89ee7b823c51, type: 2}
   tasks:
-  - {fileID: 11400000, guid: 405a37010569cc541b25af03aa9ffaa1, type: 2}
-  - {fileID: 11400000, guid: 266bebeb19721c445a126b42ed997ba5, type: 2}
-  - {fileID: 11400000, guid: 96ae9f9db84f31d4ba51da3b098722ca, type: 2}
+  - {fileID: 11400000, guid: fcc0cdef157b64b418bee8adc1d77c8f, type: 2}
+  - {fileID: 11400000, guid: bf027fcb85db6194396d82b5cf9073fd, type: 2}
+  - {fileID: 11400000, guid: b292914b7684fbe4cb7001b226d8f370, type: 2}
   - {fileID: 11400000, guid: fdbd8634edd82434db91bd586854498b, type: 2}
