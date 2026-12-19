@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2cfe58ae252871438a2970544db1af8, type: 3}
   m_Name: Pixel MusicSet
   m_EditorClassIdentifier: Assembly-CSharp::MusicSet
-  stageMusic: {fileID: 8300000, guid: 809f001d657cd794ab7e5f0f872e0e6a, type: 3}
+  stageMusic: {fileID: 8300000, guid: 65da78bc40867df4abd2398eba7c3bdb, type: 3}
   combatIntro: {fileID: 0}
   combatLoop: {fileID: 0}
   combatEnding: {fileID: 0}
