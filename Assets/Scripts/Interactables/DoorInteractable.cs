@@ -27,6 +27,7 @@ public class DoorInteractable : Interactable
     [SerializeField] private string lockedDoorText = "Locked Door";
     [SerializeField] private string repairDoorText = "Repair Door";
     [SerializeField] private string brokenDoorText = "Broken Door";
+    [SerializeField] private Color lockedOrBrokenTextColor = Color.gray;
 
     [Header("Door Audio (interactClip is used for repair)")]
     [SerializeField] private AudioClip openClip;
@@ -43,6 +44,7 @@ public class DoorInteractable : Interactable
     public bool IsLocked => state == DoorState.Locked;
     public bool IsBroken => state == DoorState.Broken;
     public bool IsClosed => !isOpen && !isRotating;
+    public override Color InteractTextColor => IsLocked || IsBroken ? lockedOrBrokenTextColor : base.InteractTextColor;
     public event System.Action<DoorInteractable> StateChanged;
 
     private static bool CanRepair => GameController.Instance == null || GameController.Instance.CanRepairDoors;

@@ -176,6 +176,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37bda61eecbee934d95932da08e107c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TorchInteractable
+  aimName: Torch
   interactText: Light Torch
   interactDuration: 0
   resetProgressOnStop: 1

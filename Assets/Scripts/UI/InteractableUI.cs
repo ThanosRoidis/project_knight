@@ -5,6 +5,7 @@ using UnityEngine.UI;
 public class InteractableUI : Shared.Singleton<InteractableUI>
 {
     [SerializeField] private TMP_Text interactTextLabel;
+    [SerializeField] private TMP_Text nameTextLabel;
     [SerializeField] private GameObject promptGO;
     [SerializeField] private Image interactionProgressFill;
     [SerializeField] private Image holdIcon;
@@ -40,9 +41,12 @@ public class InteractableUI : Shared.Singleton<InteractableUI>
 
         
         holdIcon.gameObject.SetActive(hasInteractDuration);
+        interactTextLabel.gameObject.SetActive(true);
         interactTextLabel.text = interactable.InteractText;
+        interactTextLabel.color = interactable.InteractTextColor;
+        nameTextLabel.text = interactable.AimName;
         interactionProgressFill.gameObject.SetActive(hasInteractDuration);
-        
+
         SetVisible(true);
         SetProgress(interactable, interactable.ProgressNormalized);
     }
@@ -55,8 +59,8 @@ public class InteractableUI : Shared.Singleton<InteractableUI>
         currentInteractable = null;
         currentNamed = named;
 
-        promptGO.SetActive(false);
-        interactTextLabel.text = named.AimName;
+        interactTextLabel.gameObject.SetActive(false);
+        nameTextLabel.text = named.AimName;
 
         SetVisible(true);
     }

@@ -147,7 +147,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 775922a9e3fd5d142be5a5b0684095fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealInteractable
-  interactText: Heal
+  aimName: Apple
+  interactText: Eat
   interactDuration: 0
   resetProgressOnStop: 1
   interactClip: {fileID: 8300000, guid: e163c7c9de8d5eb4ebb483f089205714, type: 3}

@@ -157,7 +157,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ed7e798e10f4b77a199d38cb11605c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoveInteractable
-  interactText: Here lies The Cadet
+  aimName: Here lies The Cadet
+  interactText: Interact
   interactDuration: 0
   resetProgressOnStop: 1
   interactClip: {fileID: 8300000, guid: 3de3338ef3f42d54faadc0ad583b6ecf, type: 3}

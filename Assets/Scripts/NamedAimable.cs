@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class NamedAimable : MonoBehaviour, IAimable
 {
-    [SerializeField] private string aimName;
+    [SerializeField, InspectorName("Name")] private string aimName;
 
     public string AimName => aimName;
 

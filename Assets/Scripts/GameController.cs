@@ -156,8 +156,10 @@ namespace Game
                 Debug.LogError("GameController: no task list window is assigned.", this);
                 return;
             }
-            if (GameUIController.Instance.OpenedWindow == taskList) taskList.Close();
-            else if (flowState == FlowState.Playing && GameUIController.Instance.OpenedWindow == null) taskList.Open();
+            if (GameUIController.Instance.OpenedWindow == taskList) 
+                taskList.Close();
+            else if (flowState == FlowState.Playing && GameUIController.Instance.OpenedWindow == null) 
+                taskList.Open();
         }
 
         public override void StartGameplay()

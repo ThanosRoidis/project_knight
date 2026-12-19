@@ -79,6 +79,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce78966ea65160e48b0b1ea0fb9dd251, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WindowInteractable
+  aimName: Window
   interactText: Interact
   interactDuration: 0
   resetProgressOnStop: 1
@@ -89,8 +90,8 @@ MonoBehaviour:
   leftOpenAngle: 90
   rightOpenAngle: -90
   rotationDuration: 0.5
-  openWindowText: Open Window
-  closeWindowText: Close Window
+  openWindowText: Open
+  closeWindowText: Close
   openClip: {fileID: 8300000, guid: c71cb8f1cb055c34885a7c6b587c2240, type: 3}
   closeClip: {fileID: 8300000, guid: c71cb8f1cb055c34885a7c6b587c2240, type: 3}
 --- !u!65 &5754290172211087493

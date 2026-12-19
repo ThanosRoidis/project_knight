@@ -170,7 +170,7 @@ namespace Shared
         public void ContinueAllSFX()
         {
             foreach (AudioSource source in sources) {
-                source.Play();
+                source.UnPause();
             }
         }
 

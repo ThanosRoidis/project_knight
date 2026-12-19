@@ -46,7 +46,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8226467b84b0d04798911700016e55d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoorInteractable
+  aimName: Door
   interactText: 
+  interactTextColor: {r: 1, g: 1, b: 1, a: 1}
   interactDuration: 0
   resetProgressOnStop: 1
   interactClip: {fileID: 0}
@@ -59,7 +61,8 @@ MonoBehaviour:
   closeDoorText: Close Door
   lockedDoorText: Locked Door
   repairDoorText: Repair Door
-  brokenDoorText: Broken Door
+  brokenDoorText: Broken Door (Requires Tools)
+  lockedOrBrokenTextColor: {r: 0.60784316, g: 0.6784314, b: 0.7176471, a: 1}
   openClip: {fileID: 8300000, guid: c71cb8f1cb055c34885a7c6b587c2240, type: 3}
   closeClip: {fileID: 8300000, guid: c71cb8f1cb055c34885a7c6b587c2240, type: 3}
   repairDuration: 2

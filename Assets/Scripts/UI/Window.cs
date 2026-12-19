@@ -17,6 +17,7 @@ namespace Shared
         [SerializeField] protected bool closeOnBack = true;
         [Tooltip("Time after the window is opened until options become interactable")]
         [SerializeField] protected float interactableDelay = 0.3f;
+        [SerializeField] private AudioClip openClip;
         [SerializeField] private AudioClip closeClip;
         // Is one of the main windows in the main menu
         [SerializeField] private bool isMainWindow;
@@ -83,6 +84,7 @@ namespace Shared
                 OnOpen();
                 _opened = true;
                 UIController.Instance.OpenedWindow = this;
+                AudioController.Instance.PlaySFX(openClip);
             }
             StartCoroutine(GenericUtils.ExecuteDelayed(() => InitializeSelectable(playSound: false), 
                 interactableDelay, realtime: true));
@@ -131,9 +133,9 @@ namespace Shared
                 OnClose();
                 _opened = false;
                 UIController.Instance.OpenedWindow = null;
+                AudioController.Instance.PlaySFX(closeClip);
             }
 
-            AudioController.Instance.PlaySFX(closeClip);
             if (_parentWindow != null && openParentWindow) {
                 _parentWindow.Open(reopen: true);
             }

@@ -3,7 +3,9 @@ using UnityEngine;
 public abstract class Interactable : MonoBehaviour, IAimable
 {
     [Header("Interaction")]
+    [SerializeField, InspectorName("Name")] private string aimName;
     [SerializeField] protected string interactText = "Interact";
+    [SerializeField] private Color interactTextColor = Color.white;
     [SerializeField] protected float interactDuration;
     [SerializeField] protected bool resetProgressOnStop = true;
 
@@ -14,7 +16,9 @@ public abstract class Interactable : MonoBehaviour, IAimable
     private bool isInteracting;
     private float interactionElapsed;
 
+    public string AimName => aimName;
     public string InteractText => interactText;
+    public virtual Color InteractTextColor => interactTextColor;
     public bool HasInteractDuration => interactDuration > 0f;
     public bool IsTargeted => isTargeted;
     public bool IsInteracting => isInteracting;

@@ -46,7 +46,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d3f34c61224e43b5069d39d5f3f8e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TidyInteractable
-  interactText: Align the chair
+  aimName: Chair
+  interactText: Align
   interactDuration: 0
   resetProgressOnStop: 1
   interactClip: {fileID: 0}
