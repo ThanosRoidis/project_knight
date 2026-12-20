@@ -19,7 +19,7 @@ MonoBehaviour:
   pitchRange: {x: 0.9, y: 1.1}
   volume: 1
   hitParticlePrefab: {fileID: 2455798567355110976, guid: c5fd3833e5258404998662d30426a4b1, type: 3}
-  deathParticlePrefab: {fileID: 2455798567355110976, guid: 732842b3647463a4dba42d5a071e49d8, type: 3}
+  deathParticlePrefab: {fileID: 2455798567355110976, guid: b67b6daca20fc134891fc6b612e43d46, type: 3}
   particleLifetime: 3
   hitstopDuration: 0.05
   deathHitstopDuration: 0.1

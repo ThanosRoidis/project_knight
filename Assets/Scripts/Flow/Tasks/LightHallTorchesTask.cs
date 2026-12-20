@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "LightHallTorchesTask", menuName = "Scriptable Objects/Tasks/Light Hall Torches")]
@@ -15,7 +16,10 @@ public class LightHallTorchesTask : TorchTaskData
 
         List<TorchInteractable> toLight = Take(pool, torchesToLight, name);
 
-        foreach (TorchInteractable t in toLight) t.SetState(false, true);
+        foreach (TorchInteractable t in toLight) {
+            t.SetState(false, true);
+            //Debug.Log(t.transform.parent.parent.name + " - " + t.transform.parent.name);
+        }
 
         return TrackTorches(this, toLight, new List<TorchInteractable>());
     }

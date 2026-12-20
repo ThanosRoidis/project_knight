@@ -49,13 +49,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TidyInteractable
   aimName: Bed
   interactText: Make the bed
+  interactTextColor: {r: 1, g: 1, b: 1, a: 1}
   interactDuration: 0
   resetProgressOnStop: 1
-  interactClip: {fileID: 0}
+  interactClip: {fileID: 8300000, guid: 4773cb4bf1cd041448ca453b3d4614b5, type: 3}
   group: {fileID: 11400000, guid: 27b1a6464b5541eaa07eccd6e04b2285, type: 2}
   state: 0
   messyObject: {fileID: 3047072528810708720}
   tidyObject: {fileID: 4802904975696416041}
+  onMessy:
+    m_PersistentCalls:
+      m_Calls: []
+  onTidy:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &3047072528810708720
 GameObject:
   m_ObjectHideFlags: 0

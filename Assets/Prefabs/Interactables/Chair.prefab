@@ -48,9 +48,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TidyInteractable
   aimName: Chair
   interactText: Align
+  interactTextColor: {r: 1, g: 1, b: 1, a: 1}
   interactDuration: 0
   resetProgressOnStop: 1
-  interactClip: {fileID: 0}
+  interactClip: {fileID: 8300000, guid: 4773cb4bf1cd041448ca453b3d4614b5, type: 3}
   group: {fileID: 11400000, guid: 82deba3ffa330e3408d2cf5a457212b2, type: 2}
   state: 0
   messyObject: {fileID: 2413203997693618372}
@@ -87,7 +88,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ce99d430121dcc6498075a67e6252e02, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 0.125
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ce99d430121dcc6498075a67e6252e02, type: 3}
       propertyPath: m_LocalRotation.w

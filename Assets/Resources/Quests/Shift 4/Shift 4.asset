@@ -21,9 +21,9 @@ MonoBehaviour:
     of holidays and going home early. Perhaps I should have studied accounting, at
     least it would have paid better...
   captainComment: There's been some noise coming from the basement. Probably rats
-    again. Investigate and report back. The doors are broken downstairs, here, take
-    the tools and fix them on your way. Please ensure all tasks are completed before
-    the end of your shift. Your performance has been... noted.
+    again. Investigate and report back. The doors are broken downstairs, so here,
+    take the tools and fix them on your way. Please ensure all tasks are completed
+    before the end of your shift. Your performance has been... noted.
   canRepairDoors: 1
   keys:
   - {fileID: 11400000, guid: a814886a305841aebc8d947d411ce76e, type: 2}

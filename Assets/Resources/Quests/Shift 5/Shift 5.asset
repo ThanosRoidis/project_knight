@@ -13,19 +13,20 @@ MonoBehaviour:
   m_Name: Shift 5
   m_EditorClassIdentifier: Assembly-CSharp::ShiftData
   day: 90
-  diaryEntry: I KNEW IT! Skeletons. Actual, walking skeletons in the basement! I
+  diaryEntry: "I KNEW IT! Skeletons. Actual, walking skeletons in the basement! I
     reported it immediately, but the Commander laughed and asked whether I'd been
     drinking the cleaning solution. Now they're roaming the corridors every night
     for a month now, and somehow it's MY responsibility to deal with them, alone.
     The others still refuse to believe me. They call me paranoid, a coward, even
-    a lunatic. Fine. Let them laugh. I'll be the one laughing when they get eaten
-    by a pile of bones. I am exhausted, but hopefully today is my last day before
-    I go on vacation for the next 10 days. Let's see how smoothly things run without
-    me.
+    a lunatic. Idiots. Let them laugh. We'lll see who is laughting when they get
+    you in your sleep. \n\nI am exhausted after all those sleepless nights, but hopefully
+    today is my last day before I go on vacation. Let's see how smoothly things run
+    without me, just for a week."
   captainComment: 'Reports of unauthorised occupants have been noted. Please refrain
     from spreading rumours about skeletons that may affect morale. Remove any unauthorised
-    occupants and ensure the castle is presentable. Remember: there is no such thing
-    as an unsolvable problem. Only insufficient commitment.'
+    occupants and ensure the castle is presentable. I would help you, but my lumbago
+    is killing me and those stairs agitate my sciatica. Remember: there is no such
+    thing as an unsolvable problem. Only insufficient commitment.'
   canRepairDoors: 1
   keys:
   - {fileID: 11400000, guid: a814886a305841aebc8d947d411ce76e, type: 2}

@@ -19,11 +19,12 @@ MonoBehaviour:
     I will be taking on more responsibilities. Surely this is just the beginning.
     I'll keep my head down, do the work, and prove myself.
   captainComment: Good work on your first week, cadet. Now that you've completed
-    your initial onboarding, let's talk about your next task. You now have the keys
-    to all rooms on the first floor. Go inside, extinguish any lit torches, make
-    sure everything is nice and tidy. Beds made, furniture in its proper place, no
-    mess left behind. And close all doors on your way out. We take great pride in
-    maintaining the castle's standards.
+    your initial onboarding, let's talk about your next task. Here are the keys all
+    rooms on the ground floor. Go in all of them one by one, extinguish any lit torches,
+    and make sure everything is nice and tidy. Beds made, furniture in its proper
+    place, no mess left behind. And close all doors on your way out.  We follow the
+    standard procedures here, and procedures exist for a reason. We take great pride
+    in maintaining the castle's standards.
   canRepairDoors: 0
   keys:
   - {fileID: 11400000, guid: a814886a305841aebc8d947d411ce76e, type: 2}
