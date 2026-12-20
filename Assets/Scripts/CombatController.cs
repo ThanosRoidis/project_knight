@@ -1,6 +1,6 @@
+using Shared;
 using UnityEngine;
 
-[RequireComponent(typeof(AudioSource))]
 [RequireComponent(typeof(Actor))]
 public class CombatController : MonoBehaviour
 {
@@ -41,7 +41,6 @@ public class CombatController : MonoBehaviour
     private const string DEFEND = "DEFEND";
 
     private Actor actor;
-    private AudioSource audioSource;
     private CharacterController characterController;
 
     private bool attacking = false;
@@ -55,7 +54,6 @@ public class CombatController : MonoBehaviour
     void Awake()
     {
         actor = GetComponent<Actor>();
-        audioSource = GetComponent<AudioSource>();
         characterController = GetComponent<CharacterController>();
 
         if (attackOrigin == null) {
@@ -160,8 +158,12 @@ public class CombatController : MonoBehaviour
         Invoke(nameof(AttackRaycast), attackDamageDelay);
 
         if (swordSwing != null) {
-            audioSource.pitch = Random.Range(0.9f, 1.1f);
-            audioSource.PlayOneShot(swordSwing);
+            AudioController controller = AudioController.Instance;
+            if (controller != null) {
+                controller.PlaySFXFollowing(swordSwing, transform, pitch: Random.Range(0.9f, 1.1f));
+            } else {
+                Debug.LogWarning($"CombatController on {name}: no AudioController found. Sound cannot play.", this);
+            }
         }
 
         if (attackCount == 0) {

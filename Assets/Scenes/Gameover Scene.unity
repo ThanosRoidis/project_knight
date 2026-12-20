@@ -185,12 +185,13 @@ MonoBehaviour:
   skipLoadDataInEditor: 1
   dayString: Monday, 7:00 AM
   diaryEntry: "The alarm is ringing. I hit snooze. \n7:05... 7:10... 7:45... I open
-    my eyes and stare at the ceiling, feeling empty inside. \nIt was all a dream.
-    The castle, the swords, the skeletons. Even in my sleep, I couldn't escape the
-    same mundane routine. Pointless chores, incompetent management. Now I have to
-    get out of bed, get dressed, and spend another day staring at a screen pretending
-    my work matters. I shoud do something to change it. Maybe tomorrow.\n\nFive more
-    minutes at bed. Just five more..."
+    my eyes and stare at the ceiling. Dammit. Monday morning again. \n\nIt was all
+    a dream. The castle, the swords, the skeletons. Even in my sleep, Funny how even
+    in my sleep I couldn't escape the usual routine. Endless chores and misaligned
+    priorities. Now I have to get out of bed, get dressed, and spend another day
+    staring at a screen pretending my work matters. I really should think about finding
+    something else. Maybe tomorrow. Or next week.\n\nFive more minutes at bed. Just
+    five more..."
 --- !u!1 &330183522
 GameObject:
   m_ObjectHideFlags: 0
@@ -243,6 +244,7 @@ MonoBehaviour:
   root: {fileID: 342606483}
   dayText: {fileID: 692605734}
   entryFader: {fileID: 1875675843}
+  diaryMusic: {fileID: 8300000, guid: 2d7cbc37bc6a0a841b88ce12b0ec3110, type: 3}
 --- !u!1 &342606483
 GameObject:
   m_ObjectHideFlags: 0
@@ -964,6 +966,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1598269056}
   - component: {fileID: 1598269055}
+  - component: {fileID: 1598269057}
   m_Layer: 0
   m_Name: AUDIO_CONTROLLER
   m_TagString: Untagged
@@ -1012,6 +1015,14 @@ Transform:
   - {fileID: 1887467321}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!81 &1598269057
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1598269054}
+  m_Enabled: 1
 --- !u!1 &1816803972
 GameObject:
   m_ObjectHideFlags: 0
@@ -1330,7 +1341,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: ads
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1470,7 +1481,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 0.02
+  m_Volume: 0.1
   m_Pitch: 1
   Loop: 0
   Mute: 0

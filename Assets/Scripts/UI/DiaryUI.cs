@@ -7,6 +7,10 @@ public class DiaryUI : Shared.Singleton<DiaryUI>
     [SerializeField] private GameObject root;
     [SerializeField] private TMP_Text dayText;
     [SerializeField] private LineByLineFader entryFader;
+    [SerializeField, Tooltip("Music played while the diary is open, routed through the music mixer.")]
+    private AudioClip diaryMusic;
+
+    private bool isOpen;
 
     protected override void Awake()
     {
@@ -22,6 +26,16 @@ public class DiaryUI : Shared.Singleton<DiaryUI>
 
     public void Show(string dayStr, string diaryEntry)
     {
+        if (!isOpen) {
+            isOpen = true;
+            if (diaryMusic == null) {
+                Debug.LogWarning("DiaryUI: assign a diary music clip.", this);
+            } else if (Shared.AudioController.Instance == null) {
+                Debug.LogWarning("DiaryUI: no AudioController is available for diary music.", this);
+            } else {
+                Shared.AudioController.Instance.PlayMusicClip(diaryMusic);
+            }
+        }
         if (root != null) root.SetActive(true);
         if (dayText != null) dayText.text = dayStr;
         if (entryFader != null) {
@@ -46,6 +60,20 @@ public class DiaryUI : Shared.Singleton<DiaryUI>
 
     public void Hide()
     {
+        StopDiaryMusic();
         if (root != null) root.SetActive(false);
+    }
+
+    private void OnDisable()
+    {
+        StopDiaryMusic();
+    }
+
+    private void StopDiaryMusic()
+    {
+        if (isOpen && Shared.AudioController.Instance != null) {
+            Shared.AudioController.Instance.StopMusicClip(diaryMusic);
+        }
+        isOpen = false;
     }
 }

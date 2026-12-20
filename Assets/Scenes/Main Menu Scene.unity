@@ -5093,6 +5093,7 @@ MonoBehaviour:
   windowTitle: 
   closeOnBack: 1
   interactableDelay: 0.3
+  openClip: {fileID: 0}
   closeClip: {fileID: 0}
   isMainWindow: 0
   _parentWindow: {fileID: 0}
@@ -8533,7 +8534,7 @@ MonoBehaviour:
   musicMixerGroup: {fileID: 2062037794348027195, guid: 0d8633c1b4534db4589410c87bf8ea8f, type: 2}
   sfxMixerGroup: {fileID: -8119364136761217274, guid: 0d8633c1b4534db4589410c87bf8ea8f, type: 2}
   nurof_SFX_Sources: 10
-  musicSet: {fileID: 0}
+  musicSet: {fileID: 11400000, guid: 6bc152f1145ba78438e2846e96814556, type: 2}
   gameOverClip: {fileID: 0}
   scoreClip: {fileID: 0}
   scoreDecreaseClip: {fileID: 0}
@@ -16611,7 +16612,7 @@ GameObject:
   - component: {fileID: 535628312}
   - component: {fileID: 535628313}
   m_Layer: 0
-  m_Name: MAIN_MENU_CONTROLLER
+  m_Name: GAME_CONTROLLER
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -27460,7 +27461,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.1
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -55801,8 +55802,8 @@ SceneRoots:
   m_Roots:
   - {fileID: 619394802}
   - {fileID: 4552069255992071958}
-  - {fileID: 234068175}
   - {fileID: 7225017036529106049}
   - {fileID: 1052994464}
   - {fileID: 535628309}
+  - {fileID: 234068175}
   - {fileID: 1805658803}

@@ -10,12 +10,14 @@ public enum VolumeType
 
 namespace Shared
 {
+    /// <summary>Central playback and mixer routing for music and 2D or spatial sound effects.</summary>
     public class AudioController : Singleton<AudioController>
     {
         [SerializeField] private AudioMixerGroup musicMixerGroup;
         [SerializeField] private AudioMixerGroup sfxMixerGroup;
 
-        [SerializeField] private int nurof_SFX_Sources = 10;
+        [SerializeField, Min(0), Tooltip("Initial SFX pool size; additional sources are created when needed.")]
+        private int nurof_SFX_Sources = 10;
         [SerializeField] private MusicSet musicSet;
         [SerializeField] private AudioClip gameOverClip;
         [SerializeField] private AudioClip scoreClip;
@@ -36,7 +38,15 @@ namespace Shared
             Ending
         }
 
+        public sealed class SFXHandle
+        {
+            internal AudioSource Source;
+        }
+
         private List<AudioSource> sources;
+        private readonly HashSet<AudioSource> pausedSources = new HashSet<AudioSource>();
+        private readonly Dictionary<AudioSource, SFXHandle> loopHandles = new Dictionary<AudioSource, SFXHandle>();
+        private readonly Dictionary<AudioSource, Transform> followingSources = new Dictionary<AudioSource, Transform>();
         private AudioSource musicSource;
         private MusicState musicState = MusicState.Stage;
         private float baseMusicVolume = 1f;
@@ -59,21 +69,28 @@ namespace Shared
             }
 
             musicSource = transform.Find("MusicSource").GetComponent<AudioSource>();
+            musicSource.outputAudioMixerGroup = musicMixerGroup;
             musicSource.playOnAwake = false;
             musicSource.loop = true;
             musicSource.clip = musicSet != null ? musicSet.stageMusic : null;
             baseMusicVolume = musicSource.volume;
         }
 
+        /// <summary>Creates a configured source; use the playback methods for managed pause, stop and pooling.</summary>
         public AudioSource CreateAudioSourceSFX()
         {
             GameObject sourceGO = new GameObject();
             AudioSource source = sourceGO.AddComponent<AudioSource>();
+            InitializeAudioSourceSFX(source);
+            return source;
+        }
+
+        public void InitializeAudioSourceSFX(AudioSource source)
+        {
             source.volume = SFXVolume;
             source.playOnAwake = false;
             source.outputAudioMixerGroup = sfxMixerGroup;
             source.spatialBlend = 0f;
-            return source;
         }
 
         protected void Start()
@@ -85,93 +102,178 @@ namespace Shared
             }
         }
 
-        public void ConfigureSFXSource(AudioSource source)
-        {
-            source.playOnAwake = false;
-            source.spatialBlend = 0f;
-            source.volume = SFXVolume;
-            source.outputAudioMixerGroup = sfxMixerGroup;
-        }
-
-        public void PlaySFX(AudioClip clip, bool exclusive = true)
+        /// <summary>Use for one-shot sounds without a world position, such as UI feedback.</summary>
+        /// <param name="clip">Sound to play; a null clip is ignored.</param>
+        /// <param name="exclusive">If true, suppress playback while the same clip is playing or paused.</param>
+        public void PlaySFX2D(AudioClip clip, bool exclusive = true)
         {
             if (clip == null) return;
-            bool isPlaying = false;
-            AudioSource availableSource = sources[0];
-            foreach (AudioSource source in sources) {
-                if (exclusive) {
-                    if (source.isPlaying && clip.Equals(source.clip)) {
-                        isPlaying = true;
-                    }
-                }
-
-                if (!source.isPlaying) {
-                    availableSource = source;
+            if (exclusive) {
+                foreach (AudioSource source in sources) {
+                    if ((source.isPlaying || pausedSources.Contains(source)) && source.clip == clip) return;
                 }
             }
 
-            if (!isPlaying) {
-                availableSource.spatialBlend = 0f;
-                availableSource.volume = SFXVolume;
-                availableSource.clip = clip;
-                availableSource.Play();
+            PlaySFXInternal(clip, false, Vector3.zero, null, 1f, 1f, false);
+        }
+
+        /// <summary>Use for spatial one-shot sounds that stay at a world position, such as an impact.</summary>
+        /// <param name="clip">Sound to play; a null clip is ignored.</param>
+        /// <param name="position">Fixed world-space playback position.</param>
+        /// <param name="volumeScale">Multiplier applied to the configured SFX volume.</param>
+        /// <param name="pitch">Playback pitch; 1 is the original pitch.</param>
+        public void PlaySFXAt(AudioClip clip, Vector3 position, float volumeScale = 1f, float pitch = 1f)
+        {
+            if (clip == null) return;
+            PlaySFXInternal(clip, true, position, null, volumeScale, pitch, false);
+        }
+
+        /// <summary>Use for spatial one-shot sounds that should move with an emitter, such as a weapon swing.</summary>
+        /// <param name="clip">Sound to play; a null clip is ignored.</param>
+        /// <param name="emitter">Transform to follow; if destroyed, playback stays at its last position.</param>
+        /// <param name="volumeScale">Multiplier applied to the configured SFX volume.</param>
+        /// <param name="pitch">Playback pitch; 1 is the original pitch.</param>
+        public void PlaySFXFollowing(AudioClip clip, Transform emitter, float volumeScale = 1f, float pitch = 1f)
+        {
+            if (clip == null) return;
+            if (emitter == null) {
+                Debug.LogWarning("AudioController: cannot play a following sound without an emitter.", this);
+                return;
+            }
+            PlaySFXInternal(clip, true, emitter.position, emitter, volumeScale, pitch, false);
+        }
+
+        /// <summary>Use for non-positional sounds that should repeat until stopped, such as a UI progress sound.</summary>
+        /// <param name="clip">Sound to loop; a null clip is ignored.</param>
+        /// <returns>A handle to pass to <see cref="StopLoopingSFX"/>, or null if the clip is null.</returns>
+        public SFXHandle PlayLoopingSFX(AudioClip clip)
+        {
+            if (clip == null) return null;
+            AudioSource source = PlaySFXInternal(clip, false, Vector3.zero, null, 1f, 1f, true);
+            SFXHandle handle = new SFXHandle { Source = source };
+            loopHandles[source] = handle;
+            return handle;
+        }
+
+        public void StopLoopingSFX(SFXHandle handle)
+        {
+            if (handle == null || handle.Source == null) return;
+            AudioSource source = handle.Source;
+            if (loopHandles.TryGetValue(source, out SFXHandle current) && current == handle) {
+                StopSource(source);
             }
         }
 
-        public void PlaySFXAt(AudioClip clip, Vector3 position, float volumeScale = 1f)
+        /// <summary>Shared pool playback implementation; callers should use the public methods for the desired sound behavior.</summary>
+        private AudioSource PlaySFXInternal(AudioClip clip, bool spatial, Vector3 position, Transform follow, float volumeScale, float pitch, bool loop)
         {
-            if (clip == null) return;
-            AudioSource availableSource = sources[0];
+            AudioSource availableSource = null;
             foreach (AudioSource source in sources) {
-                if (!source.isPlaying) {
+                if (!source.isPlaying && !pausedSources.Contains(source)) {
                     availableSource = source;
                     break;
                 }
             }
+            if (availableSource == null) {
+                availableSource = CreateAudioSourceSFX();
+                availableSource.transform.SetParent(transform);
+                sources.Add(availableSource);
+            }
 
+            ClearSourceTracking(availableSource);
+            InitializeAudioSourceSFX(availableSource);
             availableSource.transform.position = position;
-            availableSource.spatialBlend = 1f;
+            availableSource.spatialBlend = spatial ? 1f : 0f;
             availableSource.minDistance = sfxMinDistance;
             availableSource.maxDistance = sfxMaxDistance;
             availableSource.volume = SFXVolume * volumeScale;
+            availableSource.pitch = pitch;
+            availableSource.loop = loop;
             availableSource.clip = clip;
+            if (follow != null) followingSources[availableSource] = follow;
             availableSource.Play();
+            return availableSource;
         }
 
+        private void LateUpdate()
+        {
+            foreach (KeyValuePair<AudioSource, Transform> entry in followingSources) {
+                if (entry.Value != null) entry.Key.transform.position = entry.Value.position;
+            }
+        }
+
+        private void ClearSourceTracking(AudioSource source)
+        {
+            pausedSources.Remove(source);
+            followingSources.Remove(source);
+            if (loopHandles.TryGetValue(source, out SFXHandle handle)) {
+                handle.Source = null;
+                loopHandles.Remove(source);
+            }
+        }
+
+        private void StopSource(AudioSource source)
+        {
+            source.Stop();
+            source.clip = null;
+            ClearSourceTracking(source);
+        }
 
         public void StopSFX(AudioClip clip)
         {
             foreach (AudioSource source in sources) {
-                if (source.clip == clip)
-                    source.Stop();
+                if (source.clip == clip) StopSource(source);
             }
-
         }
 
         public void StopAllSFX()
         {
             foreach (AudioSource source in sources) {
-                source.Stop();
-                source.clip = null;
+                StopSource(source);
             }
         }
-
 
         public void PauseAllSFX()
         {
             foreach (AudioSource source in sources) {
-                if (!source.isPlaying) {
-                    source.clip = null;
+                if (source.isPlaying) {
+                    source.Pause();
+                    pausedSources.Add(source);
                 }
-                source.Pause();
             }
         }
 
         public void ContinueAllSFX()
         {
-            foreach (AudioSource source in sources) {
+            foreach (AudioSource source in pausedSources) {
                 source.UnPause();
             }
+            pausedSources.Clear();
+        }
+
+        /// <summary>Plays a looping clip through the music source, replacing the current music.</summary>
+        public void PlayMusicClip(AudioClip clip)
+        {
+            if (clip == null) {
+                Debug.LogWarning("AudioController: cannot play a music clip that is not assigned.", this);
+                return;
+            }
+            StopMusic();
+#if UNITY_EDITOR
+            if (muteEditorMusic) {
+                baseMusicVolume = 0f;
+                musicSource.volume = 0f;
+            }
+#endif
+            musicSource.clip = clip;
+            musicSource.loop = true;
+            musicSource.Play();
+        }
+
+        /// <summary>Stops the music only if the specified clip is still selected.</summary>
+        public void StopMusicClip(AudioClip clip)
+        {
+            if (clip != null && musicSource.clip == clip) StopMusic();
         }
 
         public void SetMusicSet(MusicSet set)
@@ -345,19 +447,6 @@ namespace Shared
             if (!stageRequested) return;
             musicSource.volume = 0f;
             PlayStage();
-        }
-
-        public void PlayScoreIncreaseSFX()
-        {
-            PlaySFX(scoreClip, exclusive: false);
-        }
-        public void PlayScoreDecreaseSFX()
-        {
-            PlaySFX(scoreDecreaseClip, exclusive: false);
-        }
-        public void PlayGameoverClip()
-        {
-            PlaySFX(gameOverClip);
         }
 
         private string GetVolumePrefString(VolumeType volType)

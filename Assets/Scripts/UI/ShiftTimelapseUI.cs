@@ -74,7 +74,7 @@ public class ShiftTimelapseUI : Singleton<ShiftTimelapseUI>
             while (selectedIndex < newIndex) {
                 selectedIndex++;
                 if (dayChangeClip != null && AudioController.Instance != null) {
-                    AudioController.Instance.PlaySFX(dayChangeClip, exclusive: false);
+                    AudioController.Instance.PlaySFX2D(dayChangeClip, exclusive: false);
                 }
             }
             yield return null;

@@ -111,13 +111,7 @@ public class HitFeedback : MonoBehaviour
         }
 
         float pitch = Random.Range(profile.pitchRange.x, profile.pitchRange.y);
-        AudioSource source = controller.CreateAudioSourceSFX();
-        source.gameObject.name = "HitSound";
-        source.transform.position = info.Point;
-        source.spatialBlend = 1f;
-        source.pitch = pitch;
-        source.PlayOneShot(clip, profile.volume);
-        Destroy(source.gameObject, clip.length / Mathf.Max(0.1f, pitch) + 0.1f);
+        controller.PlaySFXAt(clip, info.Point, profile.volume, pitch);
     }
 
     private void SpawnParticles(HitFeedbackProfile profile, HitInfo info, bool killed)

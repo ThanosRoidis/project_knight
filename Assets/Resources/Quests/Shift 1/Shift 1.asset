@@ -16,12 +16,11 @@ MonoBehaviour:
   diaryEntry: "Today marks the beginning of my glorious career as a knight of the
     Royal Guard! \n\nAfter years of rigorous training and graduating top of my class
     at the academy, I was finally selected. Mother would be so proud! The Commander
-    seems like a fine fellow, and the castle is magnificent. Apparently, this is
-    the King's summer residence, so everyone is away for the season. A quiet first
-    assignment, perhaps but I shall serve with honour, courage, and unwavering dedication.
-    I can already picture the songs they'll sing about my heroic deeds as I quickly
-    rise through the ranks. \n\nThis is going to be the greatest adventure of my
-    life!"
+    seems like a fine fellow and the castle is magnificent. Apparently, this is the
+    King's summer residence, so everyone is away for the season. A quiet first assignment,
+    I shall serve with honour, courage, and unwavering dedication. I can already
+    picture the songs they'll sing about my heroic deeds as I quickly rise through
+    the ranks. \n\nThis is going to be the greatest adventure of my life!"
   captainComment: Well well, what do we have here, a new cadet? I see you came highly
     recommended. Don't get too excited, things are pretty chill here. We'll get you
     through our standard onboarding, so pretty simple stuff for your first shift.

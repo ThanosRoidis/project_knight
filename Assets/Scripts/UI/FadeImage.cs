@@ -53,7 +53,7 @@ namespace Shared
         {
             StartCoroutine(Fade(fadeClearDuration, fill: false));
             if (playFadeClearSound)
-                AudioController.Instance.PlaySFX(fadeClearClip);
+                AudioController.Instance.PlaySFX2D(fadeClearClip);
         }
 
         /// <summary>
@@ -64,7 +64,7 @@ namespace Shared
         {
             StartCoroutine(Fade(fadeFillDuration, fill: true));
             if (playFadeFillSound)
-                AudioController.Instance.PlaySFX(fadeFillClip);
+                AudioController.Instance.PlaySFX2D(fadeFillClip);
         }
 
         private void InitializeFadeImage(bool filled)

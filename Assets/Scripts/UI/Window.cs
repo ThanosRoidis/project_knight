@@ -84,7 +84,7 @@ namespace Shared
                 OnOpen();
                 _opened = true;
                 UIController.Instance.OpenedWindow = this;
-                AudioController.Instance.PlaySFX(openClip);
+                AudioController.Instance.PlaySFX2D(openClip);
             }
             StartCoroutine(GenericUtils.ExecuteDelayed(() => InitializeSelectable(playSound: false), 
                 interactableDelay, realtime: true));
@@ -133,7 +133,7 @@ namespace Shared
                 OnClose();
                 _opened = false;
                 UIController.Instance.OpenedWindow = null;
-                AudioController.Instance.PlaySFX(closeClip);
+                AudioController.Instance.PlaySFX2D(closeClip);
             }
 
             if (_parentWindow != null && openParentWindow) {

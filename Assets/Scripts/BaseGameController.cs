@@ -103,7 +103,6 @@ namespace Shared
         public virtual void EndGameplay()
         {
             gameEnded = true;
-            AudioController.Instance.PlayGameoverClip();
             AudioController.Instance.StopMusic();
             if (endGameCallback != null) 
                 endGameCallback();

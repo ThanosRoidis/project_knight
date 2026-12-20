@@ -14,13 +14,13 @@ public class SoundTriggerUI : MonoBehaviour, ISelectHandler, ISubmitHandler
     public void OnSelect(BaseEventData eventData)
     {
         if(!skipNextSelectionSound)
-            AudioController.Instance.PlaySFX(selectClip, exclusive:false);
+            AudioController.Instance.PlaySFX2D(selectClip, exclusive:false);
         skipNextSelectionSound = false;
     }
 
     public void OnSubmit(BaseEventData eventData)
     {
-        AudioController.Instance.PlaySFX(submitClip, exclusive: false);
+        AudioController.Instance.PlaySFX2D(submitClip, exclusive: false);
     }
 
     public void SkipNextSelectionSound()

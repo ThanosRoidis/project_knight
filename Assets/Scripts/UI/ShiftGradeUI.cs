@@ -27,8 +27,10 @@ public class ShiftGradeUI : Shared.Singleton<ShiftGradeUI>
     [SerializeField, Min(0f)] private float scoreAnimationDuration = 0.6f;
     [Header("Sounds")]
     [SerializeField] private AudioClip taskEvaluatedClip;
-    [SerializeField, Tooltip("A seamless loop played while the score bar is moving.")]
+    [SerializeField, Tooltip("One-shot sound played as the displayed score increases.")]
     private AudioClip barFillClip;
+    [SerializeField, Min(1), Tooltip("Displayed percentage points between score fill sounds.")]
+    private int fillSoundInterval = 2;
     [SerializeField] private AudioClip starEarnedClip;
 
     private struct Result
@@ -46,7 +48,6 @@ public class ShiftGradeUI : Shared.Singleton<ShiftGradeUI>
     private int earnedStars;
     private Vector3[] starScales;
     private float[] starPopRemaining;
-    private AudioSource fillSource;
 
     protected override void Awake()
     {
@@ -61,7 +62,6 @@ public class ShiftGradeUI : Shared.Singleton<ShiftGradeUI>
             StopCoroutine(presentation);
             presentation = null;
         }
-        StopFillSound();
         ResetStarScales();
     }
 
@@ -87,7 +87,6 @@ public class ShiftGradeUI : Shared.Singleton<ShiftGradeUI>
         dayText.text = $"Day {day}";
 
         if (presentation != null) StopCoroutine(presentation);
-        StopFillSound();
         ResetStarScales();
         if (stars == null || stars.Length == 0 || stars.Any(star => star == null)) {
             Debug.LogError("ShiftGradeUI: assign all star images in award order.", this);
@@ -133,7 +132,6 @@ public class ShiftGradeUI : Shared.Singleton<ShiftGradeUI>
         if (complete) return true;
 
         if (presentation != null) StopCoroutine(presentation);
-        StopFillSound();
         resultsText.text = FormatResults(results.Count);
         SetScore(finalScore, playStarSounds: false);
         FinishPresentation();
@@ -165,14 +163,20 @@ public class ShiftGradeUI : Shared.Singleton<ShiftGradeUI>
     private IEnumerator AnimateScore(float from, float to)
     {
         if (scoreAnimationDuration > 0f && !Mathf.Approximately(from, to)) {
-            StartFillSound();
+            int interval = Mathf.Max(1, fillSoundInterval);
+            int previousStep = Mathf.RoundToInt(Mathf.Clamp01(from) * 100f) / interval;
             float elapsed = 0f;
             while (elapsed < scoreAnimationDuration) {
                 elapsed += Time.unscaledDeltaTime;
-                SetScore(Mathf.Lerp(from, to, elapsed / scoreAnimationDuration));
+                float score = Mathf.Lerp(from, to, elapsed / scoreAnimationDuration);
+                SetScore(score);
+                int currentStep = Mathf.RoundToInt(Mathf.Clamp01(score) * 100f) / interval;
+                for (int step = previousStep; step < currentStep; step++) {
+                    PlaySound(barFillClip);
+                }
+                previousStep = currentStep;
                 yield return null;
             }
-            StopFillSound();
         }
         SetScore(to);
     }
@@ -194,23 +198,8 @@ public class ShiftGradeUI : Shared.Singleton<ShiftGradeUI>
     private void PlaySound(AudioClip clip)
     {
         if (clip != null && Shared.AudioController.Instance != null) {
-            Shared.AudioController.Instance.PlaySFX(clip, exclusive: false);
+            Shared.AudioController.Instance.PlaySFX2D(clip, exclusive: false);
         }
-    }
-
-    private void StartFillSound()
-    {
-        if (barFillClip == null || Shared.AudioController.Instance == null) return;
-        if (fillSource == null) fillSource = gameObject.AddComponent<AudioSource>();
-        Shared.AudioController.Instance.ConfigureSFXSource(fillSource);
-        fillSource.clip = barFillClip;
-        fillSource.loop = true;
-        fillSource.Play();
-    }
-
-    private void StopFillSound()
-    {
-        if (fillSource != null) fillSource.Stop();
     }
 
     private void ResetStarScales()

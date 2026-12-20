@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 17506023215539172}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0034, y: -0, z: 1.114}
+  m_LocalPosition: {x: 0.0006, y: 1.0357, z: 0.0008}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -539,10 +539,10 @@ GameObject:
   - component: {fileID: 7211522288110238073}
   - component: {fileID: 8533403128509949772}
   - component: {fileID: 4545222622860557774}
-  - component: {fileID: 5130831950045237076}
   - component: {fileID: 9006954343180371137}
   - component: {fileID: 231101523049639723}
   - component: {fileID: 1649338218442067058}
+  - component: {fileID: 4008737232493754672}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -580,6 +580,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   lookSensitivity: 10
+  pointerLookSensitivity: 0.16666667
   targetingCamera: {fileID: 8871155967638952630}
   crosshair: {fileID: 0}
   targetingDistance: 100
@@ -603,8 +604,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Actor
   actorName: Player
   maxHealth: 5
-  hitSound: {fileID: 0}
-  hitEffect: {fileID: 0}
   onDeath:
     m_PersistentCalls:
       m_Calls: []
@@ -727,103 +726,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!82 &5130831950045237076
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2354308844128308377}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!114 &9006954343180371137
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -853,7 +755,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FootstepEvents
   stepClips:
-  - {fileID: 8300000, guid: d419ebc0408e0044b9f570511f59d244, type: 3}
+  - {fileID: 8300000, guid: cb92d39be90481741b2cd3bfec3f21a0, type: 3}
 --- !u!114 &1649338218442067058
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -867,6 +769,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwordSwingController
   trailObject: {fileID: 17506023215539172}
+--- !u!114 &4008737232493754672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2354308844128308377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43c05fe7826c58441a0e9aabf0c197ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SwordSwingController
+  trailObject: {fileID: 0}
 --- !u!1 &4498555185841807861
 GameObject:
   m_ObjectHideFlags: 0
@@ -2165,43 +2080,43 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 3dfc4302264be79458282decd0642fa7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.0019719012
+      value: -0.0020654774
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3dfc4302264be79458282decd0642fa7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.000023905675
+      value: 0.00022591207
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3dfc4302264be79458282decd0642fa7, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.0051528537
+      value: 0.020779269
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3dfc4302264be79458282decd0642fa7, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.6049484
+      value: 0.94156086
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3dfc4302264be79458282decd0642fa7, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.6086944
+      value: -0.012155026
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3dfc4302264be79458282decd0642fa7, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.3655135
+      value: 0.33659464
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3dfc4302264be79458282decd0642fa7, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.36045596
+      value: -0.004424041
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3dfc4302264be79458282decd0642fa7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: -90.51
+      value: -1.141
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3dfc4302264be79458282decd0642fa7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: -22.587006
+      value: 39.352
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3dfc4302264be79458282decd0642fa7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 84.36
+      value: -0.946
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 3dfc4302264be79458282decd0642fa7, type: 3}
       propertyPath: m_CastShadows
