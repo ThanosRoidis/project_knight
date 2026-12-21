@@ -72,7 +72,7 @@ namespace Shared
                     if (BaseGameController.Instance.GameStarted) {
                         if (freeze) {
                             BaseGameController.Instance.PauseTime();
-                            UIController.Instance.TransparencyImage.gameObject.SetActive(true);
+                            BaseUIController.Instance.TransparencyImage.gameObject.SetActive(true);
                             _frozeTime = true;
                         }
                         if (lockControl) {
@@ -83,7 +83,7 @@ namespace Shared
                 }
                 OnOpen();
                 _opened = true;
-                UIController.Instance.OpenedWindow = this;
+                BaseUIController.Instance.OpenedWindow = this;
                 AudioController.Instance.PlaySFX2D(openClip);
             }
             StartCoroutine(GenericUtils.ExecuteDelayed(() => InitializeSelectable(playSound: false), 
@@ -120,7 +120,7 @@ namespace Shared
             if (_opened) {
                 if (_inGameplayScene) {
                     if (_frozeTime) {
-                        UIController.Instance.TransparencyImage.gameObject.SetActive(false);
+                        BaseUIController.Instance.TransparencyImage.gameObject.SetActive(false);
                         BaseGameController.Instance.ContinueTime();
                         _frozeTime = false;
                     }
@@ -132,7 +132,7 @@ namespace Shared
 
                 OnClose();
                 _opened = false;
-                UIController.Instance.OpenedWindow = null;
+                BaseUIController.Instance.OpenedWindow = null;
                 AudioController.Instance.PlaySFX2D(closeClip);
             }
 

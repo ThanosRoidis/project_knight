@@ -47,14 +47,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Boxerino.GameOptions
   fileName: game_options.json
   screenBorders: 1
-  crtFilter: 1
+  crtFilter: 0
   masterVolume: 50
   musicVolume: 50
   sfxVolume: 50
   screenWidth: 1920
   screenHeight: 1080
   fullscreen: 0
-  targetFps: 20
+  targetFps: 24
   internalResolutionWidth: 320
   internalResolutionHeight: 240
   mouseSensitivity: 1

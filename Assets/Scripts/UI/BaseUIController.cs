@@ -1,13 +1,11 @@
-using Game;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 namespace Shared
 {
-    public class UIController : Singleton<UIController>
+    public class BaseUIController : Singleton<BaseUIController>
     {
         [SerializeField] protected bool _inGameplayScene;
         [SerializeField] protected Image transparencyImage;
@@ -53,6 +51,7 @@ namespace Shared
                 SpawnScreenBorders();
             }
 
+            CrtOn = BaseGameOptions.Instance.crtFilter;
 
             controls = new InputMaster();
             controls.UI.Cancel.performed += context => {

@@ -12,8 +12,8 @@ namespace Shared
 
         public void ApplySetting()
         {
-            if (UIController.Instance != null)
-                UIController.Instance.SetScreenBorders(isOn);
+            if (BaseUIController.Instance != null)
+                BaseUIController.Instance.SetScreenBorders(isOn);
         }
 
         public void SaveSetting()

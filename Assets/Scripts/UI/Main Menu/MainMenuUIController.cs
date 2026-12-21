@@ -7,9 +7,9 @@ using UnityEngine.UI;
 
 namespace Game
 {
-    public class MainMenuUIController : UIController
+    public class MainMenuUIController : BaseUIController
     {
-        public static new MainMenuUIController Instance { get => (MainMenuUIController)UIController.Instance; }
+        public static new MainMenuUIController Instance { get => (MainMenuUIController)BaseUIController.Instance; }
 
         [Header("Main Menu")]
         [SerializeField] private MenuWindow _mainMenuWindow;

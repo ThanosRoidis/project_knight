@@ -6,9 +6,9 @@ using UnityEngine.UI;
 
 namespace Game
 {
-    public class GameUIController : UIController
+    public class GameUIController : BaseUIController
     {
-        public static new GameUIController Instance { get => (GameUIController)UIController.Instance; }
+        public static new GameUIController Instance { get => (GameUIController)BaseUIController.Instance; }
 
         [SerializeField] private PauseWindow _pauseWindow;
         [SerializeField] private OptionsWindow _optionsWindow;

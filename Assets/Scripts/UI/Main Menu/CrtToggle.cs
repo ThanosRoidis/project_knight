@@ -12,8 +12,8 @@ namespace Shared
 
         public void ApplySetting()
         {
-            if (UIController.Instance != null)
-                UIController.Instance.CrtOn = isOn;
+            if (BaseUIController.Instance != null)
+                BaseUIController.Instance.CrtOn = isOn;
         }
 
         public void SaveSetting()
