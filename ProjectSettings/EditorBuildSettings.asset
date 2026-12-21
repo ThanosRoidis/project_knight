@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Splash Screen/SplashScreen Scene.unity
+    guid: c39f46c0816ab864aadac0f768314c44
+  - enabled: 1
     path: Assets/Scenes/Main Menu Scene.unity
     guid: ecdcb52806698bd49bc71c453fe462f6
   - enabled: 1
