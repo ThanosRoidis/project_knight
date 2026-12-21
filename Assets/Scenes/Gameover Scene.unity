@@ -169,6 +169,7 @@ MonoBehaviour:
   _playScene: Play Scene
   _mainMenuScene: Main Menu Scene
   _gameOverScene: Gameover Scene
+  _splashScreenScene: SplashScreen Scene
 --- !u!114 &305347409
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -184,14 +185,13 @@ MonoBehaviour:
   initialSaveDataGO: {fileID: 5134884817618261504, guid: 14e9fc3a0e108024583c51369ee57ae0, type: 3}
   skipLoadDataInEditor: 1
   dayString: Monday, 7:00 AM
-  diaryEntry: "The alarm is ringing. I hit snooze. \n7:05... 7:10... 7:45... I open
-    my eyes and stare at the ceiling. Dammit. Monday morning again. \n\nIt was all
-    a dream. The castle, the swords, the skeletons. Even in my sleep, Funny how even
-    in my sleep I couldn't escape the usual routine. Endless chores and misaligned
-    priorities. Now I have to get out of bed, get dressed, and spend another day
-    staring at a screen pretending my work matters. I really should think about finding
-    something else. Maybe tomorrow. Or next week.\n\nFive more minutes at bed. Just
-    five more..."
+  diaryEntry: "The alarm is ringing. I hit snooze. \n\n7:05... 7:10... 7:45... I
+    open my eyes and stare at the ceiling. Dammit. Monday morning again. \n\nThe
+    castle, the swords, the skeletons. All a dream. Back to reality. \n\nI check
+    the weather. It's raining. No time for breakfast, I will be late to the office,
+    again. Gotta get dressed and hurry up to catch the bus.\n\nI really should think
+    about finding something else. Maybe tomorrow. Or next week.\n\nFive more minutes
+    at bed. Just five more..."
 --- !u!1 &330183522
 GameObject:
   m_ObjectHideFlags: 0
@@ -1319,7 +1319,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: -3.5}
-  m_SizeDelta: {x: 180, y: -57}
+  m_SizeDelta: {x: 200, y: -57}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1875675841
 MonoBehaviour:
@@ -1341,7 +1341,13 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 
+  m_text: "The alarm is ringing. I hit snooze. \r\n\n7:05... 7:10... 7:45... I open
+    my eyes and stare at the ceiling. Dammit. Monday morning again. \r\n\r\nThe castle,
+    the swords, the skeletons. All a dream. Back to reality. \r\n\r\nI check the
+    weather. It's raining. No time for breakfast, I will be late to the office, again.
+    Gotta get dressed and hurry up to catch the bus.\r\n\r\nI really should think
+    about finding something else. Maybe tomorrow. Or next week.\r\n\r\nFive more
+    minutes at bed. Just five more..."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1381,7 +1387,7 @@ MonoBehaviour:
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 48
+  m_lineSpacing: 24
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2cfe58ae252871438a2970544db1af8, type: 3}
   m_Name: MainMenu MusicSet
   m_EditorClassIdentifier: Assembly-CSharp::MusicSet
-  stageMusic: {fileID: 8300000, guid: 20fec102c2b971448aa566ce79d5b960, type: 3}
+  stageMusic: {fileID: 8300000, guid: 0351f97ceb74fe34bb619b037c92ff40, type: 3}
   combatIntro: {fileID: 0}
   combatLoop: {fileID: 0}
   combatEnding: {fileID: 0}
