@@ -214,14 +214,9 @@ namespace Game
                 data.currentShiftIndex = next;
                 data.SaveData();
                 SceneController.Instance.LoadPlayScene();
-                return;
+            } else {
+                Debug.LogError("No campaign data");
             }
-
-            if (data != null) {
-                data.currentShiftIndex = 0;
-                data.SaveData();
-            }
-            SceneController.Instance.LoadMainMenuScene();
         }
 
 

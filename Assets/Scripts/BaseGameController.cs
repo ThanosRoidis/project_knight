@@ -73,8 +73,7 @@ namespace Shared
             } else {
                 loadRes = saveData.LoadData();
                 if (!loadRes) {
-                    print("Creating new initial save data...");
-                    saveData.SaveData(); // save initial save data
+                    print("No save data exists...");
                 }
             }
 

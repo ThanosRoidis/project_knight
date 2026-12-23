@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bcf6cd7dc1dce884e9aa902719fa793b, type: 3}
   m_Name: DefeatEnemiesTask Shift 6
   m_EditorClassIdentifier: Assembly-CSharp::DefeatEnemiesTask
-  displayName: Find the skeleton source in the tombs
+  displayName: Eliminate the source of all evil in the tombs
   hidden: 0
   weight: 1
   eligibleZones: []
